@@ -185,7 +185,7 @@
 
   // ================= view switching =================
 
-  var PAGES = ['home', 'seasonal', 'cookies', 'cake-pops', 'cakes', 'cupcakes', 'order', 'events', 'about'];
+  var PAGES = ['home', 'seasonal', 'cookies', 'cake-pops', 'cakes', 'cupcakes', 'showers', 'weddings', 'graduation', 'corporate-gifts', 'order', 'events', 'about'];
 
   var SEO = (function () { try { return JSON.parse(document.getElementById('seoPages').textContent); } catch (e) { return {}; } })();
 
@@ -309,7 +309,13 @@
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href^="/"]');
     if (!a || a.target || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-    var r = a.getAttribute('href').replace(/^\/+|\/+$/g, '') || 'home';
+    var href = a.getAttribute('href'), hi = href.indexOf('#');
+    if (hi > 0) {  // /showers/#packages on the same page: just scroll there
+      var target = document.getElementById(href.slice(hi + 1));
+      if (target && pathFor(currentRoute()) === href.slice(0, hi)) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+      return;
+    }
+    var r = href.replace(/^\/+|\/+$/g, '') || 'home';
     if (PAGES.indexOf(r.split('/')[0]) < 0 && r !== 'checkout') return;
     e.preventDefault();
     navigate(pathFor(r));

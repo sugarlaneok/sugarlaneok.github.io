@@ -80,6 +80,65 @@ window.SUGAR_LANE_CONTENT = {
         ['pops-purple-gold.webp', 'Purple and gold Oreo pops']
       ]
     },
+    showers: {
+      featured: 12,
+      photos: [
+        ['cookies-tropical-baby-shower.webp', 'Tropical flamingo baby shower cookie set'],
+        ['cookies-western-bridal-tray.webp', 'Boots, Booze & I Do’s western bridal shower cookies on a galvanized tray'],
+        ['cookies-cherry-baby.webp', '"She’s the cherry on top" baby shower cookies'],
+        ['cookies-pooh-baby-shower.webp', 'Winnie the Pooh baby shower cookies'],
+        ['cookies-hatching-soon.webp', '"Hatching soon" dinosaur baby shower cookies'],
+        ['pops-baby-feet.webp', 'Pink baby feet cake pops'],
+        ['cake-boy-or-girl.webp', 'Boy or girl gender reveal cake'],
+        ['pops-hunny-2.webp', 'Honey bee cake pops with honey dippers'],
+        ['cookies-boots-bubbly.webp', '"Boots, booze and I do\'s" bachelorette cookies'],
+        ['pops-blue-hearts.webp', 'Blue heart baby shower Oreo pops'],
+        ['cookies-cherry-baby-2.webp', 'Cherry and bow baby shower cookie platter'],
+        ['cookies-pooh-baby-shower-2.webp', 'Pooh and Eeyore baby shower cookies']
+      ]
+    },
+    weddings: {
+      featured: 10,
+      photos: [
+        ['cookies-terracotta-wedding.webp', 'Terracotta, sage and navy wedding cookies with piped roses, monograms and the wedding date'],
+        ['cake-wedding-vintage-a.webp', 'Vintage piped wedding cake with porcelain topper'],
+        ['cookies-monogram-wedding-3.webp', 'Pink, sage and gold monogram wedding cookies'],
+        ['cake-heart-wj.webp', 'White vintage heart cake with gold W & J lettering'],
+        ['cookies-terracotta-wedding-date.webp', 'Wedding date and K&K monogram cookies with piped flowers'],
+        ['cake-wedding-tiered.webp', 'Tiered buttercream wedding cake'],
+        ['cookies-engagement.webp', 'Emerald and gold engagement cookies'],
+        ['cookies-terracotta-wedding-2.webp', 'Wedding cookie set with dresses, "Love" hearts and buttercream roses'],
+        ['cake-wedding-vintage-b.webp', 'Vintage piped wedding cake, side view'],
+        ['cookies-western-bridal.webp', 'Western cowboy boot bridal cookies']
+      ]
+    },
+    graduation: {
+      featured: 10,
+      photos: [
+        ['cookies-pink-grad.webp', 'Pink and gold class of 2026 graduation cookies'],
+        ['cookies-navy-gold-grad.webp', 'Navy and gold graduation cookies'],
+        ['cookies-ou-grad.webp', 'Boomer Sooner graduation cookies'],
+        ['pops-navy-gold-fan-2.webp', 'Navy and gold graduation cake pops fanned on a plate'],
+        ['cookies-nurse-grad.webp', 'Maroon nursing school graduation cookies'],
+        ['cookies-washburn-grad.webp', 'Washburn University graduation cookies'],
+        ['cookies-yellow-grad.webp', 'Black and yellow graduation cookies'],
+        ['cookies-pink-green-grad.webp', 'Pink and green graduation cookies'],
+        ['cookies-navy-gold-grad-2.webp', 'Class of 2026 navy and gold cookies'],
+        ['pops-purple-gold.webp', 'Purple and gold Oreo pops']
+      ]
+    },
+    corporate: {
+      featured: 7,
+      photos: [
+        ['cookies-electrician.webp', 'Electrician-themed cookies with light bulbs and outlets'],
+        ['xmas-treats-3.webp', 'Christmas treat box with cookies, cake pops and Rice Krispie treats'],
+        ['cookies-teacher.webp', 'Teacher appreciation cookies with apples, rainbows and flowers'],
+        ['party-cookie-platter.webp', 'Cookie platter for a party or office event'],
+        ['cookies-pooh-box.webp', 'Decorated cookies packed in a gold gift box'],
+        ['flavor-assortment.webp', 'Assorted cookies by the dozen'],
+        ['cookies-teacher-2.webp', 'Teacher appreciation cookie plate']
+      ]
+    },
     cupcakes: {
       featured: 6,
       photos: [
