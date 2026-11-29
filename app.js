@@ -185,7 +185,7 @@
 
   // ================= view switching =================
 
-  var PAGES = ['home', 'seasonal', 'cookies', 'cake-pops', 'cakes', 'cupcakes', 'showers', 'weddings', 'graduation', 'corporate-gifts', 'order', 'events', 'about'];
+  var PAGES = ['home', 'seasonal', 'cookies', 'cake-pops', 'cakes', 'cupcakes', 'showers', 'weddings', 'graduation', 'corporate-gifts', 'book', 'order', 'events', 'about'];
 
   var SEO = (function () { try { return JSON.parse(document.getElementById('seoPages').textContent); } catch (e) { return {}; } })();
 
@@ -283,6 +283,7 @@
     if (PAGES.indexOf(r) < 0) r = full = 'home';
     if (isStub(r)) { location.reload(); return; }
     showPage(r, full);
+    if (r === 'book') initBooking();
     if (data) showView('shop'); else document.getElementById('shop').hidden = false;
     document.getElementById('checkout').hidden = true;
     window.scrollTo(0, 0);
@@ -310,6 +311,7 @@
     var a = e.target.closest && e.target.closest('a[href^="/"]');
     if (!a || a.target || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
     var href = a.getAttribute('href'), hi = href.indexOf('#');
+    if (href.indexOf('?') >= 0) return; // /book/?for=... loads normally so the choice comes through
     if (hi > 0) {  // /showers/#packages on the same page: just scroll there
       var target = document.getElementById(href.slice(hi + 1));
       if (target && pathFor(currentRoute()) === href.slice(0, hi)) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
@@ -320,6 +322,65 @@
     e.preventDefault();
     navigate(pathFor(r));
   });
+
+  // ================= BOOKING FORM (/book/) =================
+  // Packages and custom orders: no payment here. The request goes to the Custom Requests tab,
+  // the customer gets a "send us your details" email, and Laney quotes and invoices from the Sheet.
+  var BOOK_MIN_DAYS = 7, BOOK_STD_DAYS = 14, BOOK_RUSH_PCT = 20;
+  var bookReady = false;
+  function ymdPlus(days) { var d = new Date(); d.setDate(d.getDate() + days); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function bookStatus() {
+    var v = $('#bookDate').value, el = $('#bookStatus');
+    if (!v) { el.hidden = true; return; }
+    var booked = ((data && data.bookedDays) || []).indexOf(v) >= 0;
+    var rush = v < ymdPlus(BOOK_STD_DAYS);
+    el.className = 'book-status ' + (booked ? 'full' : 'open');
+    el.innerHTML = v < ymdPlus(BOOK_MIN_DAYS) ? 'That’s less than a week away. Please pick a date at least ' + BOOK_MIN_DAYS + ' days out.' :
+      booked ? '<b>Fully booked</b> – that week is full. You can still send your request and we’ll let you know if a spot opens up.' :
+      '<b>Limited spots</b> this week.' + (rush ? ' This date is less than 2 weeks away, so a ' + BOOK_RUSH_PCT + '% rush fee applies.' : '');
+    el.hidden = false;
+  }
+  function initBooking() {
+    var f = $('#bookForm');
+    if (!f || bookReady) { if (f) bookStatus(); return; }
+    bookReady = true;
+    var want = (location.search.match(/[?&]for=([a-z]+)/) || [])[1];
+    if (want && f.wants.querySelector('option[value="' + want + '"]')) f.wants.value = want;
+    f.eventDate.min = ymdPlus(BOOK_MIN_DAYS);
+    f.eventDate.addEventListener('change', bookStatus);
+    f.eventDate.addEventListener('input', bookStatus);
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var err = $('#bookError'), btn = f.querySelector('.book-submit');
+      var fail = function (m) { err.textContent = m; err.hidden = false; };
+      err.hidden = true;
+      if (!f.wants.value) return fail('Please choose what you would like.');
+      if (!f.eventDate.value || f.eventDate.value < ymdPlus(BOOK_MIN_DAYS)) return fail('Please pick an event date at least ' + BOOK_MIN_DAYS + ' days out.');
+      if (!f.name.value.trim()) return fail('Please add your name.');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim())) return fail('Please check your email address.');
+      var wantsText = f.wants.options[f.wants.selectedIndex].text;
+      var body = { action: 'request', wants: wantsText, eventDate: f.eventDate.value, howMany: f.howMany.value,
+        pickup: (f.querySelector('input[name=pickup]:checked') || {}).value || '', theme: f.theme.value, name: f.name.value,
+        email: f.email.value.trim(), phone: f.phone.value, notes: f.notes.value, heard: f.heard.value,
+        stayInLoop: f.stayInLoop.checked, website: f.website.value };
+      btn.disabled = true; btn.textContent = 'Sending…';
+      apiPost(body).then(function (res) {
+        if (!res || !res.ok) throw new Error((res && res.error) || 'Something went wrong.');
+        track('generate_lead', { link_text: 'Booking form: ' + wantsText.slice(0, 40), page_path: '/book/' });
+        f.hidden = true;
+        var done = $('#bookDone');
+        done.innerHTML = '<h2>You’re in line for ' + esc(res.date || f.eventDate.value) + '!</h2>' +
+          '<p>Check your email (and your spam folder) for a message from Sugar Lane. <b>Reply with your invitation and details within 48 hours</b> so we can quote it before the week fills up.</p>' +
+          '<p><a class="btn btn-outline" href="/">Back to the home page</a></p>';
+        done.hidden = false;
+        window.scrollTo(0, 0);
+      }).catch(function (x) {
+        fail((x && x.message) || 'Something went wrong. Please try again, or email sugarlaneok@gmail.com.');
+        btn.disabled = false; btn.textContent = 'Send my request';
+      });
+    });
+    bookStatus();
+  }
 
   // ================= SHOP =================
 
