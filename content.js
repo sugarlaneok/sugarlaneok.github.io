@@ -56,6 +56,7 @@ window.SUGAR_LANE_CONTENT = {
       featured: 11,
       // 3rd value = size in the small grid: 'tall' (2 rows), 'wide tall' (2 columns x 2 rows)
       photos: [
+        ['pops-christmas.webp', 'Christmas tree, reindeer and snowman cake pops'],
         ['pops-fiesta.webp', 'Fiesta cake pops with tiny sombreros'],
         ['minnie-pops.webp', 'Minnie bow cake pops in a mason jar'],
         ['pops-toy-story.webp', 'Toy Story birthday cake pops on a white stand'],
