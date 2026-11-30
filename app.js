@@ -399,15 +399,19 @@
       var hasMore = !!document.querySelector('.more-btn[data-gallery="' + key + '"]');
       var tile = function (p, i) {
         var cls = [hasMore && i >= g.featured ? 'extra' : '', g.lead && i === 0 ? 'lead' : '', p[2] || ''].join(' ').trim();
-        var full = (g.lead && i === 0) || i < (g.big || 0);
+        var full = (g.lead && i === 0) || i < (g.big || 0) + (g.big2 || 0);
         return '<button class="' + cls + '" data-gallery="' + key + '" data-i="' + i + '" aria-label="' + esc(p[1]) + '">' +
           '<img src="images/' + esc(full ? p[0] : sm(p[0])) + '" alt="' + esc(p[1]) + '" loading="lazy"></button>';
       };
       if (g.layout === 'grid') {
         el.classList.add('grid');
-        var big = g.big || 0;
-        el.innerHTML = (big ? '<div class="big-row" style="grid-template-columns:repeat(' + big + ',1fr)">' + g.photos.slice(0, big).map(tile).join('') + '</div>' : '') +
-          '<div class="small-grid">' + g.photos.slice(big).map(function (p, j) { return tile(p, j + big); }).join('') + '</div>';
+        var big = g.big || 0, big2 = g.big2 || 0; // big2 = a second large row under the first
+        var bigRow = function (from, n) {
+          return '<div class="big-row" style="grid-template-columns:repeat(' + n + ',1fr)">' +
+            g.photos.slice(from, from + n).map(function (p, j) { return tile(p, j + from); }).join('') + '</div>';
+        };
+        el.innerHTML = (big ? bigRow(0, big) : '') + (big2 ? bigRow(big, big2) : '') +
+          '<div class="small-grid">' + g.photos.slice(big + big2).map(function (p, j) { return tile(p, j + big + big2); }).join('') + '</div>';
       } else {
         // Photos fill left to right, row by row, so the first ones in the list are the first ones people see.
         var layout = function () {

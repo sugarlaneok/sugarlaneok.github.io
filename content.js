@@ -53,6 +53,7 @@ window.SUGAR_LANE_CONTENT = {
     cakepops: {
       layout: 'grid', // photos stay in the order listed (left to right)
       big: 3,         // the first 3 photos show large across the top
+      big2: 2,        // the next 2 show large in a second row
       featured: 11,
       // 3rd value = size in the small grid: 'tall' (2 rows), 'wide tall' (2 columns x 2 rows)
       photos: [
@@ -62,8 +63,8 @@ window.SUGAR_LANE_CONTENT = {
         ['pops-toy-story.webp', 'Toy Story birthday cake pops on a white stand'],
         ['pops-hunny-2.webp', 'Honey bee cake pops with honey dippers'],
         ['pops-pink-tray.webp', 'Pink bow cake pops on a silver tray', 'tall'],
-        ['pops-navy-gold-fan-2.webp', 'Navy and gold graduation cake pops fanned on a plate', 'wide tall'],
         ['pops-navy-gold-close.webp', 'Navy and gold graduation pops, close up'],
+        ['pops-navy-gold-fan-2.webp', 'Navy and gold graduation cake pops fanned on a plate', 'wide tall'],
         ['pops-easter.webp', 'Easter chick and bunny cake pops'],
         ['pops-baby-feet.webp', 'Pink baby feet cake pops'],
         ['pops-valentine-bouquet.webp', 'Valentine cake pop bouquet'],
