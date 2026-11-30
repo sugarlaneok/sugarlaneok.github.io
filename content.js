@@ -98,9 +98,10 @@ window.SUGAR_LANE_CONTENT = {
       ]
     },
     weddings: {
-      featured: 10,
+      featured: 11,
       photos: [
         ['cookies-terracotta-wedding.webp', 'Terracotta, sage and navy wedding cookies with piped roses, monograms and the wedding date'],
+        ['cake-vintage-two-tier.webp', 'Two-tier white vintage wedding cake with ruffled swags and shell borders'],
         ['cake-wedding-vintage-a.webp', 'Vintage piped wedding cake with porcelain topper'],
         ['cookies-monogram-wedding-3.webp', 'Pink, sage and gold monogram wedding cookies'],
         ['cake-heart-wj.webp', 'White vintage heart cake with gold W & J lettering'],
