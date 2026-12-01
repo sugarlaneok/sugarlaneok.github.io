@@ -593,7 +593,47 @@
     return city && city !== loc ? name + ' (' + city + ')' : name;
   }
 
+  // ----- presale countdown + spots left (CONTENT.presaleCountdown) -----
+  var cdTimer = null;
+  /** Midnight starting 'YYYY-MM-DD' in Oklahoma (Central) time, as a Date. December is CST (UTC-6). */
+  function okMidnight(ymd) {
+    var p = ymd.split('-').map(Number);
+    var off = p[1] >= 3 && p[1] <= 10 ? 5 : 6; // close enough: CDT Mar–Oct, CST otherwise
+    return new Date(Date.UTC(p[0], p[1] - 1, p[2], off));
+  }
+  function countdownState() {
+    var c = CONTENT.presaleCountdown;
+    if (!c) return null;
+    var now = Date.now(), start = okMidnight(c.start).getTime(), end = okMidnight(c.end).getTime() + 86400000 - 1000;
+    var day = Math.max(0, Math.floor((now - start) / 86400000));
+    return { c: c, now: now, start: start, end: end, closed: now > end,
+      spots: Math.max(1, c.spots - Math.floor(day / (c.dropEveryDays || 2))) };
+  }
+  function countdownHtml() {
+    var st = countdownState();
+    if (!st || st.closed) return '';
+    var unit = function (k, label) { return '<div><b data-cd="' + k + '">00</b><span>' + label + '</span></div>'; };
+    return '<div class="cd" aria-live="off"><p class="cd-label">Presale closes ' + esc(seasonDate(st.c.end)) + '</p>' +
+      '<div class="cd-clock">' + unit('d', 'days') + unit('h', 'hours') + unit('m', 'min') + unit('s', 'sec') + '</div>' +
+      '<p class="cd-spots"><b>' + st.spots + '</b> ' + (st.spots === 1 ? 'spot' : 'spots') + ' left</p></div>';
+  }
+  function tickCountdown() {
+    var st = countdownState(), els = document.querySelectorAll('[data-cd]');
+    if (!els.length || !st) { clearInterval(cdTimer); cdTimer = null; return; }
+    var left = Math.max(0, Math.floor((st.end - st.now) / 1000));
+    var v = { d: Math.floor(left / 86400), h: Math.floor(left / 3600) % 24, m: Math.floor(left / 60) % 60, s: left % 60 };
+    els.forEach(function (e) { e.textContent = String(v[e.getAttribute('data-cd')]).padStart(2, '0'); });
+  }
+  function startCountdown() {
+    tickCountdown();
+    if (!cdTimer && document.querySelector('[data-cd]')) cdTimer = setInterval(tickCountdown, 1000);
+  }
+
   function renderSeasonal() {
+    renderSeasonalInner();
+    startCountdown();
+  }
+  function renderSeasonalInner() {
     var el = document.getElementById('seasonalPage');
     if (!el || !data) return;
     var seasons = (data.seasonal || []).filter(function (s) { return s.open; });
@@ -606,7 +646,7 @@
         '<p class="xs-kicker">' + esc(soon.kicker) + '</p>' +
         '<h1 class="xs-title">' + esc(soon.name) + ' Presale</h1>' +
         '<p class="xs-soon">Coming soon</p>' +
-        '<p class="xs-intro">' + esc(soon.intro) + '</p>' +
+        '<p class="xs-intro">' + esc(soon.intro) + '</p>' + countdownHtml() +
         '<div class="xs-actions"><a class="xs-btn" href="#xsMenu">See the menu</a>' +
         '<a class="xs-btn xs-btn-line" href="' + ig + '" target="_blank" rel="noopener">Follow on Instagram</a></div>' +
         '</div></section>' +
@@ -664,7 +704,7 @@
         '<p class="season-tag">' + esc(th.tagline) + '</p>' +
         (th.hero ? '<img class="season-hero" src="' + esc(th.hero[0]) + '" alt="' + esc(th.hero[1]) + '">' : '') +
         (s.open
-          ? '<p class="season-intro">' + esc((th.intro || 'Add your boxes and check out right here. Every box is decorated by hand and picked up on {date}.').replace('{date}', seasonDays(s))) + '</p>'
+          ? '<p class="season-intro">' + esc((th.intro || 'Add your boxes and check out right here. Every box is decorated by hand and picked up on {date}.').replace('{date}', seasonDays(s))) + '</p>' + countdownHtml()
           : '<p class="season-closed">Orders for this presale are closed. Thank you!</p>') +
         '<div class="season-boxes">' + boxes + '</div>' +
         (mine ? '<button class="btn btn-primary season-checkout">Check out \u00b7 ' + count + (count === 1 ? ' box' : ' boxes') + ' \u00b7 ' + money2(subtotal()) + '</button>' : '') +
@@ -1572,5 +1612,32 @@
     });
   }
 
+  /** Slide-down bar on every page (except the presale page itself) linking to the presale. */
+  function presaleBanner() {
+    var st = countdownState();
+    if (!st || st.closed || /^\/seasonal/.test(location.pathname) || document.querySelector('.promo')) return;
+    try { if (sessionStorage.getItem('promoHidden') === st.c.end) return; } catch (e) {}
+    var spots = st.spots + (st.spots === 1 ? ' spot' : ' spots');
+    var close = MONTHS[Number(st.c.end.split('-')[1]) - 1] + ' ' + Number(st.c.end.split('-')[2]);
+    var msg = st.now < st.start
+      ? 'Christmas presale opens ' + seasonDate(st.c.start).replace(/^\w+, /, '') + ' · only ' + spots + ' available'
+      : 'Only ' + spots + ' left for the Christmas presale · order by ' + close;
+    var bar = document.createElement('div');
+    bar.className = 'promo';
+    bar.innerHTML = '<a class="promo-link" href="/seasonal/"><span aria-hidden="true">🎄</span> ' + esc(msg) +
+      ' <b>' + (st.now < st.start ? 'See the menu' : 'Reserve yours') + ' →</b></a>' +
+      '<button class="promo-x" aria-label="Hide this message">×</button>';
+    bar.querySelector('.promo-x').onclick = function () {
+      bar.classList.remove('show');
+      try { sessionStorage.setItem('promoHidden', st.c.end); } catch (e) {}
+      setTimeout(function () { bar.remove(); }, 300);
+    };
+    var top = document.querySelector('.topbar') || document.body; // inside the sticky header so it never hides behind it
+    top.insertBefore(bar, top.firstChild);
+    void bar.offsetHeight; // lay it out closed first so the slide-down animates
+    setTimeout(function () { bar.classList.add('show'); }, 120);
+  }
+
+  presaleBanner();
   boot();
 })();

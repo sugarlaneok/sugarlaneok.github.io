@@ -224,10 +224,13 @@ window.SUGAR_LANE_CONTENT = {
   // colors: one per box (white text sits on them, so keep them deep). bg/stripe: the striped page background.
   // Optional per-theme: intro ({date} = pickup day), hero and gallery photos, thumbs (one per box, in place of the emoji).
   // Shown on the Seasonal page while no presale is open. Delete this block to go back to the plain "no presale" note.
+  // Countdown + "spots left" on the Seasonal page (shows before and during the presale).
+  // Spots start at `spots` on `start` and drop by 1 every `dropEveryDays` days (never below 1). Times are Oklahoma time.
+  presaleCountdown: { start: '2026-12-01', end: '2026-12-19', spots: 10, dropEveryDays: 2 },
   comingSoon: {
     name: 'Christmas',
     kicker: 'Sugar Lane · Christmas 2026',
-    intro: 'Cinnamon rolls and Christmas treat boxes, made fresh for the holidays. The presale opens soon.',
+    intro: 'Cinnamon rolls and Christmas treat boxes, made fresh for the holidays. The presale opens Tuesday, December 1.',
     hero: 'images/xmas-hero-7.webp',
     items: [
       { name: 'Cinnamon Rolls', text: 'Big 4″ × 4″ rolls, soft and buttery, finished with a thick layer of icing. Made for Christmas morning.', photo: 'images/xmas-rolls-3.webp' },
