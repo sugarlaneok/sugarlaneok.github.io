@@ -234,7 +234,7 @@ window.SUGAR_LANE_CONTENT = {
     hero: 'images/xmas-hero-7.webp',
     items: [
       { name: 'Cinnamon Rolls', text: 'These are BIG rolls: 4″ × 4″ and 6 oz each. Just 6 of them fill a whole baking pan, and one is easy to split and share. Soft, buttery and finished with a thick layer of icing for Christmas morning.', list: ['6 count: $25 (one full pan)', '12 count: $45 (two pans of 6)'], photo: 'images/xmas-rolls-3.webp' },
-      { name: 'Christmas Treat Boxes', text: 'A mix of individually wrapped Christmas treats, made for sharing, gifting or the office party.', list: ['Cookies: Big Bubba, Churro Snickerdoodle, white chocolate dipped Red Velvet and our new Campfire cookie', 'Cake pops: Christmas tree, reindeer and snowman, in vanilla, chocolate and strawberry', 'Dipped Rice Krispie treats'], photo: 'images/xmas-treats-3.webp' }
+      { name: 'Christmas Treat Boxes', text: '14 individually wrapped Christmas treats in one box, made for sharing, gifting or the office party. Every box comes with:', list: ['4 cookies: one each of Big Bubba, Churro Snickerdoodle, white chocolate dipped Red Velvet and our new Campfire cookie', '6 cake pops: two each of vanilla, chocolate and strawberry, decorated as Christmas trees, reindeer and snowmen', '4 Rice Krispie treats: dipped and decorated for Christmas'], photo: 'images/xmas-treats-3.webp' }
     ],
     steps: [
       ['Watch for the opening', 'We’ll announce the presale on Instagram and by email.'],
