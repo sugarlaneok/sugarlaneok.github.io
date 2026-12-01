@@ -209,7 +209,7 @@ window.SUGAR_LANE_CONTENT = {
   },
 
   blurbs: {
-    'Cinnamon Rolls Presale': 'Big 4\u2033 \u00d7 4\u2033, 6 oz rolls, generously iced. 6 for $25 or 12 for $45.',
+    'Cinnamon Rolls Presale': 'BIG 4\u2033 \u00d7 4\u2033, 6 oz rolls (6 fill a whole pan), generously iced. 6 for $25 or 12 for $45.',
     'Classic Cookies': 'Big, soft, bakery-style cookies. The classics, done right.',
     'Specialty Cookies': 'Loaded, over-the-top cookies. Our fan favorites.',
     'Mini Cookies': 'Bite-size versions of our cookies – perfect for parties and dessert tables.',
@@ -233,7 +233,7 @@ window.SUGAR_LANE_CONTENT = {
     intro: 'Cinnamon rolls and Christmas treat boxes, made fresh for the holidays. The presale opens Tuesday, December 1.',
     hero: 'images/xmas-hero-7.webp',
     items: [
-      { name: 'Cinnamon Rolls', text: 'Big 4″ × 4″ rolls, soft and buttery, finished with a thick layer of icing. Made for Christmas morning.', photo: 'images/xmas-rolls-3.webp' },
+      { name: 'Cinnamon Rolls', text: 'These are BIG rolls: 4″ × 4″ and 6 oz each. Just 6 of them fill a whole baking pan, and one is easy to split and share. Soft, buttery and finished with a thick layer of icing for Christmas morning.', list: ['6 count: $25 (one full pan)', '12 count: $45 (two pans of 6)'], photo: 'images/xmas-rolls-3.webp' },
       { name: 'Christmas Treat Boxes', text: 'A mix of individually wrapped Christmas treats, made for sharing, gifting or the office party.', list: ['Cookies: Big Bubba, Churro Snickerdoodle, white chocolate dipped Red Velvet and our new Campfire cookie', 'Cake pops: Christmas tree, reindeer and snowman, in vanilla, chocolate and strawberry', 'Dipped Rice Krispie treats'], photo: 'images/xmas-treats-3.webp' }
     ],
     steps: [
@@ -244,7 +244,7 @@ window.SUGAR_LANE_CONTENT = {
   },
   seasonThemes: [
     { match: 'cinnamon', subtitle: 'November Sale', tagline: 'Warm, gooey & iced',
-      intro: 'Soft cinnamon rolls, 4\u2033 \u00d7 4\u2033 and 6 oz each, iced and boxed up for you. Add a box and check out right here, then pick up on {date}.',
+      intro: 'BIG, soft cinnamon rolls, 4\u2033 \u00d7 4\u2033 and 6 oz each. Just 6 fill a whole pan, and one is easy to split and share. Add a box and check out right here, then pick up on {date}.',
       hero: ['images/roll-side.webp', 'Iced cinnamon roll with icing melting onto a blue plate'],
       thumbs: ['images/roll-overhead-raw.webp', 'images/roll-pan-raw.webp'],
       gallery: [['roll-overhead-raw.webp', 'An iced cinnamon roll from above'], ['roll-plate-raw.webp', 'Iced cinnamon roll on a blue plate'],
