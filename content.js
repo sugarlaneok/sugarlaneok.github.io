@@ -230,7 +230,7 @@ window.SUGAR_LANE_CONTENT = {
   comingSoon: {
     name: 'Christmas',
     kicker: 'Sugar Lane · Christmas 2026',
-    intro: 'Cinnamon rolls and Christmas treat boxes, made fresh for the holidays. The presale opens Tuesday, December 1.',
+    intro: 'Cinnamon rolls and Christmas treat boxes, made fresh for the holidays. Online ordering opens here any day now, and orders close Saturday, December 19.',
     hero: 'images/xmas-hero-7.webp',
     items: [
       { name: 'Cinnamon Rolls', text: 'These are BIG rolls: 4″ × 4″ and 6 oz each. Just 6 of them fill a whole baking pan, and one is easy to split and share. Soft, buttery and finished with a thick layer of icing for Christmas morning.', list: ['6 count: $25 (one full pan)', '12 count: $45 (two pans of 6)'], photo: 'images/xmas-rolls-3.webp' },
