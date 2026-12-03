@@ -231,10 +231,16 @@ window.SUGAR_LANE_CONTENT = {
     name: 'Christmas',
     kicker: 'Sugar Lane · Christmas 2026',
     intro: 'Cinnamon rolls and Christmas treat boxes, made fresh for the holidays. Online ordering opens here any day now, and orders close Saturday, December 19.',
+    openIntro: 'Cinnamon rolls and Christmas treat boxes, made fresh for the holidays. Order below and pick up on {date}. Orders close Saturday, December 19.',
     hero: 'images/xmas-hero-7.webp',
     items: [
-      { name: 'Cinnamon Rolls', text: 'These are BIG rolls: 4″ × 4″ and 6 oz each. Just 6 of them fill a whole baking pan, and one is easy to split and share. Soft, buttery and finished with a thick layer of icing for Christmas morning.', list: ['6 count: $25 (one full pan)', '12 count: $45 (two pans of 6)'], photo: 'images/xmas-rolls-3.webp' },
-      { name: 'Christmas Treat Boxes', text: '14 individually wrapped Christmas treats in one box, made for sharing, gifting or the office party. Every box comes with:', list: ['4 cookies: one each of Big Bubba, Churro Snickerdoodle, white chocolate dipped Red Velvet and our new Campfire cookie', '6 cake pops: two each of vanilla, chocolate and strawberry, decorated as Christmas trees, reindeer and snowmen', '4 Rice Krispie treats: dipped and decorated for Christmas'], photo: 'images/xmas-treats-3.webp' }
+      { name: 'Cinnamon Rolls', match: 'cinnamon', hideListWhenOpen: true, text: 'These are BIG rolls: 4″ × 4″ and 6 oz each. Just 6 of them fill a whole baking pan, and one is easy to split and share. Soft, buttery and finished with a thick layer of icing for Christmas morning.', list: ['6 count: $25 (one full pan)', '12 count: $45 (two pans of 6)'], photo: 'images/xmas-rolls-3.webp' },
+      { name: 'Christmas Treat Boxes', match: 'treat', text: '14 individually wrapped Christmas treats in one box, made for sharing, gifting or the office party. Every box comes with:', list: ['4 cookies: one each of Big Bubba, Churro Snickerdoodle, white chocolate dipped Red Velvet and our new Campfire cookie', '6 cake pops: two each of vanilla, chocolate and strawberry, decorated as Christmas trees, reindeer and snowmen', '4 Rice Krispie treats: dipped and decorated for Christmas'], photo: 'images/xmas-treats-3.webp' }
+    ],
+    openSteps: [
+      ['Add your treats', 'Pick rolls, treat boxes or both right on this page.'],
+      ['Choose a pickup time', 'Dec 21, 22 or 23, 6 to 9 PM. Your card is held, not charged, until we confirm.'],
+      ['Pick up in Norman', 'Fresh for the holidays, boxed and ready to give.']
     ],
     steps: [
       ['Watch for the opening', 'We’ll announce the presale on Instagram and by email.'],

@@ -638,37 +638,7 @@
     if (!el || !data) return;
     var seasons = (data.seasonal || []).filter(function (s) { return s.open; });
     var soon = CONTENT.comingSoon;
-    if (!seasons.length && soon) {
-      var ig = 'https://www.instagram.com/sugarlane_ok/';
-      el.innerHTML =
-        '<section class="xs-hero"><img class="xs-hero-img" src="' + esc(soon.hero) + '" alt="Christmas cinnamon rolls, cookies, cake pops and Rice Krispie treats from Sugar Lane">' +
-        '<div class="xs-hero-text">' +
-        '<p class="xs-kicker">' + esc(soon.kicker) + '</p>' +
-        '<h1 class="xs-title">' + esc(soon.name) + ' Presale</h1>' +
-        '<p class="xs-soon">Coming soon</p>' +
-        '<p class="xs-intro">' + esc(soon.intro) + '</p>' + countdownHtml() +
-        '<div class="xs-actions"><a class="xs-btn" href="#xsMenu">See the menu</a>' +
-        '<a class="xs-btn xs-btn-line" href="' + ig + '" target="_blank" rel="noopener">Follow on Instagram</a></div>' +
-        '</div></section>' +
-        '<section class="xs-menu" id="xsMenu"><div class="wrap">' +
-        '<p class="xs-kicker">On the Christmas menu</p><h2 class="xs-h2">Made for the holidays</h2>' +
-        soon.items.map(function (b, i) {
-          return '<article class="xs-row' + (i % 2 ? ' xs-flip' : '') + '"><img src="' + esc(b.photo) + '" alt="' + esc(b.name) + ' from Sugar Lane" loading="lazy">' +
-            '<div class="xs-copy"><span class="xs-pill">Coming soon</span><h3>' + esc(b.name) + '</h3><p>' + esc(b.text) + '</p>' +
-            (b.list ? '<ul class="xs-list">' + b.list.map(function (l) {
-              var k = l.indexOf(':');
-              return '<li>' + (k > 0 ? '<b>' + esc(l.slice(0, k)) + '</b>' + esc(l.slice(k)) : esc(l)) + '</li>';
-            }).join('') + '</ul>' : '') + '</div></article>';
-        }).join('') +
-        '</div></section>' +
-        '<section class="xs-how"><div class="wrap"><p class="xs-kicker">How the presale works</p><ol class="xs-steps">' +
-        (soon.steps || []).map(function (st, i) {
-          return '<li><span>' + (i + 1) + '</span><h3>' + esc(st[0]) + '</h3><p>' + esc(st[1]) + '</p></li>';
-        }).join('') + '</ol>' +
-        '<p class="xs-foot">Need something sooner? <a href="/book/">Send us a custom request</a>.</p>' +
-        '</div></section>';
-      return;
-    }
+    if (!seasons.length && soon) { el.innerHTML = xsPage(soon, null); return; }
     if (!seasons.length) {
       var th0 = CONTENT.seasonDefault;
       el.innerHTML = '<section class="season" style="' + themeVars(th0, 0) + '"><div class="wrap"><div class="season-card">' +
@@ -681,7 +651,8 @@
     }
     var spots = (data.locations || []).filter(function (l) { return !isDelivery(l); }).map(shortSpot);
     var inCart = cartSeason();
-    el.innerHTML = seasons.map(function (s, si) {
+    var xsOpen = soon && seasons[0].name.toLowerCase() === soon.name.toLowerCase();
+    el.innerHTML = xsOpen ? xsPage(soon, seasons[0], spots, inCart) : seasons.map(function (s, si) {
       var th = seasonTheme(s.name);
       var boxes = s.boxes.map(function (b, i) {
         var it = byId(b.id), q = qtyOf(b.id), soldOut = b.left === 0;
@@ -732,6 +703,64 @@
       if (b.classList.contains('add')) changeQty(id, +1); else if (b.classList.contains('sub')) changeQty(id, -1);
       renderSeasonal();
     };
+  }
+
+  /** The Christmas-style presale page. s = the open season (with Add buttons), or null for "coming soon". */
+  function xsPage(soon, s, spots, inCart) {
+    var ig = 'https://www.instagram.com/sugarlane_ok/';
+    var open = !!(s && s.open);
+    var mine = open && inCart && inCart.key === s.key;
+    var count = mine ? state.cart.reduce(function (t, c) { return t + c.qty; }, 0) : 0;
+    var used = {};
+    var buyHtml = function (item) {
+      if (!open || !item.match) return '';
+      var re = new RegExp(item.match, 'i');
+      var boxes = s.boxes.filter(function (b) { return !used[b.id] && re.test(b.name); });
+      if (!boxes.length) return '';
+      return '<div class="xs-buys">' + boxes.map(function (b) {
+        used[b.id] = 1;
+        var it = byId(b.id), q = qtyOf(b.id), soldOut = b.left === 0;
+        var right = soldOut ? '<span class="xs-flag">Sold out</span>' : !it ? '' : q ? stepperHtml(it, q)
+          : '<button class="xs-add add" data-id="' + b.id + '">Add</button>';
+        return '<div class="xs-buy' + (soldOut ? ' off' : '') + '"><div><b>' + esc(b.name) + '</b><span>' + esc(b.inside) +
+          (b.inside ? ' · ' : '') + money(b.priceCents) + '</span></div>' + right + '</div>';
+      }).join('') + '</div>';
+    };
+    var intro = open ? (soon.openIntro || soon.intro).replace('{date}', seasonDays(s)) : soon.intro;
+    var steps = (open && soon.openSteps) || soon.steps || [];
+    var where = s && (s.place || (spots && spots.length ? spots.join(' or ') : ''));
+    return '<section class="xs-hero"><img class="xs-hero-img" src="' + esc(soon.hero) + '" alt="Christmas cinnamon rolls, cookies, cake pops and Rice Krispie treats from Sugar Lane">' +
+      '<div class="xs-hero-text">' +
+      '<p class="xs-kicker">' + esc(soon.kicker) + '</p>' +
+      '<h1 class="xs-title">' + esc(soon.name) + ' Presale</h1>' +
+      '<p class="xs-soon">' + (open ? 'Now open' : 'Coming soon') + '</p>' +
+      '<p class="xs-intro">' + esc(intro) + '</p>' + countdownHtml() +
+      '<div class="xs-actions"><a class="xs-btn" href="#xsMenu">' + (open ? 'Order now' : 'See the menu') + '</a>' +
+      '<a class="xs-btn xs-btn-line" href="' + ig + '" target="_blank" rel="noopener">Follow on Instagram</a></div>' +
+      '</div></section>' +
+      '<section class="xs-menu" id="xsMenu"><div class="wrap">' +
+      '<p class="xs-kicker">On the Christmas menu</p><h2 class="xs-h2">Made for the holidays</h2>' +
+      soon.items.map(function (b, i) {
+        return '<article class="xs-row' + (i % 2 ? ' xs-flip' : '') + '"><img src="' + esc(b.photo) + '" alt="' + esc(b.name) + ' from Sugar Lane" loading="lazy">' +
+          '<div class="xs-copy"><span class="xs-pill">' + (open ? 'Order now' : 'Coming soon') + '</span><h3>' + esc(b.name) + '</h3><p>' + esc(b.text) + '</p>' +
+          (b.list && !(open && b.hideListWhenOpen) ? '<ul class="xs-list">' + b.list.map(function (l) {
+            var k = l.indexOf(':');
+            return '<li>' + (k > 0 ? '<b>' + esc(l.slice(0, k)) + '</b>' + esc(l.slice(k)) : esc(l)) + '</li>';
+          }).join('') + '</ul>' : '') + buyHtml(b) + '</div></article>';
+      }).join('') +
+      '</div></section>' +
+      '<section class="xs-how"><div class="wrap"><p class="xs-kicker">How the presale works</p><ol class="xs-steps">' +
+      steps.map(function (st, i) {
+        return '<li><span>' + (i + 1) + '</span><h3>' + esc(st[0]) + '</h3><p>' + esc(st[1]) + '</p></li>';
+      }).join('') + '</ol>' +
+      (s ? '<div class="xs-info">' +
+        (s.close ? '<div><span>Orders close</span><b>' + esc(seasonDate(s.close)) + '</b></div>' : '') +
+        '<div><span>Pickup</span><b>' + esc(seasonDays(s, ' & ')) + (s.time ? ' · ' + esc(s.time.replace(/\s*-\s*/, ' – ')) : '') + '</b></div>' +
+        (where ? '<div><span>Where</span><b>' + esc(where) + '</b></div>' : '') +
+        '</div><p class="xs-note">We hold your card and only charge it once we confirm your order.</p>' : '') +
+      '<p class="xs-foot">Need something sooner? <a href="/book/">Send us a custom request</a>.</p>' +
+      '</div></section>' +
+      (mine ? '<div class="xs-cart"><button class="season-checkout">Check out · ' + count + (count === 1 ? ' item' : ' items') + ' · ' + money2(subtotal()) + '</button></div>' : '');
   }
 
   // The title is sized so its longest word fits on one line ("THANKSGIVING" gets smaller than "EASTER").
