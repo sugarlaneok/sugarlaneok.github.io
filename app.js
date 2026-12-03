@@ -1258,7 +1258,7 @@
       '<span>Email me when seasonal presales open, plus occasional specials and deals. <span class="hint">Unsubscribe anytime.</span></span></label>' +
       '<div class="field"><label for="notes">Anything we should know? <span class="hint">(optional)</span></label>' +
       '<textarea id="notes" placeholder="Colors, theme, the occasion, allergies…">' + esc(state.notes) + '</textarea></div>' +
-      '<div class="field"><span class="label">How did you hear about us?</span><div class="heard-chips">' +
+      '<div class="field" id="heardField"><span class="label">How did you hear about us? <span class="req">Required</span></span><div class="heard-chips">' +
       HEARD_OPTIONS.map(function (o) {
         return '<button class="chip heard-chip' + (c.heard === o ? ' selected' : '') + '" data-v="' + o + '">' + o + '</button>';
       }).join('') + '</div>' +
@@ -1271,7 +1271,7 @@
       'We place a hold on your card when you order and only charge it if your order is approved.</p>' +
       (data.cancellationPolicy ? '<p>↩︎ ' + esc(data.cancellationPolicy) + '</p>' : '') +
       (data.allergenNote ? '<p>⚠️ ' + esc(data.allergenNote) + '</p>' : '') +
-      '<label class="check" style="color:var(--ink);margin-top:10px"><input type="checkbox" id="agree"' + (c.agree ? ' checked' : '') + '> I\'ve read and agree to these policies.</label></div>';
+      '<label class="check" id="agreeField" style="color:var(--ink);margin-top:10px"><input type="checkbox" id="agree"' + (c.agree ? ' checked' : '') + '> <span>I\'ve read and agree to these policies. <span class="req">Required</span></span></label></div>';
     app.innerHTML = html;
 
     app.oninput = function (e) {
@@ -1327,12 +1327,53 @@
       c.phone.replace(/\D/g, '').length >= 10 && !!c.heard && (c.heard !== 'Other' || !!String(c.heardOther || '').trim()) && c.agree;
   }
 
+  /** What's still missing on the Your info step, in page order. */
+  function missingDetails() {
+    var c = state.customer, out = [];
+    if (c.name.trim().length < 2) out.push({ el: 'name', short: 'your name', msg: 'Please enter your full name.' });
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email.trim())) out.push({ el: 'email', short: 'your email', msg: 'Please enter a valid email so we can send your confirmation.' });
+    if (c.phone.replace(/\D/g, '').length < 10) out.push({ el: 'phone', short: 'your phone', msg: 'Please enter a 10-digit cell phone number.' });
+    if (!c.heard) out.push({ el: 'heardField', short: 'how you heard about us', msg: 'Please pick one: how did you hear about us?' });
+    else if (c.heard === 'Other' && !String(c.heardOther || '').trim()) out.push({ el: 'heardField', short: 'where you found us', msg: 'Please tell us where you found us.' });
+    if (!c.agree) out.push({ el: 'agreeField', short: 'agree to the policies', msg: 'Please check the box to agree to the policies.' });
+    return out;
+  }
+
+  // Red note under each missing field (only after they've tried to continue).
+  function showMissing(list) {
+    app.querySelectorAll('.missing-msg').forEach(function (m) { m.remove(); });
+    app.querySelectorAll('.is-missing').forEach(function (m) { m.classList.remove('is-missing'); });
+    list.forEach(function (m) {
+      var el = document.getElementById(m.el);
+      if (!el) return;
+      var box = el.id === 'agreeField' ? el : (el.closest('.field') || el);
+      box.classList.add('is-missing');
+      var note = document.createElement('div');
+      note.className = 'missing-msg';
+      note.setAttribute('role', 'alert');
+      note.textContent = m.msg;
+      box.insertAdjacentElement(box.tagName === 'LABEL' ? 'afterend' : 'beforeend', note);
+    });
+  }
+
   function renderDetailsBar() {
-    var ok = detailsOk();
-    setCheckoutBar('<div class="sum"><b>' + money2(subtotal()) + '</b><div>' +
-      (ok ? 'Next: review and pay' : 'Add your name, email and phone, tell us how you heard about us, and agree to the policies') + '</div></div>' +
-      '<button class="btn btn-primary" id="next"' + (ok ? '' : ' disabled') + '>Review →</button>');
-    $('#next').onclick = function () { goStep('pay'); };
+    var missing = missingDetails(), ok = !missing.length;
+    if (state.triedNext) showMissing(missing);
+    var needs = missing.map(function (m) { return m.short; }).filter(function (v, i, arr) { return arr.indexOf(v) === i; });
+    setCheckoutBar('<div class="sum"><b>' + money2(subtotal()) + '</b><div' + (ok ? '' : ' class="sum-need"') + '>' +
+      (ok ? 'Next: review and pay' : 'Still needed: ' + esc(needs.join(', '))) + '</div></div>' +
+      '<button class="btn btn-primary' + (ok ? '' : ' btn-soft') + '" id="next">Review →</button>');
+    $('#next').onclick = function () {
+      var list = missingDetails();
+      if (!list.length) { state.triedNext = false; return goStep('pay'); }
+      state.triedNext = true;
+      showMissing(list);
+      var first = document.getElementById(list[0].el);
+      if (first) {
+        (first.id === 'agreeField' ? first : (first.closest('.field') || first)).scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (first.tagName === 'INPUT') setTimeout(function () { first.focus({ preventScroll: true }); }, 350);
+      }
+    };
   }
 
   // ----- review & pay -----
