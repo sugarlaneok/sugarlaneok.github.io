@@ -212,7 +212,7 @@
   }
   /** "Halloween" -> "Halloween Cookies"; a season already named for its treat stays as it is. */
   function treatsName(season) {
-    return /\b(cookies?|rolls?|cakes?|cupcakes?|pies?|pops?|treats?)\b/i.test(season) ? season : season + ' Cookies';
+    return /\b(cookies?|rolls?|cakes?|cupcakes?|pies?|pops?|treats?)\b/i.test(season) ? season : season + (/christmas|holiday|xmas/i.test(season) ? ' Cinnamon Rolls & Treat Boxes' : ' Cookies');
   }
   function pageTitle(r) {
     var p = SEO[r] || SEO[r.split('/')[0]];
