@@ -749,14 +749,28 @@
       '</div></section>' +
       (open ? '<section class="xs-pick" id="xsPick"><div class="wrap">' +
         '<p class="xs-kicker">Order now</p><h2 class="xs-h2">Pick your Christmas treats</h2><div class="xs-cards">' +
-        s.boxes.map(function (b) {
-          var it = byId(b.id), q = qtyOf(b.id), soldOut = b.left === 0;
-          var right = soldOut ? '<span class="xs-flag">Sold out</span>' : !it ? '' : q ? stepperHtml(it, q)
-            : '<button class="xs-add add" data-id="' + b.id + '">Add to cart</button>';
-          return '<div class="xs-card' + (soldOut ? ' off' : '') + '"><img src="' + esc(cartPhoto(b) || '') + '" alt="' + esc(b.name) + '" loading="lazy">' +
-            '<div class="xs-card-body"><h3>' + esc(b.name) + '</h3><p>' + esc(b.inside) + '</p>' +
-            '<div class="xs-card-foot"><b>' + money(b.priceCents) + '</b>' + right + '</div></div></div>';
-        }).join('') + '</div>' +
+        (function () {
+          // One card per menu item (rolls, treat box); each size is a line with its own price and button.
+          var seen = {};
+          var groups = soon.items.filter(function (x) { return x.match; }).map(function (x) {
+            var re = new RegExp(x.match, 'i');
+            return { item: x, boxes: s.boxes.filter(function (b) { if (seen[b.id] || !re.test(b.name)) return false; seen[b.id] = 1; return true; }) };
+          }).filter(function (g) { return g.boxes.length; });
+          s.boxes.forEach(function (b) { if (!seen[b.id]) groups.push({ item: { name: b.name, photo: '' }, boxes: [b] }); });
+          return groups.map(function (g) {
+            var lines = g.boxes.map(function (b) {
+              var it = byId(b.id), q = qtyOf(b.id), soldOut = b.left === 0;
+              var right = soldOut ? '<span class="xs-flag">Sold out</span>' : !it ? '' : q ? stepperHtml(it, q)
+                : '<button class="xs-add add" data-id="' + b.id + '" aria-label="Add ' + esc(b.name) + ' to cart">Add</button>';
+              var label = g.boxes.length > 1 ? b.inside : b.inside;
+              return '<div class="xs-opt' + (soldOut ? ' off' : '') + '"><div class="xs-opt-text"><span>' + esc(label) + '</span><b>' + money(b.priceCents) + '</b></div>' + right + '</div>';
+            }).join('');
+            var photo = g.item.photo ? sm(g.item.photo) : cartPhoto(g.boxes[0]);
+            return '<div class="xs-card"><img src="' + esc(photo || '') + '" alt="' + esc(g.item.name) + ' from Sugar Lane" loading="lazy">' +
+              '<div class="xs-card-body"><h3>' + esc(g.item.name) + '</h3>' + (g.item.short ? '<p>' + esc(g.item.short) + '</p>' : '') + lines + '</div></div>';
+          }).join('');
+        })() +
+        '</div>' +
         '<div class="xs-pick-cd">' + countdownHtml() + '</div>' +
         '<p class="xs-pick-note">Pickup ' + esc(seasonDays(s, ' & ')) + (s.time ? ', ' + esc(s.time.replace(/\s*-\s*/, ' – ')) : '') +
         ' · <a href="/seasonal/#xsMenu" data-jump="xsMenu">See what’s inside each one</a></p>' +
