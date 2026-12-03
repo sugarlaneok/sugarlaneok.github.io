@@ -107,6 +107,15 @@
   function plural(n, unit) { return unit === 'dozen' ? n + ' dozen' : n + ' ' + unit + (n === 1 ? '' : 's'); }
   /** The small (640px wide) copy of a photo, for thumbnails. build_pages.py makes one for every photo. */
   function sm(f) { return /\.webp$/.test(f) ? f.replace(/\.webp$/, '-sm.webp') : f; }
+  /** Cart thumbnail: presale boxes use the matching Christmas menu photo, everything else its group photo. */
+  function cartPhoto(it) {
+    var soon = CONTENT.comingSoon;
+    if (soon && /^seasonal-/.test(it.id)) {
+      var hit = soon.items.filter(function (x) { return x.match && new RegExp(x.match, 'i').test(it.name); })[0];
+      if (hit) return sm(hit.photo);
+    }
+    return photoFor(groupOf(it.category));
+  }
   function photoFor(group) { var p = CONTENT.photos[group]; return Array.isArray(p) ? p[0] : p; }
 
   function cartLines() {
@@ -1015,7 +1024,7 @@
         '<button class="btn btn-primary" id="browse">Browse the menu</button></div>';
     } else {
       html += lines.map(function (l) {
-        var photo = photoFor(groupOf(l.it.category));
+        var photo = cartPhoto(l.it);
         return '<div class="cart-line">' + (photo ? '<img src="' + esc(photo) + '" alt="">' : '<div class="thumb"></div>') +
           '<div class="info"><div class="name">' + esc(l.it.picks ? l.it.name : l.it.name) + '</div>' +
           '<div class="sub">' + esc(l.it.picks ? l.picks.join(', ') : l.it.category) + '</div>' +

@@ -192,6 +192,7 @@ window.SUGAR_LANE_CONTENT = {
   // A list makes a collage. Missing = branded placeholder.
   photos: {
     'Cinnamon Rolls Presale': 'images/roll-side.webp',
+    'Christmas Presale': 'images/xmas-hero-7.webp',
     'Classic Cookies': 'images/flavor-chocolate-chip-styled.webp',
     'Specialty Cookies': 'images/flavor-cookies-styled.webp',
     'Cupcakes': 'images/cupcakes-rosette.webp',
