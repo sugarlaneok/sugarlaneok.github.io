@@ -735,7 +735,7 @@
       '<h1 class="xs-title">' + esc(soon.name) + ' Presale</h1>' +
       '<p class="xs-soon">' + (open ? 'Now open' : 'Coming soon') + '</p>' +
       '<p class="xs-intro">' + esc(intro) + '</p>' + countdownHtml() +
-      '<div class="xs-actions"><a class="xs-btn" href="#xsMenu">' + (open ? 'Order now' : 'See the menu') + '</a>' +
+      '<div class="xs-actions"><a class="xs-btn" href="/seasonal/#xsMenu" data-jump="xsMenu">' + (open ? 'Order now' : 'See the menu') + '</a>' +
       '<a class="xs-btn xs-btn-line" href="' + ig + '" target="_blank" rel="noopener">Follow on Instagram</a></div>' +
       '</div></section>' +
       '<section class="xs-menu" id="xsMenu"><div class="wrap">' +
@@ -1642,6 +1642,15 @@
   }
 
   /** Slide-down bar on every page (except the presale page itself) linking to the presale. */
+  // In-page jump links (the page has <base href="/">, so a bare "#id" link would go to the homepage).
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-jump]');
+    var target = a && document.getElementById(a.getAttribute('data-jump'));
+    if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
   function presaleBanner() {
     var st = countdownState();
     if (!st || st.closed || /^\/seasonal/.test(location.pathname) || document.querySelector('.promo')) return;
