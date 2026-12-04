@@ -227,6 +227,8 @@ window.SUGAR_LANE_CONTENT = {
   // Shown on the Seasonal page while no presale is open. Delete this block to go back to the plain "no presale" note.
   // Countdown + "spots left" on the Seasonal page (shows before and during the presale).
   // Spots start at `spots` on `start` and drop by 1 every `dropEveryDays` days (never below 1). Times are Oklahoma time.
+  // Directions link for the Walmart pickup spot (shown at checkout and after ordering).
+  pickupMap: 'https://maps.apple/p/CvwBp5KZyTdTFZ',
   presaleCountdown: { start: '2026-12-01', end: '2026-12-19', spots: 10, dropEveryDays: 2 },
   comingSoon: {
     name: 'Christmas',

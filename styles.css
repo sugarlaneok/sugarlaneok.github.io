@@ -736,3 +736,10 @@ a.product { color: inherit; text-decoration: none; }
 label.check.is-missing { outline: 2px solid #e57373; outline-offset: 6px; border-radius: 8px; }
 .checkout-bar .sum .sum-need { color: #c62828; font-weight: 600; white-space: normal; }
 .btn-soft { opacity: .75; }
+
+/* Pickup directions */
+.loc-note { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+.dir-link { color: var(--pink-dark); font-weight: 600; white-space: nowrap; }
+.done-where { margin: 14px auto 18px; padding: 14px 16px; border-radius: 14px; background: #fff; border: 1px solid var(--line); max-width: 420px; display: flex; flex-direction: column; gap: 4px; }
+.done-where span { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.done-where b { color: var(--ink); }

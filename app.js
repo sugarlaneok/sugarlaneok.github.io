@@ -528,6 +528,7 @@
     document.getElementById('menuLead').textContent = 'Order at least ' + r.standardDays + ' days ahead' +
       (r.rushDays < r.standardDays ? ' (rush orders ' + r.rushDays + '–' + (r.standardDays - 1) + ' days out add ' + r.rushPct + '%)' : '') +
       '. Your card isn\'t charged until we confirm your order.' +
+      (data.locations && data.locations.length === 1 ? ' Pickup is at ' + data.locations[0].replace(' – ', ', ') + '.' : '') +
       ' Need delivery? Just ask \u2013 a delivery fee may be added at Sugar Lane\u2019s discretion.';
     var grid = document.getElementById('menuGrid');
     var customHref = '/book/';
@@ -1145,7 +1146,9 @@
         var sel = cust.location === loc;
         var fee = isDelivery(loc) ? ' <span class="muted">(+' + money2(data.rules.deliveryFeeCents) + ')</span>' : '';
         return '<label class="choice' + (sel ? ' selected' : '') + '"><input type="radio" name="loc" value="' + esc(loc) + '"' + (sel ? ' checked' : '') + '><span>' + esc(loc) + fee + '</span></label>';
-      }).join('') + '</div></div>' +
+      }).join('') + '</div>' +
+      (locs.length === 1 && !isDelivery(locs[0]) ? '<p class="loc-note">' + (season && season.place ? 'All ' + esc(season.name) + ' presale orders are picked up here.' : 'This is our only pickup spot.') + ' ' + directionsLink(locs[0]) + '</p>' : directionsLink(cust.location) ? '<p class="loc-note">' + directionsLink(cust.location) + '</p>' : '') +
+      '</div>' +
       '<div class="field" id="addrField"' + (isDelivery(cust.location) ? '' : ' hidden') + '>' +
       '<label for="addr">Delivery address</label><input type="text" id="addr" autocomplete="street-address" value="' + esc(cust.address) + '"></div>' +
       (season && season.place ? '' : '<p class="muted small" style="margin:10px 0 0">Need delivery instead? Tell us in the notes on the next step &ndash; a delivery fee may be added at Sugar Lane&rsquo;s discretion.</p>') + '</div>';
@@ -1229,6 +1232,15 @@
       '<div class="times">' + day.times.map(function (t) {
         return '<button class="chip time-chip' + (state.slot === t.key ? ' selected' : '') + '" data-key="' + t.key + '">' + esc(t.label) + '</button>';
       }).join('') + '</div>';
+  }
+
+  /** Directions link for a pickup place (her Walmart has a saved Apple Maps pin). */
+  function mapsUrl(loc) {
+    if (/walmart/i.test(loc)) return CONTENT.pickupMap || 'https://maps.apple/p/CvwBp5KZyTdTFZ';
+    return 'https://maps.google.com/?q=' + encodeURIComponent(loc);
+  }
+  function directionsLink(loc) {
+    return loc && !isDelivery(loc) ? '<a class="dir-link" href="' + esc(mapsUrl(loc)) + '" target="_blank" rel="noopener">Get directions ↗</a>' : '';
   }
 
   function pickupReady() {
@@ -1418,7 +1430,7 @@
       (t.delivery ? '<div class="summary-line"><div>Delivery</div><div>' + money2(t.delivery) + '</div></div>' : '') +
       '<div class="summary-line"><div>Tax</div><div>' + money2(t.tax) + '</div></div>' +
       '<div class="summary-line summary-total"><div>Total</div><div>' + money2(t.total) + '</div></div>' +
-      '<p class="muted" style="margin:12px 0 0;font-size:14px">' + esc(slotText()) + ' · ' + esc(c.location) +
+      '<p class="muted" style="margin:12px 0 0;font-size:14px"><b style="color:var(--ink)">Pickup:</b> ' + esc(slotText()) + ' · ' + esc(c.location) + ' ' + directionsLink(c.location) +
       (c.address ? ' – ' + esc(c.address) : '') + '<br>' + esc(c.name) + ' · ' + esc(c.email) + ' · ' + esc(c.phone) + '</p></div>' +
       '<div class="notice">🔒 <b>You won\'t be charged yet.</b> We\'ll place a hold of ' + money2(t.total) + '. ' +
       'We\'ll approve or decline your order within ' + data.rules.reviewHours + ' hours. You\'re only charged if it\'s approved; otherwise the hold is released.</div>' +
@@ -1570,7 +1582,7 @@
     }).then(function (res) {
       busy = false;
       if (res.ok) {
-        var summary = { orderNo: res.orderNo, total: state.quote.totals.total, email: state.customer.email, when: slotText() };
+        var summary = { orderNo: res.orderNo, total: state.quote.totals.total, email: state.customer.email, when: slotText(), where: state.customer.location };
         track('purchase', { transaction_id: res.orderNo, value: summary.total / 100, currency: 'USD' });
         destroyPay();
         var keep = state.customer;
@@ -1604,9 +1616,10 @@
     var d = state.done || {};
     app.innerHTML = '<div class="done"><img src="images/logo-badge.png" alt=""><h2>Order received!</h2>' +
       '<p>Order <b>' + esc(d.orderNo) + '</b>' + (d.when ? ' for <b>' + esc(d.when) + '</b>' : '') + '.</p>' +
+      (d.where ? '<div class="done-where"><span>Pickup at</span><b>' + esc(d.where) + '</b>' + directionsLink(d.where) + '</div>' : '') +
       '<div class="notice" style="text-align:left">You have <b>not</b> been charged yet. ' +
       'We\'ll review your order within ' + data.rules.reviewHours + ' hours. We\'ll email <b>' + esc(d.email) +
-      '</b> when it\'s approved (that\'s when your card is charged ' + money2(d.total || 0) + ') or if we can\'t make it (the hold is released).</div>' +
+      '</b> when it\'s approved (that\'s when your card is charged ' + money2(d.total || 0) + ') or if we can\'t make it (the hold is released). Both emails include your pickup time and place.</div>' +
       '<button class="btn btn-ghost" id="again">Back to the site</button></div>';
     $('#again').onclick = function () { state.step = 'pickup'; state.done = null; save(); backToShop('home'); };
   }
