@@ -171,6 +171,8 @@
   .owed .row b { display: block; font-size: 17px; color: var(--ink); }
   .paybtns { display: flex; gap: 8px; margin-bottom: 4px; } .paybtns .btn { margin: 0; flex: 1; font-size: 15px; padding: 12px 8px; }
   .card .amt { font-weight: 800; font-size: 17px; white-space: nowrap; }
+  .dayhdr { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; font-size: 15px; margin: 14px 4px 6px; }
+  .dayhdr b { font-variant-numeric: tabular-nums; } .dayhdr small { font-weight: 600; color: var(--ink-2); font-size: 12px; margin-left: 6px; }
   .payrange { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin: 6px 0 12px; }
   .payrange .prow { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; color: var(--ink-2); padding: 3px 0; }
   .payrange .prow b { color: var(--ink); font-variant-numeric: tabular-nums; } .payrange .prow.main b { font-size: 18px; }
@@ -791,7 +793,7 @@
       '<p class="hint">Use “Add a sale” for shows or cash sales. Online and custom orders show up here on their own once they’re paid, and count toward your pay on their pickup or delivery day.</p>';
     var rg = payRange(), R = A.payR || 'all';
     var opts = [['week', 'This week'], ['last', 'Last week'], ['month', 'This month'], ['lastmonth', 'Last month'], ['all', 'All'], ['custom', 'Pick dates']];
-    h += '<div class="sec">Your pay by sale</div><div class="chips" id="pRange">' + opts.map(function (o) { return '<button data-r="' + o[0] + '"' + (o[0] === R ? ' class="on"' : '') + '>' + o[1] + '</button>'; }).join('') + '</div>';
+    h += '<div class="sec">Your pay by pickup date</div><div class="chips" id="pRange">' + opts.map(function (o) { return '<button data-r="' + o[0] + '"' + (o[0] === R ? ' class="on"' : '') + '>' + o[1] + '</button>'; }).join('') + '</div>';
     if (R === 'custom') h += '<div class="two"><div class="field"><label for="pFrom">From</label><input id="pFrom" type="date" value="' + esc(A.payFrom || '') + '"></div><div class="field"><label for="pTo">To</label><input id="pTo" type="date" value="' + esc(A.payTo || '') + '"></div></div>';
     var sales = d.sales.filter(function (x) { return inRange(x.date, rg); }), paidL = d.paid.filter(function (x) { return inRange(x.date, rg); });
     var done = sales.filter(function (x) { return x.date <= today; }), soon = sales.filter(function (x) { return x.date > today; });
@@ -805,14 +807,27 @@
       '<div class="prow"><span>Paid to you</span><b>' + dollars(paidL.reduce(function (a, x) { return a + (Number(x.amount) || 0); }, 0)) + '</b></div>' +
       (soon.length ? '<div class="prow"><span>Not picked up yet · ' + soon.length + (soon.length === 1 ? ' order' : ' orders') + '</span><b>' + dollars(soon.reduce(function (a, x) { return a + (Number(x.laney) || 0); }, 0)) + '</b></div>' : '') + '</div>';
     var missing = sales.filter(function (x) { return x.ingredients === ''; }).length;
-    h += 
-      (missing ? '<p class="hint" style="margin:-4px 4px 10px">Tap a sale marked <span class="pill warn">Add ingredients</span> so your pay is right.</p>' : '') +
-      (sales.length ? sales.map(function (x) {
-        return '<div class="card" data-pay="' + esc(x.id) + '"><div class="top"><span class="nm">' + esc(x.name) + '</span><span class="amt">' + dollars(x.laney) + '</span></div>' +
-          '<div class="sub">' + esc(shortDay(x.date)) + ' · ' + esc(x.what) + '</div>' +
-          '<div class="sub">Price ' + dollars(x.price) + ' · Sugar Lane ' + dollars(x.shop) + (x.perHour !== '' ? ' · ' + dollars(x.perHour) + '/hr' : '') + '</div>' +
-          ((x.ingredients === '' || x.date > today) ? '<div style="margin-top:6px">' + (x.date > today ? '<span class="pill">Not picked up yet</span> ' : '') + (x.ingredients === '' ? '<span class="pill warn">Add ingredients</span>' : '') + '</div>' : '') + '</div>';
-      }).join('') : '<div class="empty">No sales in these dates.</div>');
+    var tot = function (list) { return list.reduce(function (a, x) { return a + (Number(x.laney) || 0); }, 0); };
+    var card = function (x) {
+      return '<div class="card" data-pay="' + esc(x.id) + '"><div class="top"><span class="nm">' + esc(x.name) + '</span><span class="amt">' + dollars(x.laney) + '</span></div>' +
+        '<div class="sub">' + esc(x.what) + '</div>' +
+        '<div class="sub">Price ' + dollars(x.price) + ' · Sugar Lane ' + dollars(x.shop) + (x.perHour !== '' ? ' · ' + dollars(x.perHour) + '/hr' : '') + '</div>' +
+        (x.ingredients === '' ? '<div style="margin-top:6px"><span class="pill warn">Add ingredients</span></div>' : '') + '</div>';
+    };
+    var byDay = function (list, asc) {
+      var days = [];
+      list.forEach(function (x) { if (days.indexOf(x.date) < 0) days.push(x.date); });
+      days.sort(function (p, q) { return asc ? (p < q ? -1 : 1) : (p < q ? 1 : -1); });
+      return days.map(function (dd) {
+        var its = list.filter(function (x) { return x.date === dd; });
+        return '<div class="dayhdr"><span>' + (dd ? esc(dayLbl(dd, { weekday: 'short', month: 'short', day: 'numeric' })) : 'No date') +
+          '<small>' + its.length + (its.length === 1 ? ' order' : ' orders') + '</small></span><b>' + dollars(tot(its)) + '</b></div>' + its.map(card).join('');
+      }).join('');
+    };
+    h += (missing ? '<p class="hint" style="margin:-4px 4px 10px">Tap a sale marked <span class="pill warn">Add ingredients</span> so your pay is right.</p>' : '') +
+      '<div class="sec">Picked up · you’ve earned ' + dollars(tot(done)) + '</div>' +
+      (done.length ? byDay(done, false) : '<div class="empty">Nothing picked up in these dates yet.</div>') +
+      (soon.length ? '<div class="sec">Not picked up yet · ' + dollars(tot(soon)) + '</div><p class="hint" style="margin:-4px 4px 6px">Each day’s amount is added to what you’re owed on that pickup day.</p>' + byDay(soon, true) : '');
     h += '<div class="sec">Paid to you</div>' + (paidL.length ? paidL.map(function (x) {
       return '<div class="card" style="cursor:default"><div class="top"><span class="nm">' + esc(shortDay(x.date)) + '</span><span class="amt">' + dollars(x.amount) + '</span></div>' +
         (x.note ? '<div class="sub">' + esc(x.note) + '</div>' : '') + '</div>';
