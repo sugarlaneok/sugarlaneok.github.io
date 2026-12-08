@@ -171,6 +171,9 @@
   .owed .row b { display: block; font-size: 17px; color: var(--ink); }
   .paybtns { display: flex; gap: 8px; margin-bottom: 4px; } .paybtns .btn { margin: 0; flex: 1; font-size: 15px; padding: 12px 8px; }
   .card .amt { font-weight: 800; font-size: 17px; white-space: nowrap; }
+  .payrange { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin: 6px 0 12px; }
+  .payrange .prow { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; color: var(--ink-2); padding: 3px 0; }
+  .payrange .prow b { color: var(--ink); font-variant-numeric: tabular-nums; } .payrange .prow.main b { font-size: 18px; }
 </style>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -754,6 +757,19 @@
   function dollars(x) { return (x < 0 ? '−$' : '$') + Math.abs(Number(x || 0)).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
   function pct(x) { return Math.round(Number(x || 0) * 100) + '%'; }
   function shortDay(s) { return s ? dayLbl(s, { weekday: 'short', month: 'numeric', day: 'numeric' }) : ''; }
+  function ymdOf(dt) { return dt.getFullYear() + '-' + ('0' + (dt.getMonth() + 1)).slice(-2) + '-' + ('0' + dt.getDate()).slice(-2); }
+  function payRange() {
+    var t = (A.data && A.data.today) || ymdOf(new Date()), p = t.split('-'), now = new Date(+p[0], +p[1] - 1, +p[2]);
+    var mon = new Date(now); mon.setDate(now.getDate() - ((now.getDay() + 6) % 7));
+    var r = A.payR || 'all';
+    if (r === 'week') return [ymdOf(mon), t];
+    if (r === 'last') { var a = new Date(mon); a.setDate(mon.getDate() - 7); var b = new Date(mon); b.setDate(mon.getDate() - 1); return [ymdOf(a), ymdOf(b)]; }
+    if (r === 'month') return [t.slice(0, 8) + '01', t];
+    if (r === 'lastmonth') { var lm = new Date(+p[0], +p[1] - 2, 1), le = new Date(+p[0], +p[1] - 1, 0); return [ymdOf(lm), ymdOf(le)]; }
+    if (r === 'custom') return [A.payFrom || '', A.payTo || ''];
+    return ['', ''];
+  }
+  function inRange(d, rg) { return (!rg[0] || (d && d >= rg[0])) && (!rg[1] || (d && d <= rg[1])); }
   function drawPay(pane) {
     pane.onclick = null;
     if (!A.pay) {
@@ -770,21 +786,37 @@
       '<div class="row"><span><b>' + dollars(d.earned) + '</b>You’ve earned</span><span><b>' + dollars(d.paidTotal) + '</b>Paid to you</span><span><b>' + dollars(d.shopTotal) + '</b>Sugar Lane’s share</span></div></div>' +
       '<div class="paybtns"><button class="btn green" id="pPaid">+ I got paid</button><button class="btn outline" id="pAdd">+ Add a sale</button></div>' +
       '<p class="hint">Use “Add a sale” for shows or cash sales. Online and custom orders show up here on their own once they’re paid.</p>';
-    var missing = d.sales.filter(function (x) { return x.ingredients === ''; }).length;
-    h += '<div class="sec">Your pay by sale</div>' +
+    var rg = payRange(), R = A.payR || 'all';
+    var opts = [['week', 'This week'], ['last', 'Last week'], ['month', 'This month'], ['lastmonth', 'Last month'], ['all', 'All'], ['custom', 'Pick dates']];
+    h += '<div class="sec">Your pay by sale</div><div class="chips" id="pRange">' + opts.map(function (o) { return '<button data-r="' + o[0] + '"' + (o[0] === R ? ' class="on"' : '') + '>' + o[1] + '</button>'; }).join('') + '</div>';
+    if (R === 'custom') h += '<div class="two"><div class="field"><label for="pFrom">From</label><input id="pFrom" type="date" value="' + esc(A.payFrom || '') + '"></div><div class="field"><label for="pTo">To</label><input id="pTo" type="date" value="' + esc(A.payTo || '') + '"></div></div>';
+    var sales = d.sales.filter(function (x) { return inRange(x.date, rg); }), paidL = d.paid.filter(function (x) { return inRange(x.date, rg); });
+    var sum = function (k) { return sales.reduce(function (a, x) { return a + (Number(x[k]) || 0); }, 0); };
+    var hrs = sum('hours');
+    h += '<div class="payrange"><div class="prow main"><span>You made</span><b>' + dollars(sum('laney')) + '</b></div>' +
+      '<div class="prow"><span>After setting aside ' + pct(d.taxPct) + ' for tax</span><b>' + dollars(sum('afterTax')) + '</b></div>' +
+      '<div class="prow"><span>Sugar Lane’s share</span><b>' + dollars(sum('shop')) + '</b></div>' +
+      '<div class="prow"><span>Sales (before tax) · ' + sales.length + (sales.length === 1 ? ' sale' : ' sales') + '</span><b>' + dollars(sum('price')) + '</b></div>' +
+      (hrs ? '<div class="prow"><span>Per hour (sales with hours)</span><b>' + dollars(sales.filter(function (x) { return Number(x.hours) > 0; }).reduce(function (a, x) { return a + (Number(x.laney) || 0); }, 0) / hrs) + '</b></div>' : '') +
+      '<div class="prow"><span>Paid to you</span><b>' + dollars(paidL.reduce(function (a, x) { return a + (Number(x.amount) || 0); }, 0)) + '</b></div></div>';
+    var missing = sales.filter(function (x) { return x.ingredients === ''; }).length;
+    h += 
       (missing ? '<p class="hint" style="margin:-4px 4px 10px">Tap a sale marked <span class="pill warn">Add ingredients</span> so your pay is right.</p>' : '') +
-      (d.sales.length ? d.sales.map(function (x) {
+      (sales.length ? sales.map(function (x) {
         return '<div class="card" data-pay="' + esc(x.id) + '"><div class="top"><span class="nm">' + esc(x.name) + '</span><span class="amt">' + dollars(x.laney) + '</span></div>' +
           '<div class="sub">' + esc(shortDay(x.date)) + ' · ' + esc(x.what) + '</div>' +
           '<div class="sub">Price ' + dollars(x.price) + ' · Sugar Lane ' + dollars(x.shop) + (x.perHour !== '' ? ' · ' + dollars(x.perHour) + '/hr' : '') + '</div>' +
           (x.ingredients === '' ? '<div style="margin-top:6px"><span class="pill warn">Add ingredients</span></div>' : '') + '</div>';
-      }).join('') : '<div class="empty">No sales yet.</div>');
-    h += '<div class="sec">Paid to you</div>' + (d.paid.length ? d.paid.map(function (x) {
+      }).join('') : '<div class="empty">No sales in these dates.</div>');
+    h += '<div class="sec">Paid to you</div>' + (paidL.length ? paidL.map(function (x) {
       return '<div class="card" style="cursor:default"><div class="top"><span class="nm">' + esc(shortDay(x.date)) + '</span><span class="amt">' + dollars(x.amount) + '</span></div>' +
         (x.note ? '<div class="sub">' + esc(x.note) + '</div>' : '') + '</div>';
-    }).join('') : '<div class="empty">No payments recorded yet.</div>');
+    }).join('') : '<div class="empty">No payments in these dates.</div>');
     pane.innerHTML = h;
+    ['pFrom', 'pTo'].forEach(function (idn) { var el = document.getElementById(idn); if (el) el.onchange = function () { A[idn === 'pFrom' ? 'payFrom' : 'payTo'] = el.value; drawPay(pane); }; });
     pane.onclick = function (e) {
+      var rb = e.target.closest('#pRange [data-r]');
+      if (rb) { A.payR = rb.getAttribute('data-r'); return drawPay(pane); }
       if (e.target.closest('#pPaid')) return paySheet('paid');
       if (e.target.closest('#pAdd')) return paySheet('add');
       var c = e.target.closest('[data-pay]');
