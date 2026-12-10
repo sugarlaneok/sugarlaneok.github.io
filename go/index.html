@@ -176,6 +176,7 @@
   .payrange { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin: 6px 0 12px; }
   .payrange .prow { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; color: var(--ink-2); padding: 3px 0; }
   .payrange .prow b { color: var(--ink); font-variant-numeric: tabular-nums; } .payrange .prow.main b { font-size: 18px; }
+  .payrange .prow.sm { font-size: 13px; padding-left: 12px; } .payrange hr { border: 0; border-top: 1px solid var(--line); margin: 6px 0; }
 </style>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -771,6 +772,30 @@
     if (r === 'custom') return [A.payFrom || '', A.payTo || ''];
     return ['', ''];
   }
+  // Tax estimate for Laney's pay (single filer, self-employed, Oklahoma). Rough 2027 numbers; Sugar Lane doesn't withhold.
+  function bracketTax(x, br) { var t = 0, lo = 0; for (var i = 0; i < br.length && x > lo; i++) { t += (Math.min(x, br[i][0]) - lo) * br[i][1]; lo = br[i][0]; } return t; }
+  function taxOn(se, w2) {
+    var net = Math.max(0, se) * 0.9235, seTax = net >= 400 ? net * 0.153 : 0;
+    var agi = Math.max(0, w2) + Math.max(0, se) - seTax / 2, pre = Math.max(0, agi - 16600);
+    var ti = pre - Math.min(0.2 * Math.max(0, se - seTax / 2), 0.2 * pre);
+    var fed = bracketTax(ti, [[12800, .10], [52025, .12], [109125, .22], [208325, .24], [264550, .32], [661375, .35], [1e12, .37]]);
+    var ok = bracketTax(Math.max(0, agi - 7350), [[3750, 0], [4900, .025], [7200, .035], [1e12, .045]]);
+    return { se: seTax, fed: fed, ok: ok };
+  }
+  function taxInfo() {
+    var d = A.pay || { sales: [] }, today = (A.data && A.data.today) || ymdOf(new Date()), yr = today.slice(0, 4);
+    var thisYr = d.sales.filter(function (x) { return String(x.date).slice(0, 4) === yr; });
+    var ytd = thisYr.filter(function (x) { return x.date <= today; }).reduce(function (a, x) { return a + (Number(x.laney) || 0); }, 0);
+    var all = thisYr.reduce(function (a, x) { return a + (Number(x.laney) || 0); }, 0);
+    var g = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+    var exp = g('slExpPay-' + yr), w2 = Number(g('slW2-' + yr)) || 0;
+    exp = exp === null || exp === '' ? (+yr <= 2026 ? Math.round(all) : 15000) : Number(exp) || 0;
+    var a = taxOn(exp, w2), b = taxOn(0, w2);
+    var t = { se: a.se - b.se, fed: a.fed - b.fed, ok: a.ok - b.ok };
+    t.total = t.se + t.fed + t.ok;
+    var due = [yr + '-04-15', yr + '-06-15', yr + '-09-15', (+yr + 1) + '-01-15'].filter(function (x) { return x >= today; })[0];
+    return { yr: yr, ytd: ytd, exp: exp, w2: w2, t: t, rate: exp > 0 ? t.total / exp : 0, due: due };
+  }
   function inRange(d, rg) { return (!rg[0] || (d && d >= rg[0])) && (!rg[1] || (d && d <= rg[1])); }
   function drawPay(pane) {
     pane.onclick = null;
@@ -798,14 +823,29 @@
     var sales = d.sales.filter(function (x) { return inRange(x.date, rg); }), paidL = d.paid.filter(function (x) { return inRange(x.date, rg); });
     var done = sales.filter(function (x) { return x.date <= today; }), soon = sales.filter(function (x) { return x.date > today; });
     var sum = function (k) { return done.reduce(function (a, x) { return a + (Number(x[k]) || 0); }, 0); };
-    var hrs = sum('hours');
+    var hrs = sum('hours'), TI = taxInfo();
     h += '<div class="payrange"><div class="prow main"><span>You made</span><b>' + dollars(sum('laney')) + '</b></div>' +
-      '<div class="prow"><span>After setting aside ' + pct(d.taxPct) + ' for tax</span><b>' + dollars(sum('afterTax')) + '</b></div>' +
+      '<div class="prow"><span>After setting aside ' + pct(TI.rate) + ' for taxes</span><b>' + dollars(sum('laney') * (1 - TI.rate)) + '</b></div>' +
       '<div class="prow"><span>Sugar Lane’s share</span><b>' + dollars(sum('shop')) + '</b></div>' +
       '<div class="prow"><span>Sales (before tax) · ' + done.length + (done.length === 1 ? ' sale' : ' sales') + '</span><b>' + dollars(sum('price')) + '</b></div>' +
       (hrs ? '<div class="prow"><span>Per hour (sales with hours)</span><b>' + dollars(done.filter(function (x) { return Number(x.hours) > 0; }).reduce(function (a, x) { return a + (Number(x.laney) || 0); }, 0) / hrs) + '</b></div>' : '') +
       '<div class="prow"><span>Paid to you</span><b>' + dollars(paidL.reduce(function (a, x) { return a + (Number(x.amount) || 0); }, 0)) + '</b></div>' +
       (soon.length ? '<div class="prow"><span>Not picked up yet · ' + soon.length + (soon.length === 1 ? ' order' : ' orders') + '</span><b>' + dollars(soon.reduce(function (a, x) { return a + (Number(x.laney) || 0); }, 0)) + '</b></div>' : '') + '</div>';
+    var T = TI.t;
+    h += '<div class="sec">Taxes for ' + TI.yr + '</div>' +
+      '<div class="two"><div class="field"><label for="pExp">Pay you expect this year ($)</label><input id="pExp" type="number" inputmode="decimal" min="0" step="100" value="' + esc(TI.exp) + '"></div>' +
+      '<div class="field"><label for="pW2">Other job pay this year ($)</label><input id="pW2" type="number" inputmode="decimal" min="0" step="100" value="' + esc(TI.w2 || '') + '" placeholder="0"></div></div>' +
+      '<div class="payrange"><div class="prow main"><span>Set aside from each payment</span><b>' + pct(TI.rate) + '</b></div>' +
+      '<div class="prow"><span>Tax on ' + dollars(TI.exp) + ' of bakery pay</span><b>' + dollars(T.total) + '</b></div>' +
+      '<div class="prow sm"><span>Social Security &amp; Medicare</span><b>' + dollars(T.se) + '</b></div>' +
+      '<div class="prow sm"><span>Federal income tax</span><b>' + dollars(T.fed) + '</b></div>' +
+      '<div class="prow sm"><span>Oklahoma income tax</span><b>' + dollars(T.ok) + '</b></div><hr>' +
+      '<div class="prow"><span>Pay earned so far in ' + TI.yr + '</span><b>' + dollars(TI.ytd) + '</b></div>' +
+      '<div class="prow"><span>Should be set aside by now</span><b>' + dollars(TI.ytd * TI.rate) + '</b></div></div>' +
+      '<p class="hint" style="margin:-4px 4px 10px">' + (T.total >= 1000
+        ? 'Pay the IRS about <b>' + dollars(T.total / 4) + '</b> four times a year (Apr 15, Jun 15, Sep 15, Jan 15) at irs.gov/payments.' + (TI.due ? ' Next one: ' + esc(dayLbl(TI.due, { month: 'short', day: 'numeric', year: 'numeric' })) + '.' : '')
+        : 'Under $1,000 for the year, so you can pay it all when you file in April.') +
+      ' Sugar Lane doesn’t take taxes out of your pay. This is an estimate for a single filer, so have a tax preparer check it once.</p>';
     var missing = sales.filter(function (x) { return x.ingredients === ''; }).length;
     var tot = function (list) { return list.reduce(function (a, x) { return a + (Number(x.laney) || 0); }, 0); };
     var card = function (x) {
@@ -834,6 +874,7 @@
     }).join('') : '<div class="empty">No payments in these dates.</div>');
     pane.innerHTML = h;
     ['pFrom', 'pTo'].forEach(function (idn) { var el = document.getElementById(idn); if (el) el.onchange = function () { A[idn === 'pFrom' ? 'payFrom' : 'payTo'] = el.value; drawPay(pane); }; });
+    [['pExp', 'slExpPay-'], ['pW2', 'slW2-']].forEach(function (q) { var el = document.getElementById(q[0]); if (el) el.onchange = function () { try { localStorage.setItem(q[1] + TI.yr, el.value); } catch (e) {} drawPay(pane); }; });
     pane.onclick = function (e) {
       var rb = e.target.closest('#pRange [data-r]');
       if (rb) { A.payR = rb.getAttribute('data-r'); return drawPay(pane); }
@@ -872,7 +913,7 @@
         '<tr><td>What’s left</td><td class="r">' + dollars(x.left) + '</td></tr>' +
         '<tr><td>Sugar Lane keeps ' + pct(d.sharePct) + '</td><td class="r">−' + dollars(x.shop) + '</td></tr>' +
         '<tr class="total"><td>You get</td><td class="r">' + dollars(x.laney) + '</td></tr></table>' +
-        '<p class="hint">About ' + dollars(x.afterTax) + ' after setting aside ' + pct(d.taxPct) + ' for income tax.</p>' +
+        '<p class="hint">About ' + dollars(x.laney * (1 - taxInfo().rate)) + ' after setting aside ' + pct(taxInfo().rate) + ' for taxes.</p>' +
         '<div class="two">' + f('Ingredients ($)', 'pIng', 'number', x.ingredients) + f('Hours you worked', 'pHrs', 'number', x.hours) + '</div>';
       run = function () { return postData({ op: 'appPayEdit', k: P.k, id: id, ingredients: v('pIng'), hours: v('pHrs') }); };
     }
