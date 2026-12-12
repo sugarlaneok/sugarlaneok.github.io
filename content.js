@@ -33,7 +33,6 @@ window.SUGAR_LANE_CONTENT = {
         ['cookies-boots-bubbly.webp', '"Boots, booze and I do\'s" bachelorette cookies'],
         ['cookies-navy-gold-grad.webp', 'Navy and gold graduation cookies'],
         ['cookies-toy-birthday-2.webp', '“You’ve got a friend who’s three” birthday cookies, close up'],
-        ['cookies-baby-brewing-5.webp', 'Coffee baby shower cookies on a white plate with a latte and baby booties'],
         ['cookies-dino-atlas.webp', 'Dinosaur birthday cookies'],
         ['cookies-paw-birthday-3.webp', 'Paw print, dog bone and number three birthday cookies from above'],
         ['cookies-first-birthday.webp', 'Pastel first birthday cookies'],
