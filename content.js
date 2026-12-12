@@ -13,6 +13,7 @@ window.SUGAR_LANE_CONTENT = {
       featured: 12,
       photos: [
         ['cookies-terracotta-wedding.webp', 'Terracotta, sage and navy wedding cookies with piped roses, monograms and the wedding date'],
+        ['cookies-baby-brewing-3.webp', '“A baby is brewing” coffee baby shower cookies on a white plate with coffee beans'],
         ['cookies-pooh-baby-shower.webp', 'Winnie the Pooh baby shower cookies'],
         ['cookies-hatching-soon.webp', '"Hatching soon" dinosaur baby shower cookies'],
         ['cookies-teacher-2.webp', 'Teacher appreciation cookie plate'],
@@ -40,7 +41,6 @@ window.SUGAR_LANE_CONTENT = {
         ['cookies-ou-grad.webp', 'Boomer Sooner graduation cookies'],
         ['cookies-pink-green-grad.webp', 'Pink and green graduation cookies'],
         ['cookies-pooh-box.webp', 'Winnie the Pooh cookies in a gold box'],
-        ['cookies-baby-brewing-2.webp', 'Coffee baby shower cookies with bows, coffee beans and “Café Bébé”'],
         ['cookies-electrician.webp', 'Electrician-themed cookies with light bulbs and outlets'],
         ['cookies-grinch-twoville.webp', 'Pink and green “Twoville” second birthday cookies, close up'],
         ['cookies-washburn-grad.webp', 'Washburn University graduation cookies'],
@@ -51,10 +51,12 @@ window.SUGAR_LANE_CONTENT = {
         ['cookies-tropical-baby-3.webp', 'Sunglasses and pineapple cookies'],
         ['cookies-pooh-baby-shower-2.webp', 'Pooh and Eeyore baby shower cookies'],
         ['cookies-nurse-grad-2.webp', 'Nurse graduation cookies, close up'],
+        ['cookies-baby-brewing-2.webp', 'Coffee baby shower cookies with bows, coffee beans and “Café Bébé”'],
         ['cookies-navy-gold-grad-2.webp', 'Class of 2026 navy and gold cookies'],
         ['cookies-hatching-soon-2.webp', 'Dinosaur and baby bottle cookies'],
         ['cookies-teacher.webp', 'Teacher appreciation cookies with apples, rainbows and flowers'],
         ['cookies-dino-atlas-2.webp', 'Dinosaur and palm leaf cookies'],
+        ['cookies-baby-brewing-4.webp', 'Coffee baby shower cookies on a pink plate: bottle, onesie and “Café Bébé”'],
         ['cookies-cherry-baby-2.webp', 'Cherry and bow baby shower cookie platter']
       ]
     },
