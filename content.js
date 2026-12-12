@@ -12,6 +12,8 @@ window.SUGAR_LANE_CONTENT = {
     cookies: {
       featured: 12,
       photos: [
+        ['cookies-toy-birthday.webp', 'Toy box themed third birthday cookie platter with rockets, aliens, cowboy boots and Parker’s name'],
+        ['cookies-toy-birthday-2.webp', '“You’ve got a friend who’s three” birthday cookies, close up'],
         ['cookies-pink-grad.webp', 'Pink and gold class of 2026 graduation cookies'],
         ['cookies-terracotta-wedding.webp', 'Terracotta, sage and navy wedding cookies with piped roses, monograms and the wedding date'],
         ['cookies-pooh-baby-shower.webp', 'Winnie the Pooh baby shower cookies'],
