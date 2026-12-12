@@ -12,13 +12,12 @@ window.SUGAR_LANE_CONTENT = {
     cookies: {
       featured: 12,
       photos: [
-        ['cookies-toy-birthday.webp', 'Toy box themed third birthday cookie platter with rockets, aliens, cowboy boots and Parker’s name'],
-        ['cookies-toy-birthday-2.webp', '“You’ve got a friend who’s three” birthday cookies, close up'],
         ['cookies-pink-grad.webp', 'Pink and gold class of 2026 graduation cookies'],
         ['cookies-terracotta-wedding.webp', 'Terracotta, sage and navy wedding cookies with piped roses, monograms and the wedding date'],
         ['cookies-pooh-baby-shower.webp', 'Winnie the Pooh baby shower cookies'],
         ['cookies-hatching-soon.webp', '"Hatching soon" dinosaur baby shower cookies'],
         ['cookies-teacher-2.webp', 'Teacher appreciation cookie plate'],
+        ['cookies-toy-birthday.webp', 'Toy box themed third birthday cookie platter with rockets, aliens, cowboy boots and Parker’s name'],
         ['cookies-tropical-baby-shower.webp', 'Tropical flamingo baby shower cookie set'],
         ['cookies-terracotta-wedding-date.webp', 'Wedding date and K&K monogram cookies with piped flowers'],
         ['cookies-western-bridal.webp', 'Western cowboy boot bridal cookies'],
@@ -29,6 +28,7 @@ window.SUGAR_LANE_CONTENT = {
         ['cookies-nurse-grad.webp', 'Maroon nursing school graduation cookies'],
         ['cookies-boots-bubbly.webp', '"Boots, booze and I do\'s" bachelorette cookies'],
         ['cookies-navy-gold-grad.webp', 'Navy and gold graduation cookies'],
+        ['cookies-toy-birthday-2.webp', '“You’ve got a friend who’s three” birthday cookies, close up'],
         ['cookies-dino-atlas.webp', 'Dinosaur birthday cookies'],
         ['cookies-first-birthday.webp', 'Pastel first birthday cookies'],
         ['cookies-engagement.webp', 'Emerald and gold engagement cookies'],
