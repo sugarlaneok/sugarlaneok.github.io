@@ -12,7 +12,6 @@ window.SUGAR_LANE_CONTENT = {
     cookies: {
       featured: 12,
       photos: [
-        ['cookies-pink-grad.webp', 'Pink and gold class of 2026 graduation cookies'],
         ['cookies-terracotta-wedding.webp', 'Terracotta, sage and navy wedding cookies with piped roses, monograms and the wedding date'],
         ['cookies-pooh-baby-shower.webp', 'Winnie the Pooh baby shower cookies'],
         ['cookies-hatching-soon.webp', '"Hatching soon" dinosaur baby shower cookies'],
@@ -32,6 +31,7 @@ window.SUGAR_LANE_CONTENT = {
         ['cookies-toy-birthday-2.webp', '“You’ve got a friend who’s three” birthday cookies, close up'],
         ['cookies-dino-atlas.webp', 'Dinosaur birthday cookies'],
         ['cookies-first-birthday.webp', 'Pastel first birthday cookies'],
+        ['cookies-pink-grad.webp', 'Pink and gold class of 2026 graduation cookies'],
         ['cookies-engagement.webp', 'Emerald and gold engagement cookies'],
         ['cookies-tropical-baby-2.webp', 'Tropical baby shower cookies, close up'],
         ['cookies-yellow-grad.webp', 'Black and yellow graduation cookies'],
