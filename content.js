@@ -29,6 +29,7 @@ window.SUGAR_LANE_CONTENT = {
         ['cookies-paw-birthday.webp', 'Paw print and dog bone third birthday cookies with Hailey’s name'],
         ['cookies-terracotta-wedding-2.webp', 'Wedding cookie set with dresses, "Love" hearts and buttercream roses'],
         ['cookies-pink-grad.webp', 'Pink and gold class of 2026 graduation cookies'],
+        ['cookies-christmas-platter.webp', 'Christmas cookie platter with gingerbread men, Santas, reindeer, trees, ornaments and gift boxes'],
         ['cookies-nurse-grad.webp', 'Maroon nursing school graduation cookies'],
         ['cookies-boots-bubbly.webp', '"Boots, booze and I do\'s" bachelorette cookies'],
         ['cookies-grinch-twoville.webp', 'Pink and green “Twoville” second birthday cookies, close up'],
@@ -38,6 +39,7 @@ window.SUGAR_LANE_CONTENT = {
         ['cookies-paw-birthday-3.webp', 'Paw print, dog bone and number three birthday cookies from above'],
         ['cookies-first-birthday.webp', 'Pastel first birthday cookies'],
         ['cookies-engagement.webp', 'Emerald and gold engagement cookies'],
+        ['cookies-christmas-logo-platter.webp', 'Christmas cookie platter for a business with a custom logo cookie in the center'],
         ['cookies-tropical-baby-2.webp', 'Tropical baby shower cookies, close up'],
         ['cookies-yellow-grad.webp', 'Black and yellow graduation cookies'],
         ['cookies-ou-grad.webp', 'Boomer Sooner graduation cookies'],
@@ -142,8 +144,10 @@ window.SUGAR_LANE_CONTENT = {
       ]
     },
     corporate: {
-      featured: 7,
+      featured: 8,
+      lead: true, // first photo shows large across the top
       photos: [
+        ['cookies-christmas-logo-platter.webp', 'Corporate Christmas cookie platter with a custom company logo cookie', 'fit'],
         ['cookies-electrician.webp', 'Electrician-themed cookies with light bulbs and outlets'],
         ['xmas-treats-3.webp', 'Christmas treat box with cookies, cake pops and Rice Krispie treats'],
         ['cookies-teacher.webp', 'Teacher appreciation cookies with apples, rainbows and flowers'],
