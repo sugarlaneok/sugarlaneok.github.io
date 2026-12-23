@@ -7,7 +7,8 @@
    ask   what the customer reads         send  the name Laney's system looks for (don't change these)
    type  text email tel date long seg one many select photos check
    req   must be answered                when  only shows if this is true
-   card  which box it sits in            wide  always takes the full row
+   sec   starts a new white box with this title (the questions after it go in the same box)
+   card  which group inside that box     wide  always takes the full row
    cols  buttons per row on a phone      show  shorter button text: [name, small line]
    split [how many come first, heading for the rest]
    ===================================================================== */
@@ -19,19 +20,19 @@ const upTo = (from,to) => [...Array(to-from+1)].map((_,i)=>String(i+from)).conca
 const WALMART = '<a href="https://maps.apple/p/CvwBp5KZyTdTFZ" target="_blank" rel="noopener">Walmart Neighborhood Market, 3571 W Rock Creek Rd, Norman</a>';
 
 const REAL = [
- {id:'name', ask:'Your name', type:'text', req:1, ph:'First and last name', auto:'name'},
+ {id:'name', sec:'Your info', ask:'Your name', type:'text', req:1, ph:'First and last name', auto:'name'},
  {id:'email', ask:'Email', type:'email', req:1, ph:'you@email.com', auto:'email'},
  {id:'phone', ask:'Phone number', type:'tel', req:1, ph:'(405) 555-0123', auto:'tel'},
  {id:'reach', ask:'Best way to reach you?', type:'seg', req:1, opts:['Text','Call','Email']},
- {id:'items', ask:'What would you like?', note:'pick all that apply', type:'many', req:1, wide:1,
+ {id:'items', sec:'Your order', ask:'What would you like?', note:'pick all that apply', type:'many', req:1, wide:1,
    hint:()=>FROM[came].item&&val('items').length<2?'Need more than one thing? Tap everything you’d like.':'',
    opts:['Decorated sugar cookies','Custom cake','Cake pops','Wedding cake','Cupcakes','Cookie cake','Something else']},
 
- {id:'cookiesQty', card:'Your order', ask:'Cookies: how many dozen?', send:'Decorated cookies: how many dozen?', type:'select', req:1, when:()=>has('Decorated sugar cookies'), opts:upTo(1,10)},
- {id:'cupcakesQty', card:'Your order', ask:'Cupcakes: how many dozen?', type:'select', req:1, when:()=>has('Cupcakes'), opts:upTo(1,10)},
- {id:'guests', card:'Your order', ask:'Wedding cake: guest count?', send:'Wedding cake: about how many guests?', type:'select', req:1, when:()=>has('Wedding cake'), opts:['Under 50 guests','50–100 guests','100–150 guests','150+ guests']},
- {id:'popsQty', card:'Your order', ask:'Cake pops: how many dozen?', send:'Cake pops: how many dozen? (2 dozen minimum per flavor)', type:'select', req:1, when:()=>has('Cake pops'), opts:upTo(2,12), hint:'2 dozen minimum per flavor'},
- {id:'popsFlavor', card:'Your order', ask:'Cake pop flavors', type:'many', req:1, wide:1, cols:3, when:()=>has('Cake pops')&&popDozens()>0, max:popMax,
+ {id:'cookiesQty', card:'Order details', ask:'Cookies: how many dozen?', send:'Decorated cookies: how many dozen?', type:'select', req:1, when:()=>has('Decorated sugar cookies'), opts:upTo(1,10)},
+ {id:'cupcakesQty', card:'Order details', ask:'Cupcakes: how many dozen?', type:'select', req:1, when:()=>has('Cupcakes'), opts:upTo(1,10)},
+ {id:'guests', card:'Order details', ask:'Wedding cake: guest count?', send:'Wedding cake: about how many guests?', type:'select', req:1, when:()=>has('Wedding cake'), opts:['Under 50 guests','50–100 guests','100–150 guests','150+ guests']},
+ {id:'popsQty', card:'Order details', ask:'Cake pops: how many dozen?', send:'Cake pops: how many dozen? (2 dozen minimum per flavor)', type:'select', req:1, when:()=>has('Cake pops'), opts:upTo(2,12), hint:'2 dozen minimum per flavor'},
+ {id:'popsFlavor', card:'Order details', ask:'Cake pop flavors', type:'many', req:1, wide:1, cols:3, when:()=>has('Cake pops')&&popDozens()>0, max:popMax,
    note:()=>popMax()===1?'pick 1':'pick up to '+popMax(), opts:['Vanilla','Chocolate','Funfetti','Red velvet','Snickerdoodle','Strawberry','Lemon']},
 
  {id:'size', card:'Cake details', ask:'Cake size and shape', type:'one', req:1, wide:1, when:()=>has('Custom cake'), cols:3,
@@ -49,15 +50,15 @@ const REAL = [
  {id:'puddingFlavor', card:'Cake details', ask:'Pudding flavor', type:'one', req:1, wide:1, when:()=>cakey()&&/^Yes/.test(val('pudding')||''),
    cols:3, opts:['Vanilla','Chocolate','Strawberry','Lemon','Cream cheese','Peanut butter','Cookies and cream']},
 
- {id:'date', ask:'When do you need your order?', type:'date', req:1, warn:dateWarning},
+ {id:'date', sec:'Date and pickup', ask:'When do you need your order?', type:'date', req:1, warn:dateWarning},
  {id:'pickup', ask:'Pickup or delivery?', type:'seg', req:1, opts:['Pickup','Delivery'],
    sendAs:{Pickup:'Pickup (Walmart Neighborhood Market, Norman)',Delivery:"Delivery (fee added at Sugar Lane's discretion)"},
    hint:()=>val('pickup')==='Delivery'?'A delivery fee may be added at Sugar Lane’s discretion.':'Pickup is at the '+WALMART+'.'},
- {id:'theme', ask:'Theme and colors', type:'long', req:1, ph:'e.g. pink and gold, butterflies'},
+ {id:'theme', sec:'Design', ask:'Theme and colors', type:'long', req:1, ph:'e.g. pink and gold, butterflies'},
  {id:'words', ask:'Names, ages or words to include', type:'long', ph:'e.g. Happy 5th Birthday, Emma'},
  {id:'photos', ask:'Inspiration photos', note:'up to 8', type:'photos'},
  {id:'notes', ask:'Anything else we should know?', type:'long', ph:'Servings, allergies, questions…'},
- {id:'heard', ask:'How did you hear about us?', type:'select', req:1, other:'Where did you find us?', opts:['Instagram','Facebook','Google','Friend or family','Pop-up event',"I've ordered before",'Other']},
+ {id:'heard', sec:'Almost done', ask:'How did you hear about us?', type:'select', req:1, other:'Where did you find us?', opts:['Instagram','Facebook','Google','Friend or family','Pop-up event',"I've ordered before",'Other']},
  {id:'loop', ask:'Stay in the loop', type:'check', text:'Email me when seasonal presales open, plus occasional specials and deals. Unsubscribe anytime.'},
 ];
 
@@ -128,11 +129,12 @@ function render(){
   </div><p class="hint">Your final quote depends on the design.</p></details>`;
  let html='', open='';
  fields.forEach(f=>{
-  if((f.card||'')!==open){ if(open) html+='</div></section>'; if(f.card) html+=`<section class="card" data-card="${esc(f.card)}"><h2>${esc(f.card)} <span class="prog" aria-live="polite"></span></h2><div class="grid">`; open=f.card||''; }
+  if((f.card||'')!==open){ if(open) html+='</div></div>'; if(f.card) html+=`<div class="card" data-card="${esc(f.card)}"><h3>${esc(f.card)} <span class="prog" aria-live="polite"></span></h3><div class="grid">`; open=f.card||''; }
+  if(f.sec) html+=`${html?'</div></section>':''}<section class="sec"><h2>${esc(f.sec)}</h2><div class="grid">`;
   html+=fieldHtml(f);
  });
- if(open) html+='</div></section>';
- root.innerHTML=`${top}<form class="grid" novalidate>${html}<section class="card add" hidden><h2>Want to add anything? <span class="prog" aria-live="polite"></span></h2><p class="lead">Made to match and ready at the same time. It all goes on one quote.</p><div class="offers"></div><div class="grid"></div></section><div class="full"><div class="hp" aria-hidden="true"><input type="text" name="sl_extra" tabindex="-1" autocomplete="off"></div><p class="sum" role="alert" hidden></p><div class="fail" role="alert" hidden></div><button class="send" type="submit">Send my request</button></div></form>`;
+ html+=(open?'</div></div>':'')+'</div></section>';
+ root.innerHTML=`${top}<form novalidate>${html}<section class="sec card add" hidden><h2>Want to add anything? <span class="prog" aria-live="polite"></span></h2><p class="lead">Made to match and ready at the same time. It all goes on one quote.</p><div class="offers"></div><div class="grid"></div></section><div class="end"><div class="hp" aria-hidden="true"><input type="text" name="sl_extra" tabindex="-1" autocomplete="off"></div><p class="sum" role="alert" hidden></p><div class="fail" role="alert" hidden></div><button class="send" type="submit">Send my request</button></div></form>`;
  if(FROM[came].item) $$('input',box('items')).find(i=>i.value===FROM[came].item).checked=true;
  $('form').addEventListener('input',changed); $('form').addEventListener('change',changed);
  $('form').addEventListener('submit',submit);
@@ -174,7 +176,7 @@ function update(){
   const p=$('.prog',c); if(c.matches('.add')) p.hidden=!on.length; else c.hidden=!on.length;
   const s=ok===on.length?'All answered ✓':`${ok} of ${on.length} answered`;
   p.classList.toggle('all',ok===on.length); if(p.textContent!==s) p.textContent=s; });
- [$('form'),...$$('.card .grid')].forEach(g=>{
+ $$('.grid').forEach(g=>{
   let left=null;
   [...g.children].forEach(c=>{ if(c.hidden) return; const f=fields.find(x=>x.id===c.dataset.id);
    if(!f||f.wide){ if(left) left.classList.add('full'); left=null; if(f) c.classList.add('full'); return; }

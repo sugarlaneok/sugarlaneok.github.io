@@ -101,7 +101,7 @@ body.locked { overflow: hidden; }
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
 .split p { font-size: 17px; }
 .split h2 { margin-bottom: 12px; }
-@media (max-width: 820px) { .split { grid-template-columns: 1fr; gap: 28px; } .section { padding: 44px 0; } }
+@media (max-width: 820px) { .split { grid-template-columns: 1fr; gap: 28px; } .section { padding: 32px 0; } .section-soft, .section-pink { padding: 40px 0; } }
 .ticks { padding: 0; list-style: none; margin: 16px 0; }
 .ticks li { padding-left: 28px; position: relative; margin: 8px 0; }
 .ticks li::before { content: "✓"; position: absolute; left: 0; color: var(--pink); font-weight: 700; }
@@ -341,6 +341,11 @@ textarea { min-height: 96px; resize: vertical; }
 .page-head { background: linear-gradient(180deg, var(--pink-soft), #fff); padding: 48px 0 24px; }
 .page-head h1, .page-title { font-size: clamp(34px, 5vw, 52px); margin-bottom: 4px; }
 .page-head .hero-btns { margin-top: 4px; }
+/* Intro text at the top of a page: even gaps, and none left over under the last line */
+.page-head .section-lead { margin-bottom: 16px; }
+.page-head .section-lead + .section-lead { margin-top: 0; }
+.page-head .wrap > .section-lead:last-child { margin-bottom: 0; }
+@media (max-width: 820px) { .page-head { padding-top: 28px; } .page-head .eyebrow { margin-bottom: 6px; } }
 .section-tight { padding-top: 16px; }
 .nav a.active { color: var(--pink); font-weight: 700; }
 .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
@@ -411,7 +416,7 @@ a.product { color: inherit; text-decoration: none; }
 /* Section right under the hero: tighter and centered on phones so it reads as one block with the tiles */
 @media (max-width: 820px) {
   .hero-meet { padding-bottom: 8px; }
-  .home-intro { padding-top: 28px; }
+  .home-intro { padding-top: 8px; }
   .home-intro h2, .home-intro .section-lead { text-align: center; }
   .home-intro h2 { font-size: 26px; text-wrap: balance; }
   .home-intro .section-lead { margin: 8px auto 20px; font-size: 16px; text-wrap: balance; }
@@ -460,15 +465,19 @@ a.product { color: inherit; text-decoration: none; }
 @media (max-width: 600px) {
   .menu-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
   .menu-grid-featured > :first-child { grid-column: 1 / -1; }
-  .menu-grid-featured > :first-child .product-photo { aspect-ratio: 16 / 10; }
+  .menu-grid-featured > :first-child .product-photo { aspect-ratio: 2 / 1; }
+  .menu-grid-featured > :first-child .product-photo img { object-position: 50% 66% !important; } /* the wider crop needs its own position; beats the inline one */
+  /* A card left alone on the last row fills the row, so there is no hole beside it */
+  .menu-grid:not(.menu-grid-featured) > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .menu-grid:not(.menu-grid-featured) > :last-child:nth-child(odd) .product-photo { aspect-ratio: 2 / 1; }
+  .menu-grid:not(.menu-grid-featured) > :last-child:nth-child(odd) .placeholder img { width: 26%; }
   .product { border-radius: 16px; }
   .product-photo { aspect-ratio: 1 / 1; }
   .product-body { padding: 12px 12px 14px; gap: 2px; }
   .product-body h3 { font-size: 18px; line-height: 1.2; }
-  .product-price { font-size: 14px; }
+  .product-price { font-size: 14px; margin-bottom: 10px; }
   .product-blurb { display: none; }
-  .menu-grid-featured > :first-child .product-blurb { display: block; font-size: 14px; }
-  .product-cta { align-self: stretch; text-align: center; justify-content: center; margin-top: 10px; padding: 9px 8px; font-size: 14px; }
+  .product-cta { align-self: stretch; text-align: center; justify-content: center; margin-top: auto; padding: 9px 8px; font-size: 14px; } /* auto: buttons line up side by side */
   .in-cart-badge, .product-tag, .tile-tag { top: 8px; left: 8px; font-size: 12px; padding: 3px 8px; }
 }
 
@@ -722,7 +731,8 @@ a.product { color: inherit; text-decoration: none; }
 
 /* ---------- Booking form (/book/) ---------- */
 .book-wrap { max-width: 852px; }
-.book-note { margin: 18px 0 8px; padding: 12px 16px; border-radius: 14px; background: var(--pink-soft); color: var(--pink-dark); font-size: 15px; }
+.book-wrap .section-lead { margin-bottom: 8px; }
+.book-note { margin: 0; color: var(--pink-dark); font-size: 15px; }
 .book-embed { margin: 8px -8px 0; }
 .book-embed iframe { display: block; width: 100%; border: 0; }
 .book-alt { margin-top: 12px; }
@@ -756,9 +766,14 @@ label.check.is-missing { outline: 2px solid #e57373; outline-offset: 6px; border
 .legal li { margin-bottom: 8px; }
 
 /* ---------- Custom order form on /book/ (order-form.js) ---------- */
-#orderForm{--deep:#d1006b;--soft:#fff0f7;--line:#f6d3e5;--ink:#231f20;--mute:#71656a;--bad:#c4001f;container-type:inline-size;margin:18px 0 0;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:26px;color:var(--ink);font-size:16px;text-align:left}
+#orderForm{--deep:#d1006b;--soft:#fff0f7;--line:#f6d3e5;--ink:#231f20;--mute:#71656a;--bad:#c4001f;container-type:inline-size;margin:18px 0 0;color:var(--ink);font-size:16px;text-align:left}
 #orderForm .sub{text-align:center;color:var(--mute);margin:0 0 18px;font-size:15px;line-height:1.5}
-#orderForm .prices{background:var(--soft);border-radius:12px;padding:12px 16px;margin-bottom:22px;font-size:14px}
+/* one white box per topic, on the pink page */
+.page-head:has(.book-wrap){background:var(--pink-soft)}
+#orderForm .sec,#orderForm .prices,#orderForm .sent{background:#fff;border:1.5px solid var(--line);border-radius:20px;box-shadow:0 2px 10px rgba(43,31,36,.04)}
+#orderForm .sec{padding:22px 26px 26px;margin:0 0 16px}
+#orderForm .sec>h2{display:flex;justify-content:space-between;align-items:center;gap:10px;font-family:var(--serif);font-size:23px;margin:0 0 14px;color:var(--ink)}
+#orderForm .prices{border-radius:14px;padding:13px 18px;margin-bottom:16px;font-size:14px}
 #orderForm .prices summary{cursor:pointer;font-weight:600;color:var(--deep)}
 #orderForm .pcols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:12px}
 #orderForm .pcols img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;display:block}
@@ -789,7 +804,7 @@ label.check.is-missing { outline: 2px solid #e57373; outline-offset: 6px; border
 #orderForm .yn label{flex:1}
 #orderForm .yn span{border:0;background:var(--soft);border-radius:10px;text-align:center;padding:14px 8px}
 /* each question in a card gets its own box with a number that turns into a check mark */
-#orderForm .card{grid-column:1/-1;margin:8px 0}
+#orderForm .card:not(.sec){grid-column:1/-1;margin:6px 0 0}
 #orderForm .card .grid{gap:12px}
 #orderForm .card .f{background:var(--soft);border:1.5px solid var(--line);border-radius:16px;padding:16px;align-self:stretch}
 #orderForm .card .q{position:relative;padding:3px 0 0 37px;min-height:28px;font-size:17px;line-height:1.3;font-weight:700;margin:0 0 12px;float:left;width:100%}
@@ -802,8 +817,8 @@ label.check.is-missing { outline: 2px solid #e57373; outline-offset: 6px; border
 #orderForm .more{flex-basis:100%;font-size:13px;color:var(--deep);margin-top:4px}
 #orderForm .card .f.err{border-color:var(--bad)}
 #orderForm .err .num{border-color:var(--bad);color:var(--bad)}
-#orderForm .card h2{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:20px;margin:0 0 10px;color:var(--deep)}
-#orderForm .prog{flex:none;font-size:13px;font-weight:600;background:#fff;border:1.5px solid var(--deep);border-radius:999px;padding:4px 11px}
+#orderForm h3{display:flex;justify-content:space-between;align-items:center;gap:10px;font-family:inherit;letter-spacing:0;font-size:18px;margin:0 0 10px;color:var(--deep)}
+#orderForm .prog{flex:none;color:var(--deep);font-family:Inter,sans-serif;letter-spacing:0;font-size:13px;font-weight:600;background:#fff;border:1.5px solid var(--deep);border-radius:999px;padding:4px 11px}
 #orderForm .prog.all{background:var(--deep);color:#fff}
 #orderForm .hint{font-size:13px;color:var(--mute);margin-top:6px;line-height:1.45}
 #orderForm .hint a{color:var(--deep)}
@@ -846,7 +861,6 @@ label.check.is-missing { outline: 2px solid #e57373; outline-offset: 6px; border
 #orderForm .c2 em,#orderForm .c3 em{display:block;font-size:12.5px}
 #orderForm .c3 label:not(.half):last-child:nth-child(3n+1){grid-column:1/-1}
 }
-#orderForm h2{font-family:inherit;letter-spacing:0}
 #orderForm .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 #orderForm .thumbs .file{width:64px;height:64px;border-radius:8px;background:var(--soft);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--deep)}
 #orderForm .thumbs .busy{opacity:.45}
@@ -854,10 +868,9 @@ label.check.is-missing { outline: 2px solid #e57373; outline-offset: 6px; border
 #orderForm .fail{background:#fff1f2;border:1.5px solid var(--bad);border-radius:14px;padding:14px 16px;margin:0 0 12px;font-size:15px;line-height:1.5}
 #orderForm .fail b{display:block;margin-bottom:2px}
 #orderForm .wait{text-align:center;color:var(--mute);padding:40px 0}
-@media (max-width:640px){#orderForm{margin:18px -8px 0;padding:18px 13px}}
+@media (max-width:640px){#orderForm{margin:16px -8px 0}#orderForm .sec{padding:16px 13px 18px;margin-bottom:12px;border-radius:18px}#orderForm .sec>h2{font-size:21px;margin-bottom:12px}#orderForm .prices{margin-bottom:12px}}
 /* "Want to add anything?" above the send button */
-#orderForm .add{border-top:1.5px solid var(--line);padding-top:20px}
-#orderForm .add .lead{font-size:14px;color:var(--mute);margin:-4px 0 12px;line-height:1.45}
+#orderForm .add .lead{font-size:14px;color:var(--mute);margin:-8px 0 12px;line-height:1.45}
 #orderForm .offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
 #orderForm .offer{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:16px;padding:10px 12px 10px 10px}
 #orderForm .offer.on{border-color:var(--pink);background:var(--soft)}
@@ -870,4 +883,5 @@ label.check.is-missing { outline: 2px solid #e57373; outline-offset: 6px; border
 #orderForm .add .grid:has(.f:not([hidden])){margin-top:12px}
 /* Custom orders: menu link, and the button at the top of the order page */
 @media (min-width:1024px){.nav a.nav-home{display:none}}
-.menu-section-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 22px;font-weight:600}
+.menu-section-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 28px;font-weight:600}
+@media (max-width:600px){.menu-section-cta .btn{width:100%}} /* full width, like the buttons on the cards below it */
