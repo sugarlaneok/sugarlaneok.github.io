@@ -521,7 +521,7 @@
     if (A.tab === 'dash') return drawDash(pane);
     if (A.tab === 'pay') return drawPay(pane);
     if (!d) return;
-    pane.innerHTML = A.tab === 'orders' ? ordersHtml(d) : A.tab === 'cal' ? calHtml(d) : customHtml(d);
+    pane.innerHTML = (A.tab === 'cal' ? '' : mailHtml(d)) + (A.tab === 'orders' ? ordersHtml(d) : A.tab === 'cal' ? calHtml(d) : customHtml(d));
     pane.onclick = function (e) {
       var wk = e.target.closest('[data-wk]');
       if (wk) { var v = wk.getAttribute('data-wk'); A.week = v === 'today' ? mondayOf(d.today) : addDays(A.week, Number(v) * 7); A.bookDraft = null; return drawApp(); }
@@ -535,6 +535,16 @@
     };
   }
 
+  // Emails that didn't go out. The order system retries them every hour for 2 days.
+  function mailHtml(d) {
+    var list = d.mail || [];
+    if (!list.length) return '';
+    return '<div class="panel" role="alert" style="padding:14px;background:#fde8e8;color:#8a2f2f"><b>' + (list.length === 1 ? 'An email didn’t send' : list.length + ' emails didn’t send') + '</b>' +
+      list.map(function (m) {
+        return '<div data-type="' + esc(m.type) + '" data-open="' + esc(m.id) + '" style="margin-top:8px;cursor:pointer"><u>' + esc(m.name) + '</u>: ' + esc(m.what) + '. ' +
+          (m.gaveUp ? 'We stopped trying' + (m.toYou ? '.' : ', so please text or call them.') : 'We’ll keep trying every hour.' + (m.toYou ? '' : ' Text them if it’s urgent.')) + '</div>';
+      }).join('') + '</div>';
+  }
   function orderCard(o) {
     return '<div class="card" data-type="order" data-open="' + esc(o.orderNo) + '"><div class="top"><span class="nm">' + esc(o.name) + '</span>' +
       '<span class="pill ' + pillCls(o.status) + '">' + esc(o.status) + '</span></div>' +
@@ -939,7 +949,7 @@
   // The home-screen icon opens the link it was saved from; keep the key in case the # part ever gets dropped.
   try { if (P.k) localStorage.setItem('slKey', P.k); else if (P.view === 'app') P.k = localStorage.getItem('slKey') || ''; } catch (e) {}
 
-  if (!API || !P.k) fail('This link is missing its key. Open it again from the Sheet or the email.');
+  if (!API || !P.k) fail('This link is missing its key. Open the newest link in your email again.');
   else if (P.view === 'app') appView();
   else if (P.view === 'dashboard') dashboard();
   else if (P.action === 'review') review();
