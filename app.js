@@ -78,6 +78,17 @@
     return null;
   }
 
+  /**
+   * First-time visitors: the menu that was saved with the page (menu.js, written by build_pages.py), so they can
+   * start shopping while the live one loads. It has no pickup times or presales; those always come from the server.
+   */
+  function builtInMenu() {
+    var m = window.SL_MENU, r = currentRoute().split('/')[0];
+    if (!m || !m.menu || !m.menu.length || r === 'checkout' || r === 'seasonal') return null;
+    var known = state.cart.every(function (c) { return m.menu.some(function (i) { return i.id === c.id; }); });
+    return known ? m : null; // something else is in the cart (a presale box): wait for the live menu
+  }
+
   function apiPost(body) {
     if (!CONFIG.API_URL) return window.SLMock.post(body);
     return fetch(CONFIG.API_URL, {
@@ -272,8 +283,11 @@
   function trackPage(r) {
     var path = '/' + (r === 'home' ? '' : r);
     if (path === lastTracked) return;
+    // Links like sugarlaneok.com/ig add utm_... to the address; pass those on once so Google Analytics knows where the visit came from.
+    var utm = lastTracked === null ? location.search.replace(/^\?/, '').split('&').filter(function (p) { return /^utm_/.test(p); }).join('&') : '';
     lastTracked = path;
-    track('page_view', { page_location: location.origin + path, page_path: path, page_title: document.title });
+    track('page_view', { page_location: location.origin + path + (utm ? '?' + utm : ''), page_path: path, page_title: document.title });
+    if (utm) history.replaceState(null, '', location.pathname + location.hash);
   }
 
   /** Show whatever the address bar says: #/cookies, #/order, #/checkout ... */
@@ -1134,7 +1148,7 @@
 
   function renderPickup() {
     var cust = state.customer, season = cartSeason();
-    if (state.slot && !findSlot(state.slot)) state.slot = null;
+    if (state.slot && !data.partial && !findSlot(state.slot)) state.slot = null;
     // A presale with its own pickup place offers only that place; other orders offer the usual spots.
     var locs = season && season.place ? [season.place] : data.locations;
     if (locs.indexOf(cust.location) < 0) { cust.location = locs.length === 1 ? locs[0] : ''; save(); }
@@ -1157,7 +1171,10 @@
     var slots = availSlots();
     if (season) html += '<p class="notice" style="margin:0 0 12px">' + esc(season.name) + ' presale boxes are picked up on ' + esc(seasonDays(season)) +
       (season.place ? ' at ' + esc(season.place) : '') + '.</p>';
-    if (!slots.length) {
+    if (data.partial) {
+      html += loadFailed ? '<p class="error">We couldn\'t load the pickup times. Please refresh the page to try again.</p>'
+        : '<p class="muted">Loading pickup times\u2026</p>';
+    } else if (!slots.length) {
       html += '<p class="muted">There are no open pickup times right now. Please check back soon or contact us.</p>';
     } else {
       html += '<div class="dates" id="dates">' + slots.map(function (d) {
@@ -1681,6 +1698,22 @@
     });
   }
 
+  var loadFailed = false; // the live menu and pickup times didn't load
+
+  /** Everything the shop pages show, to tell whether the live menu differs from the one on screen. */
+  function shopKey(d) { return JSON.stringify([d.menu, d.events, d.seasonal, d.rules, d.locations]); }
+
+  /** The live menu arrived: update the page in place, without jumping back to the top or interrupting typing. */
+  function showFresh(shown) {
+    if (state.view === 'checkout') {
+      if (!state.cart.length && state.step !== 'done') navigate('/order/', true);
+      else if (state.step === 'pickup') renderCheckout();
+      return;
+    }
+    document.title = pageTitle(currentRoute());
+    if (shopKey(data) !== shown) renderShop();
+  }
+
   function boot() {
     // Count the visit right away; the menu can take a few seconds to load.
     forwardHash();
@@ -1702,13 +1735,17 @@
       if (l) track('generate_lead', { link_text: (l.textContent || '').trim().slice(0, 60), page_path: '/' + (currentRoute() || '') });
     });
     setCustomLinks();
-    var cached = CONFIG.API_URL && cachedInit();
+    var cached = CONFIG.API_URL && (cachedInit() || builtInMenu());
     if (cached) {
       // Show the remembered menu now; swap in the fresh one when it arrives (pickup slots must be current before checkout).
       data = cached;
       state.cart = state.cart.filter(function (c) { return byId(c.id); });
       route();
-      refreshData().then(route).catch(function () { /* keep cached */ });
+      var shown = shopKey(cached);
+      refreshData().then(function () { showFresh(shown); }).catch(function () {
+        loadFailed = true;
+        if (data.partial && state.view === 'checkout') renderCheckout();
+      });
       return;
     }
     var ready = CONFIG.API_URL ? Promise.resolve() : loadMock();
