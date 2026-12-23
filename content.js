@@ -242,33 +242,8 @@ window.SUGAR_LANE_CONTENT = {
   // ---- Seasonal presale page: the season's name in the Seasonal tab picks one of these looks ----
   // colors: one per box (white text sits on them, so keep them deep). bg/stripe: the striped page background.
   // Optional per-theme: intro ({date} = pickup day), hero and gallery photos, thumbs (one per box, in place of the emoji).
-  // Shown on the Seasonal page while no presale is open. Delete this block to go back to the plain "no presale" note.
-  // Countdown + "spots left" on the Seasonal page (shows before and during the presale).
-  // Spots start at `spots` on `start` and drop by 1 every `dropEveryDays` days (never below 1). Times are Oklahoma time.
   // Directions link for the Walmart pickup spot (shown at checkout and after ordering).
   pickupMap: 'https://maps.apple/p/CvwBp5KZyTdTFZ',
-  presaleCountdown: { start: '2026-12-01', end: '2026-12-19', spots: 10, dropEveryDays: 2 },
-  comingSoon: {
-    name: 'Christmas',
-    kicker: 'Sugar Lane · Christmas 2026',
-    intro: 'Cinnamon rolls and Christmas treat boxes, made fresh for the holidays. Online ordering opens here any day now, and orders close Saturday, December 19.',
-    openIntro: 'Cinnamon rolls and Christmas treat boxes, made fresh for the holidays. Order below and pick up on {date}. Orders close Saturday, December 19.',
-    hero: 'images/xmas-hero-7.webp',
-    items: [
-      { name: 'Cinnamon Rolls', match: 'cinnamon', hideListWhenOpen: true, short: 'BIG 4″ rolls, generously iced. 6 fill a whole pan.', text: 'These are BIG rolls: 4″ × 4″ and 6 oz each. Just 6 of them fill a whole baking pan, and one is easy to split and share. Soft, buttery and finished with a thick layer of icing for Christmas morning.', list: ['6 count: $25 (one full pan)', '12 count: $45 (two pans of 6)'], photo: 'images/xmas-rolls-3.webp' },
-      { name: 'Christmas Treat Boxes', match: 'treat', short: '18 wrapped treats, ready to gift.', text: '18 individually wrapped Christmas treats in one box, made for sharing, gifting or the office party. Every box comes with:', list: ['8 cookies: two each of Big Bubba, Churro Snickerdoodle, white chocolate dipped Red Velvet and our new Campfire cookie', '6 cake pops: two each of vanilla, chocolate and strawberry, decorated as Christmas trees, reindeer and snowmen', '4 Rice Krispie treats: dipped and decorated for Christmas'], photo: 'images/xmas-treats-3.webp' }
-    ],
-    openSteps: [
-      ['Add your treats', 'Pick rolls, treat boxes or both right on this page.'],
-      ['Choose a pickup time', 'Dec 21, 22 or 23, 6 to 9 PM. Your card is held, not charged, until we confirm.'],
-      ['Pick up in Norman', 'Fresh for the holidays, boxed and ready to give.']
-    ],
-    steps: [
-      ['Watch for the opening', 'We’ll announce the presale on Instagram and by email.'],
-      ['Order online', 'Pick your treats and a pickup day. Your card is held, not charged, until we confirm.'],
-      ['Pick up in Norman', 'Fresh for the holidays, boxed and ready to give.']
-    ]
-  },
   seasonThemes: [
     { match: 'cinnamon', subtitle: 'November Sale', tagline: 'Warm, gooey & iced',
       intro: 'BIG, soft cinnamon rolls, 4\u2033 \u00d7 4\u2033 and 6 oz each. Just 6 fill a whole pan, and one is easy to split and share. Add a box and check out right here, then pick up on {date}.',
@@ -285,7 +260,7 @@ window.SUGAR_LANE_CONTENT = {
       ornament: ['\ud83c\udf42', '\ud83c\udf42'], emoji: ['\ud83e\udd67', '\ud83e\udd83', '\ud83c\udf41', '\ud83c\udf3e'],
       colors: ['#a24a24', '#8a5d14', '#5f4330'], bg: '#fbf0e3', stripe: '#f3e1cb' },
     { match: 'christmas|holiday|xmas|winter|noel', subtitle: 'Holiday Presale', tagline: 'Cinnamon rolls & treat boxes',
-      intro: 'Add your treats and check out right here. Pick up at 3801 Warrington Way in Norman on {date}, 6 to 9 PM.',
+      intro: 'Add your treats and check out right here. Pick up on {date}.',
       ornament: ['\u2744\ufe0f', '\u2744\ufe0f'], emoji: ['\ud83c\udf84', '\ud83c\udf81', '\u26c4', '\ud83c\udf6a'],
       colors: ['#b3262e', '#2d6a47', '#7a5f18'], bg: '#fbf2ee', stripe: '#f2e0da' },
     { match: 'valentine|galentine|love', subtitle: 'Cookie Presale', tagline: 'Baked with love',
