@@ -24,6 +24,7 @@ const REAL = [
  {id:'phone', ask:'Phone number', type:'tel', req:1, ph:'(405) 555-0123', auto:'tel'},
  {id:'reach', ask:'Best way to reach you?', type:'seg', req:1, opts:['Text','Call','Email']},
  {id:'items', ask:'What would you like?', note:'pick all that apply', type:'many', req:1, wide:1,
+   hint:()=>FROM[came].item&&val('items').length<2?'Need more than one thing? Tap everything you’d like.':'',
    opts:['Decorated sugar cookies','Custom cake','Cake pops','Wedding cake','Cupcakes','Cookie cake','Something else']},
 
  {id:'cookiesQty', card:'Your order', ask:'Cookies: how many dozen?', send:'Decorated cookies: how many dozen?', type:'select', req:1, when:()=>has('Decorated sugar cookies'), opts:upTo(1,10)},
@@ -60,6 +61,15 @@ const REAL = [
  {id:'loop', ask:'Stay in the loop', type:'check', text:'Email me when seasonal presales open, plus occasional specials and deals. Unsubscribe anytime.'},
 ];
 
+/* The "Want to add anything?" box above the send button: cake pops and cakes only.
+   ask = the questions that open right there when they tap Add.  not = don't offer it to people already getting one of these.
+   above = if they already picked one of these, that question stays in its normal box (it's shared). */
+const ADD = {
+ 'Cake pops':{price:'from $25 a dozen, 2 dozen minimum',img:'tile-pops-sm.webp',ask:['popsQty','popsFlavor']},
+ 'Custom cake':{price:'from $60',img:'tile-cake-heart-sm.webp',ask:['size','flavor','butter','pudding','puddingFlavor'],not:['Wedding cake','Cookie cake'],
+   above:{flavor:['Cupcakes','Wedding cake'],butter:['Cupcakes','Wedding cake'],pudding:['Wedding cake'],puddingFlavor:['Wedding cake']}},
+};
+
 /* The same ?for= links the site uses today: which page they came from, and what gets ticked for them. */
 const FROM = {
  '':{name:'Order form link (no page)'}, cookies:{name:'Decorated Cookies page',from:'cookies',item:'Decorated sugar cookies'},
@@ -69,7 +79,7 @@ const FROM = {
  shower:{name:'Showers page',from:'showers'},
 };
 
-let root, opt = {}, fields = REAL, photos = [], came = '', booked = [], reqId, sending = false;
+let root, opt = {}, fields = REAL, photos = [], came = '', booked = [], added = [], reqId, sending = false;
 const $ = (s,r=root)=>r.querySelector(s), $$=(s,r=root)=>[...r.querySelectorAll(s)];
 const esc = t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const call = v=>typeof v==='function'?v():v;
@@ -110,8 +120,8 @@ function fieldHtml(f){
 }
 
 function render(){
- photos=[]; const pre=FROM[came].from;
- const top=pre?'':`<details class="prices"><summary>See starting prices</summary><div class="pcols">
+ added=[];
+ const top=`<details class="prices"><summary>See starting prices</summary><div class="pcols">
   <div><img loading="lazy" src="/images/form-cookies.webp" alt="Decorated sugar cookies"><b>Decorated sugar cookies</b><ul><li>Per dozen, 1 dozen minimum</li><li>Standard (a few colors, lettering or simple shapes): from $65</li><li>Detailed (hand-painting, many colors or custom shapes): from $85</li></ul></div>
   <div><img loading="lazy" src="/images/form-cakes.webp" alt="Custom cakes"><b>Custom cakes</b><ul><li>6" round: from $60</li><li>8" round: from $75</li><li>Heart or star: from $80</li><li>Two-tier (8" + 6"): from $150</li><li>Whipped pudding filling: +$5</li><li>Wedding cakes and cookie cakes: quoted by design</li></ul></div>
   <div><img loading="lazy" src="/images/form-pops.webp" alt="Cake pops"><b>Cake pops and cupcakes</b><ul><li>Cake pops: from $25 per dozen (2 dozen minimum per flavor)</li><li>Cupcakes: from $35 per dozen</li></ul></div>
@@ -122,17 +132,33 @@ function render(){
   html+=fieldHtml(f);
  });
  if(open) html+='</div></section>';
- root.innerHTML=`${top}<form class="grid" novalidate>${html}<div class="full"><div class="hp" aria-hidden="true"><input type="text" name="sl_extra" tabindex="-1" autocomplete="off"></div><p class="sum" role="alert" hidden></p><div class="fail" role="alert" hidden></div><button class="send" type="submit">Send my request</button></div></form>`;
+ root.innerHTML=`${top}<form class="grid" novalidate>${html}<section class="card add" hidden><h2>Want to add anything? <span class="prog" aria-live="polite"></span></h2><p class="lead">Made to match and ready at the same time. It all goes on one quote.</p><div class="offers"></div><div class="grid"></div></section><div class="full"><div class="hp" aria-hidden="true"><input type="text" name="sl_extra" tabindex="-1" autocomplete="off"></div><p class="sum" role="alert" hidden></p><div class="fail" role="alert" hidden></div><button class="send" type="submit">Send my request</button></div></form>`;
  if(FROM[came].item) $$('input',box('items')).find(i=>i.value===FROM[came].item).checked=true;
  $('form').addEventListener('input',changed); $('form').addEventListener('change',changed);
  $('form').addEventListener('submit',submit);
  $('form').addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.matches('input:not([type=checkbox]):not([type=radio])')) e.preventDefault(); }); // Enter in a box shouldn't send a half-filled form
+ $('.offers').addEventListener('click',e=>{ const b=e.target.closest('[data-add]'); if(!b) return; const n=b.dataset.add, on=!has(n);
+  $$('input',box('items')).find(i=>i.value===n).checked=on; added=added.filter(x=>x!==n).concat(on?n:[]); changed({target:box('items')}); });
  wirePhotos(); restore(); update();
 }
 
 /* Show the right questions, keep the limits, and pair the half-width boxes so there is never a hole. */
 function grow(x){ x.style.height='auto'; x.style.height=Math.max(48,x.scrollHeight)+'px'; }
+function offers(){
+ added=added.filter(has);
+ const list=Object.keys(ADD).filter(n=>added.includes(n)||!has(n)&&!(ADD[n].not||[]).some(has));
+ $('.add').hidden=!val('items').length||!list.length;
+ const o=$('.offers'), key=list.map(n=>n+added.includes(n)).join();
+ if(o.dataset.key!==key){ const at=o.contains(document.activeElement)&&document.activeElement.dataset.add; o.dataset.key=key;
+  o.innerHTML=list.map(n=>{ const on=added.includes(n); return `<div class="offer${on?' on':''}"><img src="/images/${ADD[n].img}" alt="" loading="lazy"><div><b>${esc(n)}</b><span>${esc(ADD[n].price)}</span></div><button type="button" data-add="${esc(n)}" aria-pressed="${on}" aria-label="Add ${esc(n.toLowerCase())}">${on?'Added ✓':'+ Add'}</button></div>`; }).join('');
+  if(at){ const b=$(`[data-add="${at}"]`,o); if(b) b.focus({preventScroll:true}); } }
+ // Something added here gets its questions here too; everything else stays in its own box.
+ const here=id=>added.some(n=>ADD[n].ask.includes(id)&&!((ADD[n].above||{})[id]||[]).some(has));
+ const cards=fields.filter(f=>f.card), home=f=>$(here(f.id)?'.add .grid':`[data-card="${f.card}"] .grid`);
+ if(cards.some(f=>box(f.id).parentNode!==home(f))) cards.forEach(f=>home(f).append(box(f.id)));
+}
 function update(){
+ offers();
  fields.forEach(f=>{
   const b=box(f.id), on=visible(f); b.hidden=!on; if(!on) return;
   if(f.max){ const m=f.max(), all=$$('input',b); all.filter(i=>i.checked).slice(m).forEach(i=>i.checked=false);
@@ -145,7 +171,8 @@ function update(){
  $$('.card').forEach(c=>{
   const on=$$('.f',c).filter(x=>!x.hidden), ok=on.filter((x,i)=>{ const d=!problem(fields.find(f=>f.id===x.dataset.id));
    x.classList.toggle('ok',d); const n=$('.num',x), s=d?'✓':String(i+1); if(n.textContent!==s) n.textContent=s; return d; }).length;
-  c.hidden=!on.length; const p=$('.prog',c), s=ok===on.length?'All answered ✓':`${ok} of ${on.length} answered`;
+  const p=$('.prog',c); if(c.matches('.add')) p.hidden=!on.length; else c.hidden=!on.length;
+  const s=ok===on.length?'All answered ✓':`${ok} of ${on.length} answered`;
   p.classList.toggle('all',ok===on.length); if(p.textContent!==s) p.textContent=s; });
  [$('form'),...$$('.card .grid')].forEach(g=>{
   let left=null;
@@ -186,16 +213,16 @@ function showErr(f,t){ const b=box(f.id); b.classList.toggle('err',!!t); const m
 /* ---------- keep what they typed if the phone reloads the page (this tab only; photos can't be kept) ---------- */
 const KEEP='sugarlane-custom-form';
 function newId(){ const a=new Uint8Array(12); crypto.getRandomValues(a); return Date.now().toString(36)+'-'+[...a].map(x=>x.toString(16).padStart(2,'0')).join(''); }
-function remember(){ try{ const v={}; fields.forEach(f=>{ if(f.type!=='photos') v[f.id]=val(f.id); }); sessionStorage.setItem(KEEP,JSON.stringify({v,other:$('.other').value,id:reqId,tried})); }catch(e){} }
+function remember(){ try{ const v={}; fields.forEach(f=>{ if(f.type!=='photos') v[f.id]=val(f.id); }); sessionStorage.setItem(KEEP,JSON.stringify({v,other:$('.other').value,added,came,id:reqId,tried})); }catch(e){} }
 function restore(){
  let s; try{ s=JSON.parse(sessionStorage.getItem(KEEP)); }catch(e){} if(!s||!s.v) return;
  if(s.id){ reqId=s.id; tried=s.tried||''; }
- for(let pass=0;pass<2;pass++) fields.forEach(f=>{ const v=s.v[f.id], b=box(f.id); if(v===undefined||v===''||f.type==='photos') return;
-  if(f.type==='many') $$('input',b).forEach(i=>{ if(v.includes(i.value)) i.checked=true; });
+ for(let pass=0;pass<2;pass++){ added=s.added||[]; fields.forEach(f=>{ const v=s.v[f.id], b=box(f.id); if(v===undefined||v===''||f.type==='photos') return;
+  if(f.type==='many') $$('input',b).forEach(i=>{ i.checked=v.includes(i.value)||(s.came!==came&&i.checked); }); // same link: exactly what they had. A different product's link: keep that product ticked too
   else if(f.type==='seg'||f.type==='one') $$('input',b).forEach(i=>{ i.checked=i.value===v; });
   else if(f.type==='check') $('input',b).checked=!!v;
   else $('.in',b).value=v;
-  if(pass) update(); });
+  if(pass) update(); }); }
  $('.other').value=s.other||'';
  $$('textarea').forEach(grow);
 }
@@ -233,6 +260,7 @@ function wirePhotos(){
  inp.addEventListener('change',e=>{e.stopPropagation();add(inp.files)});
  ['dragover','dragleave','drop'].forEach(k=>drop.addEventListener(k,e=>{e.preventDefault();drop.classList.toggle('over',k==='dragover');if(k==='drop')add(e.dataTransfer.files)}));
  b.addEventListener('click',e=>{const i=e.target.dataset.rm;if(i!==undefined&&!sending){const p=photos.splice(+i,1)[0];if(p&&p.url)URL.revokeObjectURL(p.url);showErr(f,'');draw()}});
+ draw();
 }
 
 /* ---------- sending ---------- */
@@ -273,7 +301,7 @@ function sent(email){
  photos.forEach(p=>p.url&&URL.revokeObjectURL(p.url)); photos=[]; tried=''; reqId=newId();
  root.innerHTML=`<div class="sent" role="status"><h2 tabindex="-1">Thanks, we got your request!</h2><p>We’ll email you a quote within 48 hours. If it looks good, we’ll send you an invoice to lock in your date.</p><p>A copy is on its way to <b>${esc(email)}</b>. If you don’t see it, check your spam folder or email us at sugarlaneok@gmail.com.</p></div>`;
  root.scrollIntoView({block:'start'}); $('h2').focus({preventScroll:true});
- if(opt.onSent) opt.onSent();
+ if(opt.onSent) opt.onSent(added);
 }
 
 /* The answers in the same shape today's form sends them, so Laney's system needs no changes to read them. */
@@ -288,6 +316,7 @@ function answers(){
   if(f.other&&v==='Other'){ a.push({label,value:'Other'}); v=$('.other',box(f.id)).value.trim(); }
   if(v) a.push({label,value:v});
  });
+ if(added.length) a.push({label:'Added at the end of the form',value:added.join(', ')}); // goes in Laney's notes
  if(FROM[came].from) a.push({label:'from',value:FROM[came].from});
  return a;
 }

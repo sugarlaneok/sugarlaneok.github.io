@@ -288,6 +288,7 @@ window.SUGAR_LANE_CONTENT = {
 
   menuSections: [
     { id: 'custom', title: 'Custom orders', lead: 'Our specialty and most-requested treats, designed around your party. Tell us your idea and we\'ll send a quote.',
+      cta: { note: 'Want more than one thing, or not sure yet?', text: 'Start a custom order', href: '/book/' },
       customs: [
         { name: 'Decorated Cookies', bookFor: 'cookies', price: 'From $65 / dozen', photo: 'images/cookies-pooh-baby-shower-2.webp', pos: '50% 85%', tag: 'Most popular',
           blurb: 'Royal-iced sugar cookies in your colors, shapes and names.' },

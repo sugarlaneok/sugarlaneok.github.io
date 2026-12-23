@@ -223,7 +223,7 @@
   }
   function navigate(path, replace) {
     if (isStub(path.replace(/^\/+|\/+$/g, '') || 'home')) { location[replace ? 'replace' : 'assign'](path); return; }
-    if (location.pathname !== path || location.hash) history[replace ? 'replaceState' : 'pushState'](null, '', path);
+    if (location.pathname !== path || location.hash || /[?&]for=/.test(location.search)) history[replace ? 'replaceState' : 'pushState'](null, '', path);
     route();
   }
   function forwardHash() {
@@ -373,7 +373,10 @@
       el.hidden = false;
       window.SLOrderForm.open(el, {
         url: CONFIG.API_URL, came: want, booked: data && data.bookedDays,
-        onSent: function () { track('generate_lead', { link_text: 'Booking form: ' + (want || 'none'), page_path: '/book/' }); }
+        onSent: function (added) {
+          if (added && added.length) track('form_add_on', { items: added.join(', '), page_path: '/book/' });
+          track('generate_lead', { link_text: 'Booking form: ' + (want || 'none'), page_path: '/book/' });
+        }
       });
     };
     if (window.SLOrderForm) { open(); return; }
@@ -578,6 +581,7 @@
       var cards = (s.sec.customs || []).map(function (c) { return customCard(c, customHref); }).concat(s.groups.map(productCard));
       return '<section class="menu-section"' + (s.sec.id ? ' id="menu-' + esc(s.sec.id) + '"' : '') + '>' + (s.sec.title ? '<h2>' + esc(s.sec.title) + '</h2>' : '') +
         (s.sec.lead ? '<p class="menu-section-lead">' + esc(s.sec.lead) + '</p>' : '') +
+        (s.sec.cta ? '<p class="menu-section-cta"><span>' + esc(s.sec.cta.note) + '</span> <a class="btn btn-primary" href="' + esc(s.sec.cta.href) + '">' + esc(s.sec.cta.text) + '</a></p>' : '') +
         '<div class="menu-grid' + (s.sec.customs ? ' menu-grid-featured' : '') + '">' + cards.join('') + '</div></section>';
     }).join('');
     grid.onclick = function (e) {
