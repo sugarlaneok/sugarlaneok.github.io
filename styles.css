@@ -747,3 +747,10 @@ label.check.is-missing { outline: 2px solid #e57373; outline-offset: 6px; border
 .done-where { margin: 14px auto 18px; padding: 14px 16px; border-radius: 14px; background: #fff; border: 1px solid var(--line); max-width: 420px; display: flex; flex-direction: column; gap: 4px; }
 .done-where span { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .done-where b { color: var(--ink); }
+
+/* ---------- Food law notice + privacy policy ---------- */
+.food-info { font-size: 15px; }
+.food-info p { margin: 6px 0 0; }
+.legal { max-width: 760px; }
+.legal h2 { font-size: 22px; margin: 26px 0 6px; }
+.legal li { margin-bottom: 8px; }

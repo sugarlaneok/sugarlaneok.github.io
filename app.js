@@ -194,7 +194,7 @@
 
   // ================= view switching =================
 
-  var PAGES = ['home', 'seasonal', 'cookies', 'cake-pops', 'cakes', 'cupcakes', 'showers', 'weddings', 'graduation', 'corporate-gifts', 'book', 'order', 'events', 'about'];
+  var PAGES = ['home', 'seasonal', 'cookies', 'cake-pops', 'cakes', 'cupcakes', 'showers', 'weddings', 'graduation', 'corporate-gifts', 'book', 'order', 'events', 'about', 'privacy'];
 
   var SEO = (function () { try { return JSON.parse(document.getElementById('seoPages').textContent); } catch (e) { return {}; } })();
 
