@@ -6,6 +6,8 @@ window.SUGAR_LANE_CONFIG = {
   SQUARE_ENV: 'production', // 'sandbox' for testing, 'production' for real orders
   SQUARE_APP_ID: 'sq0idp-7lH48uRppMEqfOriJTFetw',
   SQUARE_LOCATION_ID: 'LMM5EW07JAZVG', // Sugar Lane, Norman
-  // Custom order request form (Tally). The Sheet's Settings > "Custom order form link" overrides this.
+  // The custom order form on /book/: 'on' = our own form (order-form.js), 'test' = our own form only on /book/?form=new, Tally for everyone else.
+  ORDER_FORM: 'test',
+  // Backup custom order form (Tally)
   CUSTOM_FORM_URL: 'https://tally.so/r/Npe75j'
 };

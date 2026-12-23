@@ -347,8 +347,8 @@
   });
 
   // ================= BOOKING PAGE (/book/) =================
-  // The Tally custom order form, embedded. ?for=... on the link tells Tally which page they came from
-  // (hidden fields "from" and "package"), so the form can show the right questions.
+  // Our own custom order form (order-form.js). ?for=... on the link says which page they came from and what to pre-tick.
+  // The Tally form is the backup: it's shown if order-form.js can't load, and linked under the form.
   var PKG = function (name, guests, price) { return name + ' (about ' + guests + ' guests, from $' + price + ')'; };
   var BOOK_FROM = { // ?for= value -> hidden fields: from (page), package (pre-picks the shower package), item (pre-ticks "What would you like?")
     sweet: { from: 'showers' }, signature: { from: 'showers' }, showstopper: { from: 'showers' }, // packages are off the site for now (saved/shower-packages)
@@ -361,10 +361,33 @@
     cakepops: { from: 'cake-pops', item: 'Cake pops' },
     cupcakes: { from: 'cupcakes', item: 'Cupcakes' }
   };
-  var tallyScript = null;
+  var tallyScript = null, bookingOpen = null;
   function initBooking() {
+    var el = $('#orderForm');
+    if (!el) return;
+    var want = (location.search.match(/[?&]for=([a-z]+)/) || [])[1] || '';
+    if (CONFIG.ORDER_FORM !== 'on' && !/[?&]form=new\b/.test(location.search)) { tallyBooking(); return; } // 'test': only on /book/?form=new
+    if (bookingOpen === want) return; // already showing; don't wipe what they typed
+    bookingOpen = want;
+    var open = function () {
+      el.hidden = false;
+      window.SLOrderForm.open(el, {
+        url: CONFIG.API_URL, came: want, booked: data && data.bookedDays,
+        onSent: function () { track('generate_lead', { link_text: 'Booking form: ' + (want || 'none'), page_path: '/book/' }); }
+      });
+    };
+    if (window.SLOrderForm) { open(); return; }
+    var s = document.createElement('script');
+    s.src = 'order-form.js?v=' + (((document.querySelector('script[src*="app.js?v="]') || {}).src || '').split('?v=')[1] || '1');
+    s.onload = function () { try { open(); } catch (e) { console.error(e); el.innerHTML = ''; tallyBooking(); } };
+    s.onerror = tallyBooking;
+    document.body.appendChild(s);
+  }
+  function tallyBooking() {
     var fr = $('#tallyFrame');
     if (!fr) return;
+    $('#orderForm').hidden = true;
+    fr.parentNode.hidden = false;
     var id = ((CONFIG.CUSTOM_FORM_URL || '').match(/tally\.so\/r\/(\w+)/) || [])[1] || 'Npe75j';
     var want = (location.search.match(/[?&]for=([a-z]+)/) || [])[1], m = BOOK_FROM[want] || {};
     var src = 'https://tally.so/embed/' + id + '?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1' +
@@ -386,8 +409,8 @@
     var fr = $('#tallyFrame'); if (fr) fr.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
-  // Every "Request ..." button opens the booking page (the embedded Tally form) on this site,
-  // with the matching item pre-ticked. Only the "Form not loading?" link on /book/ goes to tally.so.
+  // Every "Request ..." button opens the booking page on this site, with the matching item pre-ticked.
+  // Only the backup link under the form on /book/ goes to tally.so.
   var LINK_FOR = { cookies: 'cookies', 'cake-pops': 'cakepops', cakes: 'cake', cupcakes: 'cupcakes' };
   function setCustomLinks() {
     document.querySelectorAll('.custom-link').forEach(function (a) {
@@ -1648,6 +1671,7 @@
       if (!d.ok) throw new Error(d.error || 'Failed to load');
       data = d;
       state.cart = state.cart.filter(function (c) { return byId(c.id); });
+      if (bookingOpen !== null && window.SLOrderForm) window.SLOrderForm.booked(d.bookedDays); // for the "that week is full" note
     });
   }
 
@@ -1735,6 +1759,7 @@
       if (l) track('generate_lead', { link_text: (l.textContent || '').trim().slice(0, 60), page_path: '/' + (currentRoute() || '') });
     });
     setCustomLinks();
+    if (first.split('/')[0] === 'book') initBooking(); // the form doesn't need the menu
     var cached = CONFIG.API_URL && (cachedInit() || builtInMenu());
     if (cached) {
       // Show the remembered menu now; swap in the fresh one when it arrives (pickup slots must be current before checkout).

@@ -137,6 +137,10 @@
   dl.kv { margin: 8px 0 0; display: grid; grid-template-columns: 110px 1fr; gap: 6px 10px; font-size: 15px; }
   dl.kv dt { color: var(--ink-2); } dl.kv dd { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
   .photos { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .photos .dp { width: 86px; height: 86px; padding: 0; border-radius: 10px; border: 1px solid var(--line); background: #fff0f7 center/cover no-repeat; font: inherit; font-size: 12px; color: #7d6870; display: grid; place-items: center; text-align: center; text-decoration: none; cursor: pointer; }
+  .bigpic { position: fixed; inset: 0; z-index: 99; background: rgba(0,0,0,.88); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 16px; }
+  .bigpic img { max-width: 100%; max-height: 82vh; border-radius: 8px; }
+  .bigpic a { color: #fff; font-size: 15px; }
   .photos a img { width: 86px; height: 86px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); }
   .field { margin-top: 12px; } .field label { display: block; font-size: 13px; font-weight: 700; color: var(--ink-2); margin-bottom: 4px; }
   .field input, .field select { width: 100%; box-sizing: border-box; border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; font: inherit; font-size: 16px; background: var(--card); color: var(--ink); }
@@ -702,6 +706,34 @@
     document.getElementById('confirmDecline').onclick = function () { decide('decline', 'Releasing the hold…'); };
   }
 
+  // Photos from the website's own order form are private files in Google Drive, so they come through the order system (with her key).
+  var PICS = {};
+  function driveId(u) { return (String(u).match(/^https:\/\/drive\.google\.com\/file\/d\/([\w-]{20,})/) || [])[1] || ''; }
+  function loadPhotos(id) {
+    [].forEach.call(document.querySelectorAll('.photos .dp'), function (b, i) {
+      var f = b.getAttribute('data-f'), url = b.getAttribute('data-u');
+      var show = function (src) {
+        b.textContent = ''; b.style.backgroundImage = 'url("' + src + '")'; b.setAttribute('aria-label', 'Inspiration photo ' + (i + 1));
+        b.onclick = function () {
+          var o = document.createElement('div'); o.className = 'bigpic';
+          o.innerHTML = '<img src="' + src + '" alt="Inspiration photo ' + (i + 1) + '"><a href="' + esc(url) + '" target="_blank" rel="noopener">Open in Google Drive</a>';
+          o.onclick = function (e) { if (e.target.tagName !== 'A') o.remove(); };
+          document.body.appendChild(o);
+        };
+      };
+      var link = function (text) { b.textContent = text; b.onclick = function () { window.open(url, '_blank', 'noopener'); }; };
+      if (PICS[f]) return show(PICS[f]);
+      getData({ view: 'photo', k: P.k, id: id, f: f }).then(function (r) {
+        if (!r.ok) return link('Open photo');
+        if (!/^image\/[a-z]+$/.test(r.type)) return link('Open PDF');
+        var src = 'data:' + r.type + ';base64,' + r.data, im = new Image();
+        im.onload = function () { PICS[f] = src; show(src); };
+        im.onerror = function () { link('Open photo'); };
+        im.src = src;
+      }, function () { link('Open photo'); });
+    });
+  }
+
   function customSheet(c) {
     var d = A.data;
     var opts = function (list, cur) { return list.map(function (s) { return '<option' + (s === cur ? ' selected' : '') + '>' + esc(s) + '</option>'; }).join(''); };
@@ -715,7 +747,11 @@
       kv([['Wants', c.wants], ['How many', c.howMany], ['Needed by', c.eventDate + (c.booked ? ' (in a week you marked fully booked)' : '')], ['Pickup / delivery', c.pickupOrDelivery], ['Cake', c.cake],
         ['Theme & colors', c.theme], ['Wording', c.wording], ['Budget', c.budget], ['Notes', c.notes], ['Heard about us', c.heard],
         ['Phone', c.phone], ['Email', c.email], ['Last reply', c.replied]]) +
-      (c.photos.length ? '<div class="photos">' + c.photos.map(function (u) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener"><img src="' + esc(u) + '" alt="Inspiration photo" loading="lazy"></a>'; }).join('') + '</div>' : '') +
+      (c.photos.length ? '<div class="photos">' + c.photos.map(function (u) {
+        var f = driveId(u);
+        return f ? '<button type="button" class="dp" data-f="' + esc(f) + '" data-u="' + esc(u) + '">Loading…</button>'
+          : '<a href="' + esc(u) + '" target="_blank" rel="noopener"><img src="' + esc(u) + '" alt="Inspiration photo" loading="lazy"></a>';
+      }).join('') + '</div>' : '') +
       '</div>' +
 
       '<div class="panel"><h2>Order details</h2>' +
@@ -731,6 +767,7 @@
       '<div class="field"><label>Personal note (needed for Need more info)</label><textarea id="r-msg">' + esc(c.message) + '</textarea></div>' +
       '<button class="btn outline" id="preview">Preview</button><div id="result3" class="hidden"></div><div id="pv"></div></div>');
 
+    loadPhotos(c.id);
     var run = function (resultId, btns, busy, body, after) {
       act(btns, busy, function () { return postData(body); }, function (r) { if (after) after(r); }, document.getElementById(resultId));
     };
