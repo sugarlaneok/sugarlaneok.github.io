@@ -171,6 +171,23 @@ window.SUGAR_LANE_CONTENT = {
         ['toy-story-party.webp', 'Toy Story party table with a cupcake tower and cake pops']
       ]
     },
+    birthday: {
+      featured: 12,
+      photos: [
+        ['cake-cherry-heart.webp', 'Vintage pink heart birthday cake with cherries'],
+        ['cake-black-gold.webp', 'Black and gold birthday cake with gold leaf'],
+        ['cake-sweet-sixteen.webp', 'Pastel vintage sweet sixteen cake'],
+        ['cake-pink-smash.webp', 'Pink ruffle smash cake'],
+        ['cake-navy-floral.webp', 'Navy cake with piped coral roses and spring flowers'],
+        ['cake-sweet-sixteen-sheet.webp', 'Sweet sixteen license plate sheet cake'],
+        ['cake-50th-drip.webp', '50th birthday chocolate drip cake'],
+        ['cake-twenty-four.webp', 'White vintage heart cake with gold bows and Twenty four lettering'],
+        ['cake-peach-rosette.webp', 'Peach buttercream rosette cake'],
+        ['drip-cake.webp', 'Caramel drip cake with chocolate pieces'],
+        ['cupcakes-cow-tower.webp', 'Cow print birthday cupcake tower'],
+        ['cake-teal-teri-hero.webp', 'Teal and white vintage piped Happy Birthday cake with buttercream roses and pearls']
+      ]
+    },
     cakes: {
       featured: 12,
       photos: [

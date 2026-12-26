@@ -207,7 +207,7 @@
 
   // ================= view switching =================
 
-  var PAGES = ['home', 'seasonal', 'cookies', 'cake-pops', 'cakes', 'cupcakes', 'showers', 'weddings', 'graduation', 'corporate-gifts', 'book', 'order', 'events', 'about', 'privacy', 'terms'];
+  var PAGES = ['home', 'seasonal', 'cookies', 'cake-pops', 'cakes', 'birthday-cakes', 'cupcakes', 'showers', 'weddings', 'graduation', 'corporate-gifts', 'book', 'order', 'events', 'about', 'privacy', 'terms'];
 
   var SEO = (function () { try { return JSON.parse(document.getElementById('seoPages').textContent); } catch (e) { return {}; } })();
 
@@ -416,7 +416,7 @@
 
   // Every "Request ..." button opens the booking page on this site, with the matching item pre-ticked.
   // Only the backup link under the form on /book/ goes to tally.so.
-  var LINK_FOR = { cookies: 'cookies', 'cake-pops': 'cakepops', cakes: 'cake', cupcakes: 'cupcakes' };
+  var LINK_FOR = { cookies: 'cookies', 'cake-pops': 'cakepops', cakes: 'cake', 'birthday-cakes': 'cake', cupcakes: 'cupcakes' };
   function setCustomLinks() {
     document.querySelectorAll('.custom-link').forEach(function (a) {
       if (a.closest('.book-alt')) return;
