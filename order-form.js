@@ -301,7 +301,7 @@ async function send(){
 function sent(email){
  try{ sessionStorage.removeItem(KEEP); }catch(e){}
  photos.forEach(p=>p.url&&URL.revokeObjectURL(p.url)); photos=[]; tried=''; reqId=newId();
- root.innerHTML=`<div class="sent" role="status"><h2 tabindex="-1">Thanks, we got your request!</h2><p>We’ll email you a quote within 48 hours. If it looks good, we’ll send you an invoice to lock in your date.</p><p>A copy is on its way to <b>${esc(email)}</b>. If you don’t see it, check your spam folder or email us at sugarlaneok@gmail.com.</p></div>`;
+ root.innerHTML=`<div class="sent" role="status"><h2 tabindex="-1">Thanks, we got your request!</h2><p>We’ll email you a quote within 48 hours. You can pay right from it, and your date is held once it’s paid.</p><p>A copy is on its way to <b>${esc(email)}</b>. If you don’t see it, check your spam folder or email us at sugarlaneok@gmail.com.</p></div>`;
  root.scrollIntoView({block:'start'}); $('h2').focus({preventScroll:true});
  if(opt.onSent) opt.onSent(added);
 }
