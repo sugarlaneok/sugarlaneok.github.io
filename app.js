@@ -205,7 +205,7 @@
 
   // ================= view switching =================
 
-  var PAGES = ['home', 'seasonal', 'cookies', 'cake-pops', 'cakes', 'cupcakes', 'showers', 'weddings', 'graduation', 'corporate-gifts', 'book', 'order', 'events', 'about', 'privacy'];
+  var PAGES = ['home', 'seasonal', 'cookies', 'cake-pops', 'cakes', 'cupcakes', 'showers', 'weddings', 'graduation', 'corporate-gifts', 'book', 'order', 'events', 'about', 'privacy', 'terms'];
 
   var SEO = (function () { try { return JSON.parse(document.getElementById('seoPages').textContent); } catch (e) { return {}; } })();
 
@@ -565,9 +565,8 @@
   function renderMenu() {
     if (!document.getElementById('menuGrid')) return;
     var r = data.rules;
-    document.getElementById('menuLead').textContent = 'Order at least ' + r.standardDays + ' days ahead' +
-      (r.rushDays < r.standardDays ? ' (rush orders ' + r.rushDays + '–' + (r.standardDays - 1) + ' days out add ' + r.rushPct + '%)' : '') +
-      '. Your card isn\'t charged until we confirm your order.' +
+    document.getElementById('menuLead').textContent = 'Order at least ' + r.standardDays + ' days ahead. Need it sooner? Send a custom request and we\u2019ll tell you if we can fit it in.' +
+      ' Your card isn\'t charged until we confirm your order.' +
       (data.locations && data.locations.length === 1 ? ' Pickup is at ' + data.locations[0].replace(' – ', ', ') + '.' : '') +
       ' Need delivery? Just ask \u2013 a delivery fee may be added at Sugar Lane\u2019s discretion.';
     var grid = document.getElementById('menuGrid');
@@ -1105,7 +1104,7 @@
     html += '</div>';
     if (lines.length) {
       html += '<div class="drawer-foot"><div class="total-row"><span>Subtotal</span><span>' + money2(subtotal()) + '</span></div>' +
-        '<p class="muted small" style="margin:0 0 12px">Tax and any rush fee are added at checkout. You won\'t be charged until we confirm your order.</p>' +
+        '<p class="muted small" style="margin:0 0 12px">Tax is added at checkout. You won\'t be charged until we confirm your order.</p>' +
         '<button class="btn btn-primary btn-block" id="checkoutBtn">Choose pickup time →</button></div>';
     }
     d.innerHTML = html;
@@ -1212,6 +1211,7 @@
           (d.rush ? '<span class="rush">+' + data.rules.rushPct + '% rush</span>' : '') + '</button>';
       }).join('') + '</div>';
     }
+    if (!season) html += '<p class="muted small" style="margin:10px 0 0">Need it sooner? <a href="/book/">Send a custom request</a>. If we can fit it in, we&rsquo;ll quote you a rush price first.</p>';
     html += '</div><div class="field" id="timesField"></div></div>';
     app.innerHTML = html;
 
@@ -1327,7 +1327,7 @@
       'We place a hold on your card when you order and only charge it if your order is approved.</p>' +
       (data.cancellationPolicy ? '<p>↩︎ ' + esc(data.cancellationPolicy) + '</p>' : '') +
       (data.allergenNote ? '<p>⚠️ ' + esc(data.allergenNote) + '</p>' : '') +
-      '<label class="check" id="agreeField" style="color:var(--ink);margin-top:10px"><input type="checkbox" id="agree"' + (c.agree ? ' checked' : '') + '> <span>I\'ve read and agree to these policies. <span class="req">Required</span></span></label></div>';
+      '<label class="check" id="agreeField" style="color:var(--ink);margin-top:10px"><input type="checkbox" id="agree"' + (c.agree ? ' checked' : '') + '> <span>I\'ve read and agree to these policies and the <a href="/terms/" target="_blank" rel="noopener">terms</a>. <span class="req">Required</span></span></label></div>';
     app.innerHTML = html;
 
     app.oninput = function (e) {

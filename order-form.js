@@ -134,7 +134,7 @@ function render(){
   html+=fieldHtml(f);
  });
  html+=(open?'</div></div>':'')+'</div></section>';
- root.innerHTML=`${top}<form novalidate>${html}<section class="sec card add" hidden><h2>Want to add anything? <span class="prog" aria-live="polite"></span></h2><p class="lead">Made to match and ready at the same time. It all goes on one quote.</p><div class="offers"></div><div class="grid"></div></section><div class="end"><div class="hp" aria-hidden="true"><input type="text" name="sl_extra" tabindex="-1" autocomplete="off"></div><p class="sum" role="alert" hidden></p><div class="fail" role="alert" hidden></div><button class="send" type="submit">Send my request</button></div></form>`;
+ root.innerHTML=`${top}<form novalidate>${html}<section class="sec card add" hidden><h2>Want to add anything? <span class="prog" aria-live="polite"></span></h2><p class="lead">Made to match and ready at the same time. It all goes on one quote.</p><div class="offers"></div><div class="grid"></div></section><div class="end"><div class="hp" aria-hidden="true"><input type="text" name="sl_extra" tabindex="-1" autocomplete="off"></div><p class="sum" role="alert" hidden></p><div class="fail" role="alert" hidden></div><button class="send" type="submit">Send my request</button><p class="fine"><b>Free to send, no payment now.</b> Once you’ve paid your invoice, you can cancel 15+ days before pickup for a full refund, or 8 to 14 days before for 75% back. There are no refunds 7 days or less before pickup. <span><a href="/terms/" target="_blank" rel="noopener">Terms</a> &middot; <a href="/privacy/" target="_blank" rel="noopener">Privacy policy</a></span></p></div></form>`;
  if(FROM[came].item) $$('input',box('items')).find(i=>i.value===FROM[came].item).checked=true;
  $('form').addEventListener('input',changed); $('form').addEventListener('change',changed);
  $('form').addEventListener('submit',submit);
@@ -198,7 +198,7 @@ function dateWarning(){
  const v=val('date'); if(!v) return ''; const days=Math.round((new Date(v+'T12:00')-new Date(iso(new Date())+'T12:00'))/864e5);
  if(days<0) return '';
  if(booked.includes(v)) return 'That week is currently full. You can still send this, and we’ll let you know if a spot opens up or suggest another date.';
- return days<14?'That’s less than 2 weeks away. You can still send this, but we may not be able to fit it in.':'';
+ return days<14?'That’s less than 2 weeks away. You can still send this. If we can fit it in, your quote may include a rush fee.':'';
 }
 function problem(f){
  if(!visible(f)) return ''; const v=val(f.id), none=Array.isArray(v)?!v.length:!v;
