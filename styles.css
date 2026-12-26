@@ -768,9 +768,9 @@ label.check.is-missing { outline: 2px solid #e57373; outline-offset: 6px; border
 /* ---------- Custom order form on /book/ (order-form.js) ---------- */
 #orderForm{--deep:#d1006b;--soft:#fff0f7;--line:#f6d3e5;--ink:#231f20;--mute:#71656a;--bad:#c4001f;container-type:inline-size;margin:18px 0 0;color:var(--ink);font-size:16px;text-align:left}
 #orderForm .sub{text-align:center;color:var(--mute);margin:0 0 18px;font-size:15px;line-height:1.5}
-/* one white box per topic, on the pink page */
-.page-head:has(.book-wrap){background:var(--pink-soft)}
-#orderForm .sec,#orderForm .prices,#orderForm .sent{background:#fff;border:1.5px solid var(--line);border-radius:20px;box-shadow:0 2px 10px rgba(43,31,36,.04)}
+/* one pink box per topic, on the white page */
+.page-head:has(.book-wrap){background:#fff}
+#orderForm .sec,#orderForm .prices,#orderForm .sent{background:var(--soft);border:1.5px solid var(--line);border-radius:20px}
 #orderForm .sec{padding:22px 26px 26px;margin:0 0 16px}
 #orderForm .sec>h2{display:flex;justify-content:space-between;align-items:center;gap:10px;font-family:var(--serif);font-size:23px;margin:0 0 14px;color:var(--ink)}
 #orderForm .prices{border-radius:14px;padding:13px 18px;margin-bottom:16px;font-size:14px}
@@ -786,7 +786,7 @@ label.check.is-missing { outline: 2px solid #e57373; outline-offset: 6px; border
 #orderForm .q i{color:var(--pink);font-style:normal}
 #orderForm .q small{font-weight:400;color:var(--mute);font-size:13px}
 #orderForm fieldset{border:0;margin:0;padding:0;min-width:0}
-#orderForm .in{width:100%;border:0;background:var(--soft);border-radius:10px;padding:13px 16px;font:inherit;color:var(--ink);outline:none;min-height:48px;appearance:none;-webkit-appearance:none}
+#orderForm .in{width:100%;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:12px 15px;font:inherit;color:var(--ink);outline:none;min-height:48px;appearance:none;-webkit-appearance:none}
 #orderForm select.in{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23231f20' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px}
 #orderForm textarea.in{resize:vertical;display:block;line-height:1.45}
 #orderForm .in:focus,#orderForm .pick input:focus-visible+span,#orderForm .drop:focus-within{box-shadow:0 0 0 2px var(--pink)}
@@ -794,7 +794,7 @@ label.check.is-missing { outline: 2px solid #e57373; outline-offset: 6px; border
 #orderForm .pick{display:flex;flex-wrap:wrap;gap:8px}
 #orderForm .pick label{cursor:pointer;position:relative}
 #orderForm .pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-#orderForm .pick span{display:block;padding:10px 15px;border-radius:999px;border:1.5px solid var(--line);font-weight:500;font-size:14px;line-height:1.3}
+#orderForm .pick span{display:block;background:#fff;padding:10px 15px;border-radius:999px;border:1.5px solid var(--line);font-weight:500;font-size:14px;line-height:1.3}
 #orderForm .pick em{font-style:normal;color:var(--mute);font-weight:400}
 #orderForm .pick input:checked+span{background:var(--pink);color:#fff;border-color:var(--pink)}
 #orderForm .pick input:checked+span em{color:#fff}
@@ -802,18 +802,15 @@ label.check.is-missing { outline: 2px solid #e57373; outline-offset: 6px; border
 #orderForm .pick input:disabled+span{opacity:.4}
 #orderForm .yn .pick{flex-wrap:nowrap}
 #orderForm .yn label{flex:1}
-#orderForm .yn span{border:0;background:var(--soft);border-radius:10px;text-align:center;padding:14px 8px}
+#orderForm .yn span{border-radius:10px;text-align:center;padding:13px 8px}
 /* each question in a card gets its own box with a number that turns into a check mark */
 #orderForm .card:not(.sec){grid-column:1/-1;margin:6px 0 0}
 #orderForm .card .grid{gap:12px}
-#orderForm .card .f{background:var(--soft);border:1.5px solid var(--line);border-radius:16px;padding:16px;align-self:stretch}
+#orderForm .card .f{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px;align-self:stretch}
 #orderForm .card .q{position:relative;padding:3px 0 0 37px;min-height:28px;font-size:17px;line-height:1.3;font-weight:700;margin:0 0 12px;float:left;width:100%}
 #orderForm .card .q+*{clear:both}
 #orderForm .num{position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid var(--pink);color:var(--deep);font-size:14px;line-height:24px;text-align:center}
 #orderForm .ok .num{background:var(--pink);color:#fff}
-#orderForm .card .pick span,#orderForm .card .in{background-color:#fff}
-#orderForm .card .in{border:1.5px solid var(--line)}
-#orderForm .card .pick input:checked+span{background:var(--pink)}
 #orderForm .more{flex-basis:100%;font-size:13px;color:var(--deep);margin-top:4px}
 #orderForm .card .f.err{border-color:var(--bad)}
 #orderForm .err .num{border-color:var(--bad);color:var(--bad)}
@@ -826,14 +823,13 @@ label.check.is-missing { outline: 2px solid #e57373; outline-offset: 6px; border
 #orderForm .msg{font-size:13px;font-weight:600;color:var(--bad);margin-top:6px}
 #orderForm .err .in,#orderForm .err .drop{box-shadow:0 0 0 2px var(--bad)}
 #orderForm .err .pick span{border-color:var(--bad)}
-#orderForm .err.yn .pick span{box-shadow:inset 0 0 0 1.5px var(--bad)}
 #orderForm .err .q{color:var(--bad)}
-#orderForm .drop{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:10px;border:1.5px dashed #eeb4d2;font-weight:600;font-size:14px;cursor:pointer;position:relative}
+#orderForm .drop{background:#fff;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:10px;border:1.5px dashed #eeb4d2;font-weight:600;font-size:14px;cursor:pointer;position:relative}
 #orderForm .drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
-#orderForm .drop.over{background:var(--soft)}
+#orderForm .drop.over{background:#ffe3f0}
 #orderForm .thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 #orderForm .thumbs div{position:relative}
-#orderForm .thumbs img{width:64px;height:64px;object-fit:cover;border-radius:8px;display:block;background:var(--soft)}
+#orderForm .thumbs img{width:64px;height:64px;object-fit:cover;border-radius:8px;display:block;background:#fff}
 #orderForm .thumbs button{position:absolute;top:-7px;right:-7px;width:24px;height:24px;border-radius:50%;border:2px solid #fff;background:var(--ink);color:#fff;font:700 13px/1 Inter,sans-serif;cursor:pointer;padding:0}
 #orderForm .opt{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;color:var(--mute);cursor:pointer}
 #orderForm .opt input{accent-color:var(--pink);width:20px;height:20px;margin:0;flex:none}
@@ -862,7 +858,7 @@ label.check.is-missing { outline: 2px solid #e57373; outline-offset: 6px; border
 #orderForm .c3 label:not(.half):last-child:nth-child(3n+1){grid-column:1/-1}
 }
 #orderForm .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-#orderForm .thumbs .file{width:64px;height:64px;border-radius:8px;background:var(--soft);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--deep)}
+#orderForm .thumbs .file{width:64px;height:64px;border-radius:8px;background:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--deep)}
 #orderForm .thumbs .busy{opacity:.45}
 #orderForm .send:disabled{opacity:.65;cursor:default}
 #orderForm .fail{background:#fff1f2;border:1.5px solid var(--bad);border-radius:14px;padding:14px 16px;margin:0 0 12px;font-size:15px;line-height:1.5}
@@ -872,8 +868,8 @@ label.check.is-missing { outline: 2px solid #e57373; outline-offset: 6px; border
 /* "Want to add anything?" above the send button */
 #orderForm .add .lead{font-size:14px;color:var(--mute);margin:-8px 0 12px;line-height:1.45}
 #orderForm .offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
-#orderForm .offer{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:16px;padding:10px 12px 10px 10px}
-#orderForm .offer.on{border-color:var(--pink);background:var(--soft)}
+#orderForm .offer{background:#fff;display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:16px;padding:10px 12px 10px 10px}
+#orderForm .offer.on{border-color:var(--pink)}
 #orderForm .offer img{width:64px;height:64px;object-fit:cover;border-radius:10px;flex:none}
 #orderForm .offer div{flex:1;min-width:0}
 #orderForm .offer b{display:block;font-size:15px;line-height:1.3}
