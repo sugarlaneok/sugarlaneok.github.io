@@ -118,6 +118,8 @@
   function plural(n, unit) { return unit === 'dozen' ? n + ' dozen' : n + ' ' + unit + (n === 1 ? '' : 's'); }
   /** The small (640px wide) copy of a photo, for thumbnails. build_pages.py makes one for every photo. */
   function sm(f) { return /\.webp$/.test(f) ? f.replace(/\.webp$/, '-sm.webp') : f; }
+  /** Width and height of a gallery photo (sizes.js), so the browser saves its spot and only loads it when it's near the screen. */
+  function dims(f) { var d = (window.SL_SIZES || {})[f]; return d ? ' width="' + d[0] + '" height="' + d[1] + '"' : ''; }
   /** Cart thumbnail: presale boxes use the matching Christmas menu photo, everything else its group photo. */
   function cartPhoto(it) {
     var soon = CONTENT.comingSoon;
@@ -450,7 +452,7 @@
         var cls = [hasMore && i >= g.featured ? 'extra' : '', g.lead && i === 0 ? 'lead' : '', p[2] || ''].join(' ').trim();
         var full = (g.lead && i === 0) || i < (g.big || 0) + (g.big2 || 0);
         return '<button class="' + cls + '" data-gallery="' + key + '" data-i="' + i + '" aria-label="' + esc(p[1]) + '">' +
-          '<img src="images/' + esc(full ? p[0] : sm(p[0])) + '" alt="' + esc(p[1]) + '" loading="lazy"></button>';
+          '<img src="images/' + esc(full ? p[0] : sm(p[0])) + '" alt="' + esc(p[1]) + '"' + dims(p[0]) + ' loading="lazy"></button>';
       };
       if (g.layout === 'grid') {
         el.classList.add('grid');
