@@ -14,22 +14,18 @@
   .logo { display: block; width: 84px; height: auto; margin: 0 auto 14px; }
   .box { background: #fff; border: 1px solid #f3d6e3; border-radius: 16px; padding: 20px; }
   h1 { font: 600 26px/1.2 Fraunces, Georgia, serif; margin: 0 0 14px; }
-  dl { margin: 0; display: grid; grid-template-columns: 76px 1fr; gap: 8px 12px; font-size: 15px; }
-  dt { color: #7d6870; } dd { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
-  .sum { border-top: 1px solid #f3d6e3; margin-top: 14px; padding-top: 12px; }
-  .sum div { display: flex; justify-content: space-between; font-size: 15px; color: #7d6870; padding: 2px 0; }
-  .sum .total { color: #2b1f24; font-weight: 700; font-size: 19px; padding-top: 6px; }
   button { display: block; width: 100%; margin: 18px 0 0; padding: 15px; border: 0; border-radius: 999px; background: #d1006b; color: #fff; font-family: inherit; font-size: 17px; font-weight: 700; line-height: 1.2; cursor: pointer; }
-  button:disabled { opacity: .6; cursor: default; }
   button:focus-visible, a:focus-visible { outline: 3px solid #2b1f24; outline-offset: 2px; }
-  p { margin: 12px 0 0; } .small { font-size: 14px; color: #7d6870; } .err { color: #a6303d; }
+  p { margin: 12px 0 0; } .small { font-size: 14px; color: #7d6870; }
   a { color: #d1006b; }
+  .bar { height: 4px; margin: 20px 0 4px; border-radius: 4px; background: #f7dfe9; overflow: hidden; } .bar i { display: block; width: 40%; height: 100%; border-radius: 4px; background: #d1006b; animation: go 1.2s ease-in-out infinite alternate; } @keyframes go { to { transform: translateX(150%); } }
+  @media (prefers-reduced-motion: reduce) { .bar i { animation: none; width: 100%; } }
 </style>
 </head>
 <body>
 <main>
   <a href="https://sugarlaneok.com/"><img class="logo" src="/images/logo-sl.png" alt="Sugar Lane" width="84"></a>
-  <div class="box" id="box" aria-live="polite"><p style="margin:0">Loading your quote…</p></div>
+  <div class="box" id="box" aria-live="polite"><p style="margin:0">One moment…</p></div>
 </main>
 <script src="/config.js"></script>
 <script>
@@ -39,46 +35,34 @@
   var MAIL = '<a href="mailto:sugarlaneok@gmail.com">sugarlaneok@gmail.com</a>';
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function say(title, text) { box.innerHTML = '<h1>' + title + '</h1><p style="margin:0">' + text + '</p>'; }
-  function offline() { say('That didn’t load', 'Check your connection and refresh this page, or email ' + MAIL + '.'); }
 
-  // Google's script server sometimes returns a one-off error page, so the quote is asked for up to 3 times.
-  function load(tries) {
-    return fetch(API + '?action=owner&view=quote&id=' + encodeURIComponent(P.id) + '&k=' + encodeURIComponent(P.k) + '&t=' + Date.now())
-      .then(function (r) { return r.json(); }).catch(function (e) { if (tries >= 3) throw e; return load(tries + 1); });
+  /** Safe to repeat: the same quote always opens the same invoice. Google's script server sometimes returns a one-off error page. */
+  function ask(tries) {
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'owner', op: 'quotePay', id: P.id, k: P.k, s: P.s || '' }) })
+      .then(function (r) { return r.json(); }).catch(function (e) { if (tries >= 3) throw e; return ask(tries + 1); });
   }
-
-  function booked(d) {
-    var next = d.status === 'Invoiced' ? 'Your invoice is in your email. Your date is reserved once it’s paid.'
-      : d.status === 'Paid' || d.status === 'Done' ? 'Your order is paid and booked.'
-      : 'Laney will email your invoice soon. Your date is reserved once it’s paid.';
-    say(d.status === 'Paid' || d.status === 'Done' ? 'You’re booked, ' + esc(d.first) + '!' : 'Thank you, ' + esc(d.first) + '!', next);
-    box.insertAdjacentHTML('beforeend', '<p class="small">Questions or changes? Just reply to Laney’s email.</p>');
+  function button(title, text, label) {
+    say(title, text);
+    box.insertAdjacentHTML('beforeend', '<button type="button" id="go">' + label + '</button>');
+    document.getElementById('go').onclick = open;
   }
-
-  function show(d) {
-    if (d.state === 'booked') return booked(d);
-    if (d.state === 'closed') return say('This quote isn’t open', 'Please reply to Laney’s email or write to ' + MAIL + ' and she’ll help.');
-    box.innerHTML = '<h1>Ready to book, ' + esc(d.first) + '?</h1>' +
-      '<dl>' + d.details.map(function (r) { return '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl>' +
-      '<div class="sum"><div><span>Price</span><span>' + esc(d.price) + '</span></div>' +
-      (d.tax ? '<div><span>Sales tax</span><span>' + esc(d.tax) + '</span></div>' : '') +
-      '<div class="total"><span>Total</span><span>' + esc(d.total) + '</span></div></div>' +
-      '<button type="button" id="yes">Yes, book it</button><p class="small" id="msg">You won’t be charged now. Laney will email you an invoice, and your date is reserved once it’s paid.</p>' +
-      '<p class="small">Want to change something? Reply to Laney’s email instead.</p>' +
-      (d.policy ? '<p class="small">' + esc(d.policy) + '</p>' : '');
-    var btn = document.getElementById('yes'), msg = document.getElementById('msg');
-    btn.onclick = function () {
-      btn.disabled = true; btn.textContent = 'Sending…';
-      var no = function (text) { btn.disabled = false; btn.textContent = 'Yes, book it'; msg.className = 'small err'; msg.textContent = text; };
-      fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'owner', op: 'quoteYes', id: P.id, k: P.k }) })
-        .then(function (r) { return r.json(); })
-        .then(function (r) { if (r.ok) { d.status = 'Ready to invoice'; booked(d); } else no(r.error || 'Something went wrong. Please try again.'); })
-        .catch(function () { no('That didn’t go through. Please try again, or reply to Laney’s email.'); });
-    };
+  function open() {
+    say('Opening your payment page', 'This takes a few seconds. Square will also email you the invoice, so you can pay from there too.');
+    box.insertAdjacentHTML('beforeend', '<div class="bar"><i></i></div>');
+    ask(1).then(function (r) {
+      if (r.ok && r.paid) return say('You’re booked, ' + esc(r.first) + '!', 'Your order is paid. Questions? Just reply to Laney’s email.');
+      if (r.ok && /^https:\/\//.test(r.url)) {
+        box.insertAdjacentHTML('beforeend', '<p class="small">Not opening? <a href="' + esc(r.url) + '">Tap here to pay ' + esc(r.total) + '</a>.</p>');
+        return location.replace(r.url);
+      }
+      if (r.closed) return say('Let’s check with Laney', esc(r.error));
+      button('That didn’t open', esc(r.error || 'Please try again.'), 'Try again');
+    }).catch(function () { button('That didn’t load', 'Check your connection and try again, or email ' + MAIL + '.', 'Try again'); });
   }
 
   if (!P.id || !P.k) return say('This link is incomplete', 'Please tap the button in Laney’s email again, or write to ' + MAIL + '.');
-  load(1).then(function (d) { if (d.ok) show(d); else say('Let’s find the right quote', esc(d.error)); }).catch(offline);
+  if (P.t || navigator.webdriver) return button('Your Sugar Lane order', 'Pay securely through Square to book your date.', 'Continue to payment'); // texted links and email scanners wait for a tap
+  open();
 })();
 </script>
 </body>

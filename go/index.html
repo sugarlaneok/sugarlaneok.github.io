@@ -635,6 +635,8 @@
       }).join('') + '</div>';
   }
   /** True once a reply really went out (picking one in the Sheet without sending it doesn't count). */
+  /** In her preview, the customer's buttons and links are just a picture. */
+  function noLinks(box) { [].forEach.call(box.querySelectorAll('.preview a'), function (a) { a.removeAttribute('href'); }); }
   function answeredYet(c) { return /(emailed|texted) \d/.test(c.replied || ''); }
   /** "Decorated sugar cookies · 2 dozen" instead of naming the cookies twice. */
   function wantsLine(c) { var h = String(c.howMany || ''); if (h.indexOf(';') < 0) h = h.replace(/^[^:]+:\s*/, ''); return [String(c.wants || 'Custom order').replace(/Decorated sugar cookies/g, 'Decorated cookies'), h].filter(Boolean).join(' · '); }
@@ -900,13 +902,14 @@
     var others = function (list) { return '<div class="others">' + list.map(function (x) { return '<button type="button" data-act="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>'; };
     var out = '<div id="result" class="hidden"></div><div id="pv"></div>', inStep = st === 'New' || st === 'Quoted', step;
     var sent = c.replied && answeredYet(c) ? '<p class="muted" style="margin:0">' + esc(c.replied) + '</p>' : '';
-    if (st === 'New') step = '<h2>Send ' + esc(first) + ' a quote</h2>' + sent + fields + note + '<button class="btn" id="go" data-act="Send quote">Preview the quote</button>' +
+    if (st === 'New') step = '<h2>Send ' + esc(first) + ' a quote</h2>' + sent + fields + note + '<button class="btn" id="go" data-act="Send quote">Preview the quote</button><p class="hint">They can pay right from this quote, so make sure the price and pickup date are final.' + (/^Delivery/.test(c.pickupOrDelivery || '') ? ' They asked for delivery, so include that fee.' : '') + '</p>' +
       others([['Need more info', 'Ask a question'], ['Date unavailable', 'Fully booked'], ['Decline', 'Decline']]);
-    else if (st === 'Quoted') step = '<h2>Waiting on ' + esc(first) + '</h2>' + sent + '<p style="margin:10px 0 0">When they say yes, check the price and pickup, then book it.</p>' + fields + '<button class="btn" id="go" data-act="book">They said yes</button>' +
+    else if (st === 'Quoted') step = '<h2>Waiting on ' + esc(first) + '</h2>' + sent + '<p style="margin:10px 0 0">They can pay right from the quote, and this changes to Paid by itself. If they write back to say yes instead, check the price and pickup, then book it.</p>' + fields + '<button class="btn" id="go" data-act="book">They said yes</button>' +
       others([['Follow up', 'Follow up'], ['Send quote', 'Send a new quote'], ['no', 'They said no']]);
     else if (st === 'Ready to invoice') step = '<h2>Send the invoice</h2>' + (c.invoiceReady ? '<p class="muted" style="margin:0">Square emails ' + esc(c.email) + ' a link to pay by card, Apple Pay or Cash App Pay.</p><button class="btn" id="go" data-act="invoice">Send invoice · ' + money(Number(c.quote) + tax) + '</button>'
       : '<p style="margin:0">Check the price and email under Edit order first.' + (c.invoice ? ' ' + esc(c.invoice) : '') + '</p>');
-    else if (st === 'Invoiced') step = '<h2>Waiting for payment</h2><p style="margin:0">Invoice ' + esc(String(c.invoice || 'sent').toLowerCase()) + ' · ' + money(Number(c.quote) + tax) + '. This changes to Paid by itself.</p>';
+    else if (st === 'Invoiced') step = '<h2>Waiting for payment</h2><p style="margin:0">Invoice ' + esc(String(c.invoice || 'sent').toLowerCase()) + ' · ' + money(Number(c.quote) + tax) + '. This changes to Paid by itself.</p>' +
+      others([['Follow up', 'Follow up'], ['no', 'They said no']]);
     else if (st === 'Paid') step = '<h2>Paid and booked</h2><p style="margin:0">' + (c.pickupLabel ? 'Pickup ' + esc(c.pickupLabel + (c.pickupTime ? ' at ' + c.pickupTime : '')) : 'No pickup date yet. Add one under Edit order.') + '</p><button class="btn" id="go" data-act="done">Picked up</button>';
     else step = '<h2>' + esc(st) + '</h2><p style="margin:0">Nothing left to do.</p>';
     step = '<div class="panel" id="step">' + step + '<div id="rbox"></div>' + out + '</div>';
@@ -947,6 +950,7 @@
         free(); el('result').className = 'hidden';
         el('pv').innerHTML = '<p class="muted">To ' + esc(r.email) + ' · ' + esc(r.subject) + '</p><div class="preview">' + r.html + '</div>' +
           '<button class="btn" id="sendR">Send email</button>' + (r.canText ? '<button class="btn outline" id="textR">Text it instead</button>' : '') + '<div id="result4" class="hidden"></div>';
+        noLinks(el('pv'));
         el('pv').scrollIntoView({ block: 'nearest' });
         var send = function (how) {
           run('result4', all(), 'Sending…', { op: 'appReply', k: P.k, id: c.id, reply: type, message: msg, how: how }, function (r) { if (r.sms) location.href = r.sms; reload(); });
