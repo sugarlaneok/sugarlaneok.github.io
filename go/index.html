@@ -192,18 +192,32 @@
   .ev:last-child { border-bottom: 0; }
   .ev .t { font-weight: 700; } .ev .s { color: var(--ink-2); font-size: 14px; }
   .noev { padding: 10px 14px; color: var(--ink-2); font-size: 14px; }
-  .owed { background: var(--card); border: 2px solid var(--series); border-radius: 16px; padding: 18px 16px; text-align: center; margin-bottom: 12px; }
+  .owed { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; text-align: center; margin-bottom: 12px; }
   .owed .lbl { font-size: 14px; font-weight: 700; color: var(--ink-2); }
-  .owed .big { font-size: 40px; font-weight: 800; line-height: 1.15; margin: 4px 0 6px; }
+  .owed .big { font-size: 34px; font-weight: 800; line-height: 1.15; margin: 4px 0 6px; }
   .owed .row { display: flex; justify-content: space-around; gap: 8px; font-size: 14px; color: var(--ink-2); border-top: 1px solid var(--line); padding-top: 10px; margin-top: 8px; }
   .owed .row b { display: block; font-size: 17px; color: var(--ink); }
   .paybtns { display: flex; gap: 8px; margin-bottom: 4px; } .paybtns .btn { margin: 0; flex: 1; font-size: 15px; padding: 12px 8px; }
   .card .amt { font-weight: 800; font-size: 17px; white-space: nowrap; }
-  .dayhdr { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; font-size: 15px; margin: 14px 4px 6px; }
+  .dayhdr { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; font-size: 14px; margin: 10px 4px 6px; }
   .dayhdr b { font-variant-numeric: tabular-nums; } .dayhdr small { font-weight: 600; color: var(--ink-2); font-size: 12px; margin-left: 6px; }
   .payrange { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin: 6px 0 12px; }
   .payrange .prow { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; color: var(--ink-2); padding: 3px 0; }
   .payrange .prow b { color: var(--ink); font-variant-numeric: tabular-nums; } .payrange .prow.main b { font-size: 18px; }
+  .shead { display: flex; justify-content: space-between; align-items: center; gap: 10px; } .shead h2 { margin: 0; min-width: 0; overflow-wrap: anywhere; } .shead .pill { flex: none; }
+  .sheet .panel { padding: 14px; } .sheet textarea { min-height: 62px; margin-top: 0; } .sheet dl.kv { grid-template-columns: 82px 1fr; }
+  .others button { flex: 1 1 0; padding: 8px 6px; font-size: 14px; white-space: nowrap; }
+  details.more { margin-top: 10px; } details.more summary { cursor: pointer; color: var(--series); font-size: 14px; font-weight: 700; min-height: 40px; display: flex; align-items: center; }
+  .sec.pick { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; }
+  .sec.pick select { border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); font: inherit; font-size: 16px; font-weight: 600; letter-spacing: 0; text-transform: none; padding: 8px 12px; min-height: 44px; }
+  details.fold { margin-top: 12px; } details.fold > summary { cursor: pointer; list-style: none; min-height: 50px; display: flex; align-items: center; gap: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; font-weight: 700; }
+  details.fold > summary::-webkit-details-marker { display: none; } details.fold > summary b { margin-left: auto; font-variant-numeric: tabular-nums; }
+  details.fold > summary::after { content: "›"; color: var(--ink-2); font-size: 20px; line-height: 1; transition: transform .15s; } details.fold > summary span:only-child { margin-right: auto; } details.fold[open] > summary::after { transform: rotate(90deg); } details.fold[open] > summary { margin-bottom: 10px; }
+  .owed .hint { line-height: 1.5; } .orow .amt { flex: none; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .minis { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .mini { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 9px 14px 10px; min-width: 0; }
+  .mini > span { display: block; font-size: 13px; font-weight: 600; color: var(--ink-2); } .mini > div { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; } .mini b { font-size: 22px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+  .mini em { font-style: normal; font-size: 13px; font-weight: 600; white-space: nowrap; } .mini em.up { color: var(--up); } .mini em.down { color: var(--down); }
+  .payrange .prow { font-size: 15px; padding: 5px 0; } .nums em { font-style: normal; font-weight: 600; font-size: 13px; margin-right: 10px; } .nums em.up { color: var(--up); } .nums em.down { color: var(--down); }
   .payrange .prow.sm { font-size: 13px; padding-left: 12px; } .payrange hr { border: 0; border-top: 1px solid var(--line); margin: 6px 0; }
 </style>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -337,8 +351,52 @@
     s.addEventListener('pointerleave', function () { tip.style.display = 'none'; line.style.display = 'none'; });
   }
 
+  var PAGE_NAMES = { '/seasonal': 'Seasonal presale', '/book': 'Custom order form', '/corporate-gifts': 'Business gifts', '/moore-okc': 'Moore and OKC', '/birthday-cakes': 'Birthday cakes' };
+  function pageName(p) { return PAGE_NAMES[p] || (p.charAt(0) === '/' ? (p.charAt(1).toUpperCase() + p.slice(2)).replace(/[-\/]/g, ' ').trim() : p); }
+  /** The short version inside the app: label and number, details folded away. */
+  function renderMini(d) {
+    var w = d.web, o = d.orders, c = d.custom;
+    document.getElementById('updated').textContent = 'As of ' + d.updated;
+    var up = function (cur, prev) {
+      if (!prev) return ''; var p = Math.round((cur - prev) / prev * 100);
+      return p ? '<em class="' + (p > 0 ? 'up' : 'down') + '">' + (p > 0 ? '▲ ' : '▼ ') + Math.abs(p) + '%</em>' : '';
+    };
+    var line = function (l, v, extra) { return '<div class="prow"><span>' + esc(l) + '</span><b>' + (extra || '') + v + '</b></div>'; };
+    var tile = function (l, v, extra) { return '<div class="mini"><span>' + l + '</span><div><b>' + v + '</b>' + extra + '</div></div>'; };
+    var box = function (rows) { return '<div class="payrange nums">' + rows.join('') + '</div>'; };
+    var list = function (rows, max, f) {
+      rows = (rows || []).filter(function (r) { return r[1] > 0; });
+      var rest = rows.length > max + 1 ? rows.slice(max) : []; if (rest.length) rows = rows.slice(0, max);
+      var out = rows.map(function (r) { return line(f ? f(r[0]) : r[0], n(r[1])); });
+      if (rest.length) out.push(line('Everything else', n(rest.reduce(function (a, r) { return a + r[1]; }, 0))));
+      return out.length ? box(out) : '<div class="empty">Nothing yet.</div>';
+    };
+    var h = '<div class="sec">Last ' + d.days + ' days</div><div class="minis">' +
+      tile('Visitors', w ? n(w.visitors) : '–', w ? up(w.visitors, w.prevVisitors) : '') +
+      tile('Custom requests', n(c.received), up(c.received, c.prevReceived)) +
+      tile('Online orders', n(o.placed), up(o.placed, o.prevPlaced)) +
+      tile('Sales from orders', '$' + n(Math.round(o.sales + c.sales)), up(o.sales + c.sales, o.prevSales + c.prevSales)) + '</div>' +
+      '<p class="hint" style="margin:6px 4px 0">Arrows compare with the ' + d.days + ' days before.</p>' +
+      '<div class="sec">How customers heard about you</div>' + list(d.heard, 5);
+    if (w) {
+      var dev = w.devices || [], tot = dev.reduce(function (a, x) { return a + x[1]; }, 0);
+      h += '<div class="sec">Where website visits came from</div>' + list(w.sources, 4) +
+        '<details class="fold" id="dMore"' + (A.dashOpen ? ' open' : '') + '><summary><span>More website numbers</span></summary>' +
+        '<div class="sec">Visitors per day</div><div class="payrange"><div class="chart" id="daily"></div></div>' +
+        '<div class="sec">Most viewed pages</div>' + list(w.pages, 6, pageName) +
+        '<div class="sec">From visit to online order</div>' + list(w.funnel, 9) +
+        '<div class="sec">Visitors by city</div>' + list((w.cities || []).filter(function (x) { return ['Council Bluffs', 'Ashburn'].indexOf(x[0]) < 0; }), 5) +
+        '<p class="hint" style="margin:-4px 4px 0">Leaves out two cities where the visits are most likely computers, not people.</p>' +
+        '<div class="sec">Phone or computer</div>' + box(dev.map(function (x) { return line(x[0], Math.round(x[1] / (tot || 1) * 100) + '%'); })) + '</details>';
+    } else h += '<div class="empty">Website numbers aren’t available right now.</div>';
+    document.getElementById('app').innerHTML = h;
+    var m = document.getElementById('dMore'), draw = function () { if (m.open) dailyChart(document.getElementById('daily'), w.daily); };
+    if (m) { m.ontoggle = function () { A.dashOpen = m.open; draw(); }; draw(); }
+  }
+
   function render(d) {
     last = d;
+    if (document.getElementById('app').getAttribute('data-mini')) return renderMini(d);
     document.getElementById('updated').textContent = 'Last ' + d.days + ' days · numbers as of ' + d.updated + ' (refreshes hourly)';
     var w = d.web, o = d.orders, c = d.custom;
     var sales = o.sales + c.sales, prevSales = o.prevSales + c.prevSales;
@@ -495,7 +553,7 @@
 
   // ---------- Laney's phone app: Orders, Custom requests, Dashboard ----------
   var A = { data: null, tab: 'orders', filter: 'open', q: '', open: null };
-  function money(n) { return '$' + Number(n || 0).toFixed(2); }
+  function money(n) { return '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
   function pillCls(s) { return String(s).split(' ')[0]; }
   function digits(p) { return String(p || '').replace(/\D/g, '').replace(/^1(?=\d{10}$)/, ''); }
   function contactLinks(phone, email) {
@@ -756,7 +814,7 @@
   }
   function orderSheet(o) {
     var waiting = o.status === 'Waiting for you';
-    sheetShell(o.orderNo, '<div class="panel"><div class="top" style="display:flex;justify-content:space-between;gap:8px"><h2>' + esc(o.name) + '</h2>' +
+    sheetShell(o.orderNo, '<div class="panel"><div class="shead"><h2>' + esc(o.name) + '</h2>' +
       '<span class="pill ' + pillCls(o.status) + '">' + esc(o.status) + '</span></div>' +
       '<div class="muted">' + esc(o.orderNo) + ' · placed ' + esc(o.placed) + '</div>' +
       contactLinks(o.phone, o.email) +
@@ -810,19 +868,40 @@
     });
   }
 
+  function niceTel(p) { var x = digits(p); return x.length === 10 ? '(' + x.slice(0, 3) + ') ' + x.slice(3, 6) + '-' + x.slice(6) : String(p || ''); }
+  /** The order form adds "Best way to reach" and "Came from the … page" to the notes; pull them back out. */
+  function splitNotes(s) {
+    var o = { reach: '', from: '' };
+    o.main = String(s || '').split('\n').filter(function (l) {
+      var m = l.match(/^Best way to reach: (.+)$/); if (m) { o.reach = m[1]; return false; }
+      m = l.match(/^Came from the (.+) page$/); if (m) { o.from = m[1]; return false; }
+      return true;
+    }).join('\n').trim();
+    return o;
+  }
+  /** "Sat 1/9" -> 2027-01-09: the first year from when they asked where that date falls on that weekday. */
+  function neededYmd(c) {
+    var m = String(c.eventDate || '').match(/^(\w{3}) (\d{1,2})\/(\d{1,2})$/); if (!m) return '';
+    var from = new Date(c.receivedAt || Date.now()); from.setHours(0, 0, 0, 0);
+    for (var y = from.getFullYear(); y < from.getFullYear() + 3; y++) {
+      var x = new Date(y, m[2] - 1, +m[3]);
+      if (x >= from && ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][x.getDay()] === m[1]) return ymdOf(x);
+    }
+    return '';
+  }
   function customSheet(c) {
-    var d = A.data;
+    var d = A.data, nt = splitNotes(c.notes), guess = c.status === 'New' && !c.pickupDate ? neededYmd(c) : '';
     var opts = function (list, cur) { return list.map(function (s) { return '<option' + (s === cur ? ' selected' : '') + '>' + esc(s) + '</option>'; }).join(''); };
     var tax = c.quote ? Math.round(c.quote * d.taxPct) / 100 : 0, first = String(c.name).split(' ')[0], st = c.status;
     var fields = '<div class="two"><div class="field"><label for="f-quote">Price (before tax)</label><input id="f-quote" type="number" inputmode="decimal" step="0.01" min="0" value="' + esc(c.quote) + '" placeholder="0.00"></div>' +
       '<div class="field"><label for="f-time">Pickup time</label><input id="f-time" value="' + esc(c.pickupTime) + '" placeholder="6:30 PM"></div></div>' +
-      '<div class="field"><label for="f-date">Pickup date</label><input id="f-date" type="date" value="' + esc(c.pickupDate) + '"></div>';
+      '<div class="field"><label for="f-date">Pickup date</label><input id="f-date" type="date" value="' + esc(c.pickupDate || guess) + '">' + (guess ? '<p class="hint">Set to the day they need it. Change it if pickup is another day.</p>' : '') + '</div>';
     var note = '<div class="field"><label for="r-msg">Personal note (optional)</label><textarea id="r-msg">' + esc(st === 'New' ? c.message : '') + '</textarea></div>';
     var others = function (list) { return '<div class="others">' + list.map(function (x) { return '<button type="button" data-act="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>'; };
     var out = '<div id="result" class="hidden"></div><div id="pv"></div>', inStep = st === 'New' || st === 'Quoted', step;
     var sent = c.replied && answeredYet(c) ? '<p class="muted" style="margin:0">' + esc(c.replied) + '</p>' : '';
     if (st === 'New') step = '<h2>Send ' + esc(first) + ' a quote</h2>' + sent + fields + note + '<button class="btn" id="go" data-act="Send quote">Preview the quote</button>' +
-      others([['Need more info', 'Ask a question'], ['Date unavailable', 'Can’t do that date'], ['Decline', 'Decline']]);
+      others([['Need more info', 'Ask a question'], ['Date unavailable', 'Fully booked'], ['Decline', 'Decline']]);
     else if (st === 'Quoted') step = '<h2>Waiting on ' + esc(first) + '</h2>' + sent + '<p style="margin:10px 0 0">When they say yes, check the price and pickup, then book it.</p>' + fields + '<button class="btn" id="go" data-act="book">They said yes</button>' +
       others([['Follow up', 'Follow up'], ['Send quote', 'Send a new quote'], ['no', 'They said no']]);
     else if (st === 'Ready to invoice') step = '<h2>Send the invoice</h2>' + (c.invoiceReady ? '<p class="muted" style="margin:0">Square emails ' + esc(c.email) + ' a link to pay by card, Apple Pay or Cash App Pay.</p><button class="btn" id="go" data-act="invoice">Send invoice · ' + money(Number(c.quote) + tax) + '</button>'
@@ -833,17 +912,17 @@
     step = '<div class="panel" id="step">' + step + '<div id="rbox"></div>' + out + '</div>';
     var edit = '<details class="edit"><summary>Edit order</summary><div class="panel"><div class="field" style="margin-top:0"><label for="f-status">Status</label><select id="f-status">' + opts(d.statuses, st) + '</select></div>' +
       (inStep ? '' : fields) + '<button class="btn outline" id="save">Save</button><div id="result2" class="hidden"></div></div></details>';
-    sheetShell(c.name, '<div class="panel"><div style="display:flex;justify-content:space-between;gap:8px"><h2>' + esc(c.name) + '</h2>' +
+    sheetShell(c.name, '<div class="panel"><div class="shead"><h2>' + esc(c.name) + '</h2>' +
       '<span class="pill ' + pillCls(c.status) + '">' + esc(c.status) + '</span></div>' +
       '<div class="muted">Request received ' + esc(c.received) + '</div>' + contactLinks(c.phone, c.email) +
-      kv([['Wants', c.wants], ['How many', c.howMany], ['Needed by', c.eventDate + (c.booked ? ' (in a week you marked fully booked)' : '')], ['Pickup / delivery', c.pickupOrDelivery], ['Cake', c.cake],
-        ['Theme & colors', c.theme], ['Wording', c.wording], ['Budget', c.budget], ['Notes', c.notes], ['Heard about us', c.heard],
-        ['Phone', c.phone], ['Email', c.email], ['Last reply', c.replied]]) +
       (c.photos.length ? '<div class="photos">' + c.photos.map(function (u) {
         var f = driveId(u);
         return f ? '<button type="button" class="dp" data-f="' + esc(f) + '" data-u="' + esc(u) + '">Loading…</button>'
           : '<a href="' + esc(u) + '" target="_blank" rel="noopener"><img src="' + esc(u) + '" alt="Inspiration photo" loading="lazy"></a>';
       }).join('') + '</div>' : '') +
+      kv([['Order', wantsLine(c)], ['Needed by', c.eventDate + (c.booked ? ' (in a week you marked fully booked)' : '')], ['Where', c.pickupOrDelivery],
+        ['Cake', String(c.cake).split(/;\s*(?=[A-Z][\w /&-]*:)/).join('\n')], ['Theme', c.theme], ['Wording', c.wording], ['Budget', c.budget], ['Notes', nt.main], ['Prefers', nt.reach], ['Last reply', c.replied]]) +
+      '<details class="more"><summary>Contact info and source</summary>' + kv([['Phone', niceTel(c.phone)], ['Email', c.email], ['Heard from', c.heard], ['Page', nt.from]]) + '</details>' +
       '</div>' + step + edit);
 
     loadPhotos(c.id);
@@ -952,28 +1031,49 @@
     var later = d.sales.filter(function (x) { return x.date > today; });
     var laterAmt = later.reduce(function (a, x) { return a + (Number(x.laney) || 0); }, 0);
     var h = '<div class="owed"><div class="lbl">Sugar Lane owes you</div><div class="big">' + dollars(d.owed) + '</div>' +
-      '<div class="hint">You keep ' + pct(1 - d.sharePct) + ' of what’s left after ingredients and card fees. Sugar Lane keeps ' + pct(d.sharePct) + '.</div>' +
-      '<div class="row"><span><b>' + dollars(d.earned) + '</b>You’ve earned</span><span><b>' + dollars(d.paidTotal) + '</b>Paid to you</span><span><b>' + dollars(d.shopTotal) + '</b>Sugar Lane’s share</span></div>' +
-      '<div class="hint" style="margin-top:8px">Counts orders once they’re picked up or delivered.' + (later.length ? ' <b>' + dollars(laterAmt) + '</b> more is coming from ' + later.length + (later.length === 1 ? ' order' : ' orders') + ' not picked up yet.' : '') + '</div></div>' +
-      '<div class="paybtns"><button class="btn green" id="pPaid">+ I got paid</button><button class="btn outline" id="pAdd">+ Add a sale</button></div>' +
-      '<p class="hint">Use “Add a sale” for shows or cash sales. Online and custom orders show up here on their own once they’re paid, and count toward your pay on their pickup or delivery day.</p>';
+      '<div class="hint">You’ve earned ' + dollars(d.earned) + ' and been paid ' + dollars(d.paidTotal) + '.' + (later.length ? '<br>' + dollars(laterAmt) + ' more after ' + later.length + (later.length === 1 ? ' pickup.' : ' pickups.') : '') + '</div></div>' +
+      '<div class="paybtns"><button class="btn green" id="pPaid">+ I got paid</button><button class="btn outline" id="pAdd">+ Add a sale</button></div>';
     var rg = payRange(), R = A.payR || 'all';
-    var opts = [['week', 'This week'], ['last', 'Last week'], ['month', 'This month'], ['lastmonth', 'Last month'], ['all', 'All'], ['custom', 'Pick dates']];
-    h += '<div class="sec">Your pay by pickup date</div><div class="chips" id="pRange">' + opts.map(function (o) { return '<button data-r="' + o[0] + '"' + (o[0] === R ? ' class="on"' : '') + '>' + o[1] + '</button>'; }).join('') + '</div>';
+    var opts = [['week', 'This week'], ['last', 'Last week'], ['month', 'This month'], ['lastmonth', 'Last month'], ['all', 'All time'], ['custom', 'Pick dates']];
+    h += '<div class="sec pick"><label for="pRange">What you’ve made</label><select id="pRange">' + opts.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === R ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div>';
     if (R === 'custom') h += '<div class="two"><div class="field"><label for="pFrom">From</label><input id="pFrom" type="date" value="' + esc(A.payFrom || '') + '"></div><div class="field"><label for="pTo">To</label><input id="pTo" type="date" value="' + esc(A.payTo || '') + '"></div></div>';
     var sales = d.sales.filter(function (x) { return inRange(x.date, rg); }), paidL = d.paid.filter(function (x) { return inRange(x.date, rg); });
     var done = sales.filter(function (x) { return x.date <= today; }), soon = sales.filter(function (x) { return x.date > today; });
     var sum = function (k) { return done.reduce(function (a, x) { return a + (Number(x[k]) || 0); }, 0); };
     var hrs = sum('hours'), TI = taxInfo();
-    h += '<div class="payrange"><div class="prow main"><span>You made</span><b>' + dollars(sum('laney')) + '</b></div>' +
-      '<div class="prow"><span>After setting aside ' + pct(TI.rate) + ' for taxes</span><b>' + dollars(sum('laney') * (1 - TI.rate)) + '</b></div>' +
-      '<div class="prow"><span>Sugar Lane’s share</span><b>' + dollars(sum('shop')) + '</b></div>' +
-      '<div class="prow"><span>Sales (before tax) · ' + done.length + (done.length === 1 ? ' sale' : ' sales') + '</span><b>' + dollars(sum('price')) + '</b></div>' +
-      (hrs ? '<div class="prow"><span>Per hour (sales with hours)</span><b>' + dollars(done.filter(function (x) { return Number(x.hours) > 0; }).reduce(function (a, x) { return a + (Number(x.laney) || 0); }, 0) / hrs) + '</b></div>' : '') +
-      '<div class="prow"><span>Paid to you</span><b>' + dollars(paidL.reduce(function (a, x) { return a + (Number(x.amount) || 0); }, 0)) + '</b></div>' +
-      (soon.length ? '<div class="prow"><span>Not picked up yet · ' + soon.length + (soon.length === 1 ? ' order' : ' orders') + '</span><b>' + dollars(soon.reduce(function (a, x) { return a + (Number(x.laney) || 0); }, 0)) + '</b></div>' : '') + '</div>';
+    // "All time" uses the Sheet's own totals, so the cents match the top of the page.
+    var made = R === 'all' ? d.earned : sum('laney'), shop = R === 'all' ? d.shopTotal : sum('shop'), withHrs = done.filter(function (x) { return Number(x.hours) > 0; });
+    h += '<div class="payrange"><div class="prow main"><span>Your pay</span><b>' + dollars(made) + '</b></div>' +
+      '<div class="prow"><span>Set aside for taxes (' + pct(TI.rate) + ')</span><b>' + dollars(made * TI.rate) + '</b></div>' +
+      '<div class="prow"><span>Sugar Lane’s ' + pct(d.sharePct) + '</span><b>' + dollars(shop) + '</b></div>' +
+      '<div class="prow"><span>' + done.length + (done.length === 1 ? ' sale' : ' sales') + ', before tax</span><b>' + dollars(sum('price')) + '</b></div>' +
+      (hrs ? '<div class="prow"><span>Per hour, where you added hours</span><b>' + dollars(withHrs.reduce(function (a, x) { return a + (Number(x.laney) || 0); }, 0) / hrs) + '</b></div>' : '') + '</div>';
     var T = TI.t;
-    h += '<div class="sec">Taxes for ' + TI.yr + '</div>' +
+    var missing = sales.filter(function (x) { return x.ingredients === ''; }).length;
+    var tot = function (list) { return list.reduce(function (a, x) { return a + (Number(x.laney) || 0); }, 0); };
+    var saleRow = function (x) {
+      return '<button type="button" class="orow" data-pay="' + esc(x.id) + '"><span class="l"><b>' + esc(x.name) + '</b><span>' + esc(String(x.what).replace(/Christmas Presale – /g, '')) + ' · sold for ' + dollars(x.price).replace('.00', '') + '</span></span>' +
+        (x.ingredients === '' ? '<span class="pill warn">Add ingredients</span>' : '<span class="amt">' + dollars(x.laney) + '</span>') + '</button>';
+    };
+    var byDay = function (list, asc, max) {
+      var days = [];
+      list.forEach(function (x) { if (days.indexOf(x.date) < 0) days.push(x.date); });
+      days.sort(function (p, q) { return asc ? (p < q ? -1 : 1) : (p < q ? 1 : -1); });
+      var more = max && days.length > max + 1 ? days.slice(max) : []; if (more.length) days = days.slice(0, max);
+      return days.map(function (dd) {
+        var its = list.filter(function (x) { return x.date === dd; });
+        return '<div class="dayhdr"><span>' + (dd ? esc(dayLbl(dd, { weekday: 'short', month: 'short', day: 'numeric' })) : 'No date') +
+          '<small>' + its.length + (its.length === 1 ? ' order' : ' orders') + '</small></span><b>' + dollars(tot(its)) + '</b></div><div class="orows">' + its.map(saleRow).join('') + '</div>';
+      }).join('') + (more.length ? '<button type="button" class="rowlink" id="pMore"><b>Show all ' + list.length + ' sales</b><span>›</span></button>' : '');
+    };
+    h += (missing ? '<p class="hint" style="margin:-4px 4px 10px">Tap a sale marked <span class="pill warn">Add ingredients</span> so your pay is right.</p>' : '') +
+      (soon.length ? '<div class="sec">Coming up</div><p class="hint" style="margin:-4px 4px 0">Added to your pay on pickup day.</p>' + byDay(soon, true) : '') +
+      '<div class="sec">Picked up</div>' + (done.length ? byDay(done, false, A.payAll ? 0 : 3) : '<div class="empty">Nothing picked up in these dates yet.</div>');
+    var paidSum = paidL.reduce(function (a, x) { return a + (Number(x.amount) || 0); }, 0);
+    h += '<details class="fold" id="pGot"' + (A.gotOpen ? ' open' : '') + '><summary><span>Payments to you</span><b>' + dollars(paidSum) + '</b></summary>' + (paidL.length ? '<div class="payrange">' + paidL.map(function (x) {
+      return '<div class="prow"><span>' + esc(shortDay(x.date)) + (x.note ? ' · ' + esc(x.note) : '') + '</span><b>' + dollars(x.amount) + '</b></div>';
+    }).join('') + '</div>' : '<div class="empty">No payments in these dates.</div>') + '</details>';
+    h += '<details class="fold" id="pTax"' + (A.taxOpen ? ' open' : '') + '><summary><span>Taxes for ' + TI.yr + '</span><b>Set aside ' + pct(TI.rate) + '</b></summary>' +
       '<div class="two"><div class="field"><label for="pExp">Pay you expect this year ($)</label><input id="pExp" type="number" inputmode="decimal" min="0" step="100" value="' + esc(TI.exp) + '"></div>' +
       '<div class="field"><label for="pW2">Other job pay this year ($)</label><input id="pW2" type="number" inputmode="decimal" min="0" step="100" value="' + esc(TI.w2 || '') + '" placeholder="0"></div></div>' +
       '<div class="payrange"><div class="prow main"><span>Set aside from each payment</span><b>' + pct(TI.rate) + '</b></div>' +
@@ -986,39 +1086,16 @@
       '<p class="hint" style="margin:-4px 4px 10px">' + (T.total >= 1000
         ? 'Pay the IRS about <b>' + dollars(T.total / 4) + '</b> four times a year (Apr 15, Jun 15, Sep 15, Jan 15) at irs.gov/payments.' + (TI.due ? ' Next one: ' + esc(dayLbl(TI.due, { month: 'short', day: 'numeric', year: 'numeric' })) + '.' : '')
         : 'Under $1,000 for the year, so you can pay it all when you file in April.') +
-      ' Sugar Lane doesn’t take taxes out of your pay. This is an estimate for a single filer, so have a tax preparer check it once.</p>';
-    var missing = sales.filter(function (x) { return x.ingredients === ''; }).length;
-    var tot = function (list) { return list.reduce(function (a, x) { return a + (Number(x.laney) || 0); }, 0); };
-    var card = function (x) {
-      return '<div class="card" data-pay="' + esc(x.id) + '"><div class="top"><span class="nm">' + esc(x.name) + '</span><span class="amt">' + dollars(x.laney) + '</span></div>' +
-        '<div class="sub">' + esc(x.what) + '</div>' +
-        '<div class="sub">Price ' + dollars(x.price) + ' · Sugar Lane ' + dollars(x.shop) + (x.perHour !== '' ? ' · ' + dollars(x.perHour) + '/hr' : '') + '</div>' +
-        (x.ingredients === '' ? '<div style="margin-top:6px"><span class="pill warn">Add ingredients</span></div>' : '') + '</div>';
-    };
-    var byDay = function (list, asc) {
-      var days = [];
-      list.forEach(function (x) { if (days.indexOf(x.date) < 0) days.push(x.date); });
-      days.sort(function (p, q) { return asc ? (p < q ? -1 : 1) : (p < q ? 1 : -1); });
-      return days.map(function (dd) {
-        var its = list.filter(function (x) { return x.date === dd; });
-        return '<div class="dayhdr"><span>' + (dd ? esc(dayLbl(dd, { weekday: 'short', month: 'short', day: 'numeric' })) : 'No date') +
-          '<small>' + its.length + (its.length === 1 ? ' order' : ' orders') + '</small></span><b>' + dollars(tot(its)) + '</b></div>' + its.map(card).join('');
-      }).join('');
-    };
-    h += (missing ? '<p class="hint" style="margin:-4px 4px 10px">Tap a sale marked <span class="pill warn">Add ingredients</span> so your pay is right.</p>' : '') +
-      '<div class="sec">Picked up · you’ve earned ' + dollars(tot(done)) + '</div>' +
-      (done.length ? byDay(done, false) : '<div class="empty">Nothing picked up in these dates yet.</div>') +
-      (soon.length ? '<div class="sec">Not picked up yet · ' + dollars(tot(soon)) + '</div><p class="hint" style="margin:-4px 4px 6px">Each day’s amount is added to what you’re owed on that pickup day.</p>' + byDay(soon, true) : '');
-    h += '<div class="sec">Paid to you</div>' + (paidL.length ? paidL.map(function (x) {
-      return '<div class="card" style="cursor:default"><div class="top"><span class="nm">' + esc(shortDay(x.date)) + '</span><span class="amt">' + dollars(x.amount) + '</span></div>' +
-        (x.note ? '<div class="sub">' + esc(x.note) + '</div>' : '') + '</div>';
-    }).join('') : '<div class="empty">No payments in these dates.</div>');
+      ' Sugar Lane doesn’t take taxes out of your pay. This is an estimate for a single filer, so have a tax preparer check it once.</p></details>';
+    h += '<p class="hint" style="margin:14px 4px 0">You keep ' + pct(1 - d.sharePct) + ' of what’s left after ingredients and card fees. Paid online and custom orders show up here by themselves. Use “Add a sale” for shows and cash sales.</p>';
     pane.innerHTML = h;
     ['pFrom', 'pTo'].forEach(function (idn) { var el = document.getElementById(idn); if (el) el.onchange = function () { A[idn === 'pFrom' ? 'payFrom' : 'payTo'] = el.value; drawPay(pane); }; });
     [['pExp', 'slExpPay-'], ['pW2', 'slW2-']].forEach(function (q) { var el = document.getElementById(q[0]); if (el) el.onchange = function () { try { localStorage.setItem(q[1] + TI.yr, el.value); } catch (e) {} drawPay(pane); }; });
+    document.getElementById('pRange').onchange = function () { A.payR = this.value; A.payAll = false; drawPay(pane); };
+    document.getElementById('pTax').ontoggle = function () { A.taxOpen = this.open; };
+    document.getElementById('pGot').ontoggle = function () { A.gotOpen = this.open; };
     pane.onclick = function (e) {
-      var rb = e.target.closest('#pRange [data-r]');
-      if (rb) { A.payR = rb.getAttribute('data-r'); return drawPay(pane); }
+      if (e.target.closest('#pMore')) { A.payAll = true; return drawPay(pane); }
       if (e.target.closest('#pPaid')) return paySheet('paid');
       if (e.target.closest('#pAdd')) return paySheet('add');
       var c = e.target.closest('[data-pay]');
@@ -1064,9 +1141,8 @@
   }
 
   function drawDash(pane) {
-    pane.innerHTML = '<header><h1 style="font-size:20px">Website &amp; sales<small id="updated">Loading…</small></h1><div class="range" id="range">' +
-      [7, 30, 90].map(function (n) { return '<button data-d="' + n + '"' + (n === days ? ' class="on"' : '') + '>' + n + ' days</button>'; }).join('') +
-      '</div></header><div id="app"><p class="loading">Loading your numbers…</p></div>';
+    pane.innerHTML = '<div class="seg" id="range">' + [7, 30, 90].map(function (n) { return '<button data-d="' + n + '"' + (n === days ? ' class="on"' : '') + '>' + n + ' days</button>'; }).join('') + '</div>' +
+      '<div id="app" data-mini="1"><p class="loading">Loading your numbers…</p></div><p class="hint" id="updated" style="text-align:center"></p>';
     pane.onclick = null;
     document.getElementById('range').onclick = function (e) {
       var b = e.target.closest('button'); if (!b) return;
