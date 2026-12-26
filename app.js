@@ -445,7 +445,8 @@
     var sc = CONTENT.showcase || {};
     Object.keys(sc).forEach(function (key) {
       var el = document.getElementById('showcase-' + key);
-      if (!el || el.childElementCount) return;
+      if (!el || (el.childElementCount && !el.hasAttribute('data-static'))) return;
+      el.removeAttribute('data-static'); // the copy build_pages.py wrote for search engines
       var g = sc[key];
       var hasMore = !!document.querySelector('.more-btn[data-gallery="' + key + '"]');
       var tile = function (p, i) {
