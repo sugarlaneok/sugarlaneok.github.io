@@ -886,3 +886,15 @@ label.check.is-missing { outline: 2px solid #e57373; outline-offset: 6px; border
 @media (min-width:1024px){.nav a.nav-home{display:none}}
 .menu-section-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 28px;font-weight:600}
 @media (max-width:600px){.menu-section-cta .btn{width:100%}} /* full width, like the buttons on the cards below it */
+
+/* Moore and OKC page: pickup directions beside a small drive-time table */
+.drive-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+.drive-wrap h2 { margin-top: 0; }
+.drive-list { width: 100%; border-collapse: collapse; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); }
+.drive-list caption { caption-side: top; text-align: left; font-weight: 600; padding: 0 0 10px; }
+.drive-list th, .drive-list td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--line); font-weight: 400; }
+.drive-list th { font-weight: 600; }
+.drive-list td { white-space: nowrap; }
+.drive-h { margin-bottom: 18px; }
+.drive-list tr:last-child th, .drive-list tr:last-child td { border-bottom: 0; }
+@media (max-width: 760px) { .drive-wrap { grid-template-columns: 1fr; gap: 20px; } .drive-list th, .drive-list td { padding: 12px 10px; } }

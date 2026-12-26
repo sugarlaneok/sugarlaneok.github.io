@@ -207,7 +207,7 @@
 
   // ================= view switching =================
 
-  var PAGES = ['home', 'seasonal', 'cookies', 'cake-pops', 'cakes', 'birthday-cakes', 'cupcakes', 'showers', 'weddings', 'graduation', 'corporate-gifts', 'book', 'order', 'events', 'about', 'privacy', 'terms'];
+  var PAGES = ['home', 'seasonal', 'cookies', 'cake-pops', 'cakes', 'birthday-cakes', 'cupcakes', 'moore-okc', 'showers', 'weddings', 'graduation', 'corporate-gifts', 'book', 'order', 'events', 'about', 'privacy', 'terms'];
 
   var SEO = (function () { try { return JSON.parse(document.getElementById('seoPages').textContent); } catch (e) { return {}; } })();
 
