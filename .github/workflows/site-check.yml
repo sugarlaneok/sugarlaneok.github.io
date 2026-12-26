@@ -1,0 +1,38 @@
+name: Site check
+
+# Checks the site and online ordering. If either is down on three tries in a row, the run fails and GitHub emails the account owner.
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/site-check.yml']
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Website and ordering are up
+        run: |
+          site=https://sugarlaneok.com
+          page() { curl -fsSL -m 30 "$site$1" | grep -q 'Sugar Lane'; }
+          ordering() {
+            api=$(curl -fsSL -m 30 "$site/config.js" | grep -o "https://script.google.com/macros/[^']*" | head -1)
+            [ -n "$api" ] && curl -fsSL -m 60 "$api?action=init" | jq -e '.ok == true and (.menu | length) > 0' > /dev/null
+          }
+          try() {
+            name=$1; shift
+            for n in 1 2 3; do
+              if "$@"; then echo "OK: $name"; return 0; fi
+              echo "Try $n failed: $name"; [ "$n" = 3 ] || sleep 60
+            done
+            echo "::error::$name is down"; return 1
+          }
+          bad=0
+          try 'Home page' page / || bad=1
+          try 'Custom order page' page /book/ || bad=1
+          try 'Online ordering' ordering || bad=1
+          exit $bad
