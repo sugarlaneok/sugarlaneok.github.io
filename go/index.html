@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Sugar Lane</title>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -105,17 +105,41 @@
   .range button.on { background: var(--series); color: #fff; }
   .hidden { display: none; }
   /* ---------- the phone app (view=app) ---------- */
-  body.appmode { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
+  body.appmode { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
   .apptop { position: sticky; top: 0; z-index: 5; background: var(--page); display: flex; align-items: center; justify-content: space-between; padding: calc(10px + env(safe-area-inset-top)) 16px 10px; border-bottom: 1px solid var(--line); }
   .apptop .brand { margin: 0; font-size: 22px; }
   .apptop .upd { font-size: 12px; color: var(--ink-2); }
-  .iconbtn { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .iconbtn { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 8px 16px; min-height: 44px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
   .pane { max-width: 640px; margin: 0 auto; padding: 14px 14px 20px; }
-  .tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; display: flex; background: var(--card); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
-  .tabbar button { flex: 1; border: 0; background: none; color: var(--ink-2); font: inherit; font-size: 12px; font-weight: 600; padding: 9px 0 10px; cursor: pointer; position: relative; }
-  .tabbar button b { display: block; font-size: 20px; line-height: 1.1; }
-  .tabbar button.on { color: var(--series); }
-  .tabbar .badge { position: absolute; top: 4px; left: 50%; margin-left: 8px; background: #ff0082; color: #fff; border-radius: 999px; font-size: 11px; padding: 1px 6px; }
+  .tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; display: flex; background: var(--card); border-top: 1px solid var(--line); padding: 6px 6px max(10px, env(safe-area-inset-bottom)); }
+  .tabbar button { flex: 1 1 0; min-width: 0; min-height: 54px; border: 0; border-radius: 14px; background: none; color: var(--ink-2); font: inherit; font-size: 13px; font-weight: 600; padding: 7px 0 6px; cursor: pointer; position: relative; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  .tabbar svg { display: block; width: 26px; height: 26px; margin: 0 auto 3px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .tabbar button.on { color: var(--series); background: var(--series-soft); }
+  .tabbar .badge { position: absolute; top: 3px; left: 50%; margin-left: 6px; min-width: 20px; background: #d6006d; color: #fff; border-radius: 999px; font-size: 12px; line-height: 20px; padding: 0 6px; }
+  .orows { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-bottom: 10px; }
+  .orow { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 58px; border: 0; border-top: 1px solid var(--line); background: none; color: var(--ink); font: inherit; text-align: left; padding: 9px 14px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .orow:first-child { border-top: 0; } .orow:active { background: var(--series-soft); }
+  .orow .l { min-width: 0; } .orow .l > b { display: block; font-size: 16px; line-height: 1.3; }
+  .orow .l > span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--ink-2); font-size: 14px; line-height: 1.35; }
+  .orow .when { font-weight: 600; color: var(--ink); } .orow .when.late { color: var(--down); }
+  .orow .pill, .orow .act { flex: none; } .orow .act { color: var(--series); font-size: 15px; font-weight: 700; } .orow .act::after { content: " ›"; }
+  .day h3:last-child { border-bottom: 0; font-weight: 600; }
+  .sheet .btn { padding: 12px; font-size: 16px; }
+  .card .top ~ .sub { margin-bottom: 0; }
+  .find { width: 100%; min-height: 48px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--ink); font: inherit; font-size: 16px; padding: 10px 14px; margin: 0 0 10px; }
+  #pane > .sec:first-child { margin-top: 4px; }
+  .chips[hidden] { display: none; }
+  .chips.stage { gap: 6px; margin-bottom: 4px; } .chips.stage button { flex: 1 1 auto; padding: 10px 8px; font-size: 14px; font-weight: 600; }
+  #moneyseg { max-width: 640px; margin: 0 auto; padding: 14px 14px 0; } #moneyseg.hidden { display: none; }
+  .others { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .others button { flex: 1 1 auto; min-height: 46px; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--ink); font: inherit; font-size: 15px; font-weight: 600; padding: 8px 14px; cursor: pointer; }
+  details.edit { margin: 0 0 12px; } details.edit summary { cursor: pointer; min-height: 50px; display: flex; align-items: center; padding: 0 18px; font-weight: 700; color: var(--series); }
+  .allset { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; color: var(--ink-2); }
+  .rowlink { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 50px; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin: 14px 0 0; font: inherit; text-align: left; cursor: pointer; }
+  .rowlink span { color: var(--ink-2); }
+  .sec .cnt { color: var(--series); }
+  details.past { margin-top: 14px; } details.past summary { cursor: pointer; min-height: 50px; display: flex; align-items: center; justify-content: space-between; list-style: none; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+  details.past summary::-webkit-details-marker { display: none; } details.past summary::after { content: "Show"; color: var(--series); font-weight: 700; } details.past[open] summary::after { content: "Hide"; } details.past[open] summary { margin-bottom: 10px; }
   .sec { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); margin: 18px 4px 8px; font-weight: 700; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 10px; cursor: pointer; }
   .card .top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
@@ -127,11 +151,11 @@
   .pill.Paid { background: #e3f2e6; color: #2f6b3e; } .pill.Done, .pill.Declined, .pill.Expired { background: #eee; color: #666; }
   .pill.Waiting { background: #fff1cc; color: #8a6200; } .pill.Approved { background: #e3f2e6; color: #2f6b3e; }
   .chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 6px; }
-  .chips button { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 7px 13px; font: inherit; font-size: 14px; white-space: nowrap; cursor: pointer; }
+  .chips button { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 10px 16px; min-height: 44px; font: inherit; font-size: 15px; white-space: nowrap; cursor: pointer; }
   .chips button.on { background: var(--series); border-color: var(--series); color: #fff; }
   .empty { text-align: center; color: var(--ink-2); padding: 30px 10px; }
   .sheet { position: fixed; inset: 0; z-index: 10; background: var(--page); overflow-y: auto; -webkit-overflow-scrolling: touch; }
-  .sheet .pane { padding-bottom: 60px; }
+  .sheet .pane { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
   .contact { display: flex; gap: 8px; margin: 12px 0; }
   .contact a { flex: 1; text-align: center; text-decoration: none; border: 1px solid var(--line); background: var(--card); color: var(--series); border-radius: 12px; padding: 10px 4px; font-weight: 700; font-size: 14px; }
   dl.kv { margin: 8px 0 0; display: grid; grid-template-columns: 110px 1fr; gap: 6px 10px; font-size: 15px; }
@@ -380,8 +404,9 @@
     document.getElementById('updated').textContent = 'Loading…';
     getData({ view: 'dashboard', k: P.k, days: days }).then(function (r) {
       if (!r.ok) return fail(r.error);
+      if (!document.getElementById('app')) { last = r.data; return; }
       render(r.data);
-    }).catch(netFail);
+    }).catch(function () { if (document.getElementById('app')) netFail(); });
   }
 
   // ---------- new online order: approve or decline ----------
@@ -469,7 +494,7 @@
   }
 
   // ---------- Laney's phone app: Orders, Custom requests, Dashboard ----------
-  var A = { data: null, tab: 'orders', filter: 'active', open: null };
+  var A = { data: null, tab: 'orders', filter: 'open', q: '', open: null };
   function money(n) { return '$' + Number(n || 0).toFixed(2); }
   function pillCls(s) { return String(s).split(' ')[0]; }
   function digits(p) { return String(p || '').replace(/\D/g, '').replace(/^1(?=\d{10}$)/, ''); }
@@ -487,14 +512,15 @@
     document.body.classList.add('appmode');
     root.className = '';
     root.innerHTML = '<div class="apptop"><div><div class="brand">Sugar Lane</div><div class="upd" id="upd">Loading…</div></div>' +
-      '<button class="iconbtn" id="refresh">↻ Refresh</button></div><div id="pane" class="pane"><p class="loading">Loading your orders…</p></div>' +
+      '<button class="iconbtn" id="refresh">↻ Refresh</button></div><div id="moneyseg" class="hidden"><div class="seg"><button data-m="pay">Pay</button><button data-m="dash">Website &amp; sales</button></div></div><div id="pane" class="pane"><p class="loading">Loading your orders…</p></div>' +
       '<nav class="tabbar" id="tabbar">' +
-      '<button data-t="orders"><b>🧾</b>Orders<span class="badge hidden" id="b-orders"></span></button>' +
-      '<button data-t="custom"><b>🎂</b>Custom<span class="badge hidden" id="b-custom"></span></button>' +
-      '<button data-t="cal"><b>📅</b>Calendar</button>' +
-      '<button data-t="pay"><b>💵</b>Pay</button>' +
-      '<button data-t="dash"><b>📈</b>Dashboard</button></nav><div id="sheet"></div>';
+      '<button data-t="orders"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.2 1.2L7 4.9M3.5 12l1.2 1.2L7 10.9M3.5 18l1.2 1.2L7 16.9"/></svg>To do<span class="badge hidden" id="b-orders"></span></button>' +
+      '<button data-t="custom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M5 20v-6.5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2V20"/><path d="M5 15.5c1.2 1.2 2.3 1.2 3.5 0s2.3-1.2 3.5 0 2.3 1.2 3.5 0 2.3-1.2 3.5 0"/><path d="M12 11.5V8"/><path d="M12 5.4v-.9"/></svg>Orders</button>' +
+      '<button data-t="cal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Calendar</button>' +
+      '<button data-t="pay"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12.5" rx="2.5"/><circle cx="12" cy="12.2" r="2.6"/><path d="M6.4 12.2h.01M17.6 12.2h.01"/></svg>Money</button>' +
+      '</nav><div id="sheet"></div>';
     document.getElementById('refresh').onclick = function () { if (A.tab === 'pay') { A.pay = null; drawPay(document.getElementById('pane')); } else loadApp(); };
+    document.getElementById('moneyseg').onclick = function (e) { var b = e.target.closest('[data-m]'); if (b) { A.tab = b.getAttribute('data-m'); drawApp(); } };
     document.getElementById('tabbar').onclick = function (e) {
       var b = e.target.closest('button'); if (!b) return;
       A.tab = b.getAttribute('data-t'); drawApp(); window.scrollTo(0, 0);
@@ -511,21 +537,22 @@
     }).catch(function () { if (!quiet) netFail(); });
   }
   function drawApp() {
-    [].forEach.call(document.querySelectorAll('#tabbar button'), function (b) { b.classList.toggle('on', b.getAttribute('data-t') === A.tab); });
+    [].forEach.call(document.querySelectorAll('#tabbar button'), function (b) { b.classList.toggle('on', b.getAttribute('data-t') === (A.tab === 'dash' ? 'pay' : A.tab)); });
+    document.getElementById('moneyseg').classList.toggle('hidden', A.tab !== 'pay' && A.tab !== 'dash');
+    [].forEach.call(document.querySelectorAll('#moneyseg button'), function (b) { b.classList.toggle('on', b.getAttribute('data-m') === A.tab); });
     var d = A.data;
     if (d) {
       document.getElementById('upd').textContent = 'Updated ' + d.updated;
-      var pend = d.orders.filter(function (o) { return o.status === 'Waiting for you'; }).length;
-      var fresh = d.custom.filter(function (c) { return c.status === 'New'; }).length;
-      var bo = document.getElementById('b-orders'), bc = document.getElementById('b-custom');
+      var pend = needsList(d).length, bo = document.getElementById('b-orders');
       bo.textContent = pend; bo.classList.toggle('hidden', !pend);
-      bc.textContent = fresh; bc.classList.toggle('hidden', !fresh);
     }
     var pane = document.getElementById('pane');
     if (A.tab === 'dash') return drawDash(pane);
     if (A.tab === 'pay') return drawPay(pane);
     if (!d) return;
     pane.innerHTML = (A.tab === 'cal' ? '' : mailHtml(d)) + (A.tab === 'orders' ? ordersHtml(d) : A.tab === 'cal' ? calHtml(d) : customHtml(d));
+    var find = document.getElementById('find');
+    if (find) find.oninput = function () { A.q = find.value; document.getElementById('olist').innerHTML = listHtml(A.data); document.querySelector('#pane .chips').hidden = !!A.q; };
     pane.onclick = function (e) {
       var wk = e.target.closest('[data-wk]');
       if (wk) { var v = wk.getAttribute('data-wk'); A.week = v === 'today' ? mondayOf(d.today) : addDays(A.week, Number(v) * 7); A.bookDraft = null; return drawApp(); }
@@ -533,7 +560,7 @@
       if (bk) { A.bookDraft = bk.getAttribute('data-book') === '1'; return drawApp(); }
       if (e.target.closest('#saveWeek')) return saveWeek(e.target.closest('#saveWeek'));
       var ch = e.target.closest('[data-f]');
-      if (ch) { A.filter = ch.getAttribute('data-f'); return drawApp(); }
+      if (ch) { A.filter = ch.getAttribute('data-f'); if (ch.getAttribute('data-go')) { A.q = ''; A.tab = ch.getAttribute('data-go'); window.scrollTo(0, 0); } return drawApp(); }
       var c = e.target.closest('[data-open]');
       if (c) openItem(c.getAttribute('data-type'), c.getAttribute('data-open'));
     };
@@ -549,44 +576,86 @@
           (m.gaveUp ? 'We stopped trying' + (m.toYou ? '.' : ', so please text or call them.') : 'We’ll keep trying every hour.' + (m.toYou ? '' : ' Text them if it’s urgent.')) + '</div>';
       }).join('') + '</div>';
   }
-  function orderCard(o) {
-    return '<div class="card" data-type="order" data-open="' + esc(o.orderNo) + '"><div class="top"><span class="nm">' + esc(o.name) + '</span>' +
-      '<span class="pill ' + pillCls(o.status) + '">' + esc(o.status) + '</span></div>' +
-      '<div class="sub">' + esc(o.pickup) + ' · ' + esc(o.total) + '</div>' +
-      '<div class="sub">' + esc(String(o.items).split('\n').join(' · ')) + '</div></div>';
+  /** True once a reply really went out (picking one in the Sheet without sending it doesn't count). */
+  function answeredYet(c) { return /(emailed|texted) \d/.test(c.replied || ''); }
+  /** "Decorated sugar cookies · 2 dozen" instead of naming the cookies twice. */
+  function wantsLine(c) { var h = String(c.howMany || ''); if (h.indexOf(';') < 0) h = h.replace(/^[^:]+:\s*/, ''); return [String(c.wants || 'Custom order').replace(/Decorated sugar cookies/g, 'Decorated cookies'), h].filter(Boolean).join(' · '); }
+  function sortTime(t) { var m = String(t || '').match(/(\d+):(\d+)\s*(AM|PM)?/i); return m ? ('0' + ((+m[1] % 12) + (/p/i.test(m[3] || '') ? 12 : 0))).slice(-2) + ':' + m[2] : '99'; }
+  /** Only things that can't move until she does something, most urgent first. */
+  function needsList(d) {
+    var out = [];
+    d.orders.forEach(function (o) { if (o.status === 'Waiting for you') out.push({ rank: 0, order: o }); });
+    d.custom.forEach(function (c) {
+      if (c.status === 'New' && !answeredYet(c)) {
+        var h = c.receivedAt ? Math.floor((Date.now() - c.receivedAt) / 36e5) : 0;
+        out.push({ rank: 1, sort: -h, c: c, late: h >= 48, why: h < 1 ? 'Just in' : 'Waiting ' + (h < 48 ? h + (h === 1 ? ' hour' : ' hours') : Math.floor(h / 24) + ' days'), act: 'Send quote' });
+      } else if (c.status === 'Ready to invoice' && !c.invoiceSent) {
+        out.push({ rank: 2, sort: 0, c: c, why: 'They said yes', act: 'Send invoice' });
+      }
+    });
+    return out.sort(function (a, b) { return a.rank - b.rank || (a.sort || 0) - (b.sort || 0); });
+  }
+  /** One compact line per order; the whole row opens it. */
+  function rowHtml(type, id, name, sub, right) {
+    return '<button type="button" class="orow" data-type="' + type + '" data-open="' + esc(id) + '"><span class="l"><b>' + esc(name) + '</b><span>' + sub.filter(Boolean).join(' · ') + '</span></span>' + right + '</button>';
+  }
+  function rows(list) { return '<div class="orows">' + list.map(function (x) { return x.h; }).join('') + '</div>'; }
+  function itemsLine(o) { return String(o.items).split('\n').join(', ').replace(/ \(dozen\)/g, ' dz'); }
+  function dayWord(ymd, time) {
+    var t = A.data.today, w = ymd === t ? 'Today' : ymd === addDays(t, 1) ? 'Tomorrow' : dayLbl(ymd, { weekday: 'short', month: 'numeric', day: 'numeric' }).replace(',', '');
+    return '<b class="when">' + esc(w + (time ? ' ' + time : '')) + '</b>';
+  }
+  function pill(s) { return '<span class="pill ' + pillCls(s) + '">' + esc(s) + '</span>'; }
+  function needRow(x) {
+    var go = function (s) { return '<span class="act">' + s + '</span>'; };
+    if (x.order) return { h: rowHtml('order', x.order.orderNo, x.order.name, ['Online', esc(itemsLine(x.order)), esc(x.order.total)], go('Approve')) };
+    var c = x.c;
+    return { h: rowHtml('custom', c.id, c.name, ['<b class="when' + (x.late ? ' late' : '') + '">' + esc(x.why) + '</b>', esc(wantsLine(c)), c.eventDate ? '<span style="white-space:nowrap">For ' + esc(c.eventDate) + '</span>' : ''], go(x.act)) };
+  }
+  /** Online and custom orders in one list, sorted into stages. */
+  function stages(d) {
+    var s = { 'new': [], quoted: [], booked: [], past: [] };
+    d.orders.forEach(function (o) {
+      var st = o.status === 'Waiting for you' ? 'new' : o.status === 'Approved' && o.upcoming ? 'booked' : 'past';
+      s[st].push({ day: o.slot.slice(0, 10), t: o.slot.slice(11), h: rowHtml('order', o.orderNo, o.name, [st === 'new' ? 'Online' : dayWord(o.slot.slice(0, 10), clock(o.slot.slice(11, 16))), esc(itemsLine(o)), esc(o.total)], pill(o.status)), find: [o.name, o.email, o.phone, o.items, o.orderNo].join(' ') });
+    });
+    d.custom.forEach(function (c) {
+      var st = c.status === 'New' ? 'new' : c.status === 'Quoted' ? 'quoted' : c.status === 'Done' || c.status === 'Declined' || (c.pickupDate && c.pickupDate < d.today) ? 'past' : 'booked';
+      s[st].push({ day: c.pickupDate || (st === 'past' && c.receivedAt ? ymdOf(new Date(c.receivedAt)) : ''), t: sortTime(c.pickupTime), got: c.receivedAt, h: rowHtml('custom', c.id, c.name, [st === 'booked' || st === 'past' ? (c.pickupDate ? dayWord(c.pickupDate, c.pickupTime) : 'No pickup date') : '', esc(wantsLine(c)), st === 'new' && c.eventDate ? '<span style="white-space:nowrap">For ' + esc(c.eventDate) + '</span>' : '', c.quote ? esc(money(c.quote).replace('.00', '')) : '', st === 'new' || st === 'quoted' ? esc(answeredYet(c) ? c.replied : '') : ''], pill(c.status)), find: [c.name, c.email, c.phone, c.wants, c.theme].join(' ') });
+    });
+    var soon = function (a, b) { return (a.day || '9') + a.t < (b.day || '9') + b.t ? -1 : 1; };
+    s['new'].sort(function (a, b) { return (a.got || 0) - (b.got || 0); }); s.quoted.sort(function (a, b) { return (b.got || 0) - (a.got || 0); });
+    s.booked.sort(soon); s.past.sort(function (a, b) { return -soon(a, b); });
+    return s;
   }
   function ordersHtml(d) {
-    var pend = d.orders.filter(function (o) { return o.status === 'Waiting for you'; });
-    var up = d.orders.filter(function (o) { return o.status === 'Approved' && o.upcoming; });
-    var since = addDays(d.today, -21);
-    var past = d.orders.filter(function (o) { return pend.indexOf(o) < 0 && up.indexOf(o) < 0 && o.slot.slice(0, 10) >= since; }).reverse();
-    var booked = d.custom.filter(function (c) { return ['Ready to invoice', 'Invoiced', 'Paid'].indexOf(c.status) >= 0 && c.pickupDate >= d.today; })
-      .sort(function (a, b) { return a.pickupDate < b.pickupDate ? -1 : 1; });
-    var h = '';
-    h += '<div class="sec">Needs your OK</div>' + (pend.length ? pend.map(orderCard).join('') : '<div class="empty">No orders waiting. 🎉</div>');
-    h += '<div class="sec">Upcoming pickups</div>' + (up.length ? up.map(orderCard).join('') : '<div class="empty">No upcoming online orders.</div>');
-    if (booked.length) h += '<div class="sec">Upcoming custom orders</div>' + booked.map(customCard).join('');
-    if (past.length) h += '<div class="sec">Past 3 weeks</div>' + past.map(orderCard).join('');
-    return h;
+    var needs = needsList(d), s = stages(d), end = addDays(d.today, 14);
+    var next = s.booked.filter(function (x) { return x.day && x.day <= end; });
+    var link = function (f, text) { return '<button type="button" class="rowlink" data-f="' + f + '" data-go="custom"><b>' + text + '</b><span>›</span></button>'; };
+    return '<div class="sec">Needs you' + (needs.length ? ' <span class="cnt">(' + needs.length + ')</span>' : '') + '</div>' +
+      (needs.length ? rows(needs.map(needRow)) : '<div class="allset">You’re all caught up.</div>') +
+      '<div class="sec">Pickups in the next 2 weeks</div>' + (next.length ? rows(next) : '<div class="allset">None booked.</div>') +
+      (s.booked.length > next.length ? link('booked', (s.booked.length - next.length) + ' more booked after that') : '') +
+      (s.quoted.length ? link('quoted', s.quoted.length + (s.quoted.length === 1 ? ' quote is' : ' quotes are') + ' waiting on the customer') : '');
   }
-  function customCard(c) {
-    var when = [c.pickupLabel ? 'Pickup ' + c.pickupLabel + (c.pickupTime ? ' ' + c.pickupTime : '') : (c.eventDate ? 'Needed by ' + c.eventDate : ''), c.quote ? money(c.quote) : ''].filter(Boolean).join(' · ');
-    return '<div class="card" data-type="custom" data-open="' + esc(c.id) + '"><div class="top"><span class="nm">' + esc(c.name) + '</span>' +
-      '<span>' + (c.booked ? '<span class="pill warn">Booked week</span> ' : '') + '<span class="pill ' + pillCls(c.status) + '">' + esc(c.status) + '</span></span></div>' +
-      '<div class="sub">' + esc(c.wants || 'Custom order') + (c.howMany ? ' · ' + esc(c.howMany) : '') + '</div>' +
-      (when ? '<div class="sub">' + esc(when) + '</div>' : '') + '</div>';
+  var STAGES = [['new', 'New'], ['quoted', 'Quoted'], ['booked', 'Booked'], ['past', 'Past']];
+  function listHtml(d) {
+    var s = stages(d), q = A.q.trim().toLowerCase(), dig = q.replace(/\D/g, '');
+    if (q) {
+      var hit = []; STAGES.forEach(function (g) { hit = hit.concat(s[g[0]].filter(function (x) { return x.find.toLowerCase().indexOf(q) >= 0 || (dig.length > 3 && x.find.replace(/\D/g, '').indexOf(dig) >= 0); })); });
+      return hit.length ? rows(hit) : '<div class="empty">No orders match “' + esc(A.q) + '”.</div>';
+    }
+    if (A.filter !== 'open') return s[A.filter].length ? rows(s[A.filter]) : '<div class="empty">Nothing here right now.</div>';
+    var h = STAGES.slice(0, 3).map(function (g) { return s[g[0]].length ? '<div class="sec">' + g[1] + '</div>' + rows(s[g[0]]) : ''; }).join('');
+    return h || '<div class="empty">No open orders.</div>';
   }
   function customHtml(d) {
-    var F = [['active', 'Active'], ['New', 'New'], ['Quoted', 'Quoted'], ['booked', 'Booked'], ['closed', 'Done / declined']];
-    var pick = function (c) {
-      if (A.filter === 'active') return ['Done', 'Declined'].indexOf(c.status) < 0;
-      if (A.filter === 'booked') return ['Ready to invoice', 'Invoiced', 'Paid'].indexOf(c.status) >= 0;
-      if (A.filter === 'closed') return ['Done', 'Declined'].indexOf(c.status) >= 0;
-      return c.status === A.filter;
-    };
-    var list = d.custom.filter(pick);
-    return '<div class="chips">' + F.map(function (f) { return '<button data-f="' + f[0] + '"' + (A.filter === f[0] ? ' class="on"' : '') + '>' + f[1] + '</button>'; }).join('') + '</div>' +
-      (list.length ? list.map(customCard).join('') : '<div class="empty">Nothing here right now.</div>');
+    var s = stages(d);
+    return '<input id="find" class="find" type="search" aria-label="Find an order" placeholder="Find a name, phone or item" value="' + esc(A.q) + '">' +
+      '<div class="chips stage"' + (A.q ? ' hidden' : '') + '>' + [['open', 'Open']].concat(STAGES).map(function (f) {
+        var n = f[0] === 'open' || f[0] === 'past' ? 0 : s[f[0]].length;
+        return '<button data-f="' + f[0] + '"' + (A.filter === f[0] ? ' class="on"' : '') + '>' + f[1] + (n ? ' ' + n : '') + '</button>';
+      }).join('') + '</div><div id="olist">' + listHtml(d) + '</div>';
   }
 
   // ---------- Calendar: one week at a time, plus marking a week fully booked ----------
@@ -644,11 +713,11 @@
     if (wb.all) h += '<div class="bookedbar">Fully booked · not taking new orders this week</div>';
     days.forEach(function (x) {
       h += '<div class="day' + (x.date === d.today ? ' today' : '') + (wb.set[x.date] ? ' blocked' : '') + '"><h3>' + esc(dayLbl(x.date, { weekday: 'long', month: 'short', day: 'numeric' })) +
-        '<span>' + (x.ev.length ? x.ev.length + ' order' + (x.ev.length === 1 ? '' : 's') : (wb.set[x.date] ? 'Blocked' : '')) + '</span></h3>' +
+        '<span>' + (x.ev.length ? x.ev.length + ' order' + (x.ev.length === 1 ? '' : 's') : (wb.set[x.date] ? 'Blocked' : 'No orders')) + '</span></h3>' +
         (x.ev.length ? x.ev.map(function (e) {
           return '<div class="ev" data-type="' + e.type + '" data-open="' + esc(e.id) + '"><div class="t">' + esc(e.time) + ' · ' + esc(e.name) +
             ' <span class="pill ' + pillCls(e.status) + '">' + esc(e.status) + '</span></div><div class="s">' + esc(e.what) + '</div></div>';
-        }).join('') : '<div class="noev">No orders</div>') + '</div>';
+        }).join('') : '') + '</div>';
     });
     return h;
   }
@@ -678,6 +747,13 @@
     if (top) document.querySelector('.sheet').scrollTop = top;
   }
 
+  /** First tap asks, second tap (within 6 seconds) does it. */
+  function sure(btn, text, go) {
+    if (btn.getAttribute('data-sure') && Date.now() - Number(btn.getAttribute('data-sure')) > 400) { btn.removeAttribute('data-sure'); return go(); }
+    if (btn.getAttribute('data-sure')) return;
+    var was = btn.innerHTML; btn.setAttribute('data-sure', Date.now()); btn.textContent = text;
+    setTimeout(function () { if (btn.getAttribute('data-sure')) { btn.removeAttribute('data-sure'); btn.innerHTML = was; } }, 6000);
+  }
   function orderSheet(o) {
     var waiting = o.status === 'Waiting for you';
     sheetShell(o.orderNo, '<div class="panel"><div class="top" style="display:flex;justify-content:space-between;gap:8px"><h2>' + esc(o.name) + '</h2>' +
@@ -701,7 +777,7 @@
       act(btns(), busy, function () { return postData({ op: 'appDecide', k: P.k, o: o.orderNo, decision: decision, message: (document.getElementById('msg') || {}).value || '' }); },
         function () { loadApp(true); });
     };
-    document.getElementById('approve').onclick = function () { if (confirm('Approve and charge ' + o.total + '?')) decide('approve', 'Charging the card…'); };
+    document.getElementById('approve').onclick = function () { sure(this, 'Tap again to charge ' + o.total, function () { decide('approve', 'Charging the card…'); }); };
     document.getElementById('decline').onclick = function () { document.getElementById('declineBox').classList.remove('hidden'); };
     document.getElementById('confirmDecline').onclick = function () { decide('decline', 'Releasing the hold…'); };
   }
@@ -737,10 +813,26 @@
   function customSheet(c) {
     var d = A.data;
     var opts = function (list, cur) { return list.map(function (s) { return '<option' + (s === cur ? ' selected' : '') + '>' + esc(s) + '</option>'; }).join(''); };
-    var tax = c.quote ? Math.round(c.quote * d.taxPct) / 100 : 0;
-    var invoiceBlock = c.invoiceSent ? '<div class="result ok">Invoice ' + esc(c.invoice || 'sent') + '.</div>'
-      : c.invoiceReady ? '<button class="btn" id="sendInv">Send invoice · ' + money(c.quote + tax) + '</button><div class="hint">Square emails ' + esc(c.email) + ' a link to pay by card, Apple Pay or Cash App Pay.</div>'
-      : '<div class="hint">To book it: add the price and pickup date, set Status to <b>Ready to invoice</b> and tap Save. A Send invoice button shows up here.</div>';
+    var tax = c.quote ? Math.round(c.quote * d.taxPct) / 100 : 0, first = String(c.name).split(' ')[0], st = c.status;
+    var fields = '<div class="two"><div class="field"><label for="f-quote">Price (before tax)</label><input id="f-quote" type="number" inputmode="decimal" step="0.01" min="0" value="' + esc(c.quote) + '" placeholder="0.00"></div>' +
+      '<div class="field"><label for="f-time">Pickup time</label><input id="f-time" value="' + esc(c.pickupTime) + '" placeholder="6:30 PM"></div></div>' +
+      '<div class="field"><label for="f-date">Pickup date</label><input id="f-date" type="date" value="' + esc(c.pickupDate) + '"></div>';
+    var note = '<div class="field"><label for="r-msg">Personal note (optional)</label><textarea id="r-msg">' + esc(st === 'New' ? c.message : '') + '</textarea></div>';
+    var others = function (list) { return '<div class="others">' + list.map(function (x) { return '<button type="button" data-act="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>'; };
+    var out = '<div id="result" class="hidden"></div><div id="pv"></div>', inStep = st === 'New' || st === 'Quoted', step;
+    var sent = c.replied && answeredYet(c) ? '<p class="muted" style="margin:0">' + esc(c.replied) + '</p>' : '';
+    if (st === 'New') step = '<h2>Send ' + esc(first) + ' a quote</h2>' + sent + fields + note + '<button class="btn" id="go" data-act="Send quote">Preview the quote</button>' +
+      others([['Need more info', 'Ask a question'], ['Date unavailable', 'Can’t do that date'], ['Decline', 'Decline']]);
+    else if (st === 'Quoted') step = '<h2>Waiting on ' + esc(first) + '</h2>' + sent + '<p style="margin:10px 0 0">When they say yes, check the price and pickup, then book it.</p>' + fields + '<button class="btn" id="go" data-act="book">They said yes</button>' +
+      others([['Follow up', 'Follow up'], ['Send quote', 'Send a new quote'], ['no', 'They said no']]);
+    else if (st === 'Ready to invoice') step = '<h2>Send the invoice</h2>' + (c.invoiceReady ? '<p class="muted" style="margin:0">Square emails ' + esc(c.email) + ' a link to pay by card, Apple Pay or Cash App Pay.</p><button class="btn" id="go" data-act="invoice">Send invoice · ' + money(Number(c.quote) + tax) + '</button>'
+      : '<p style="margin:0">Check the price and email under Edit order first.' + (c.invoice ? ' ' + esc(c.invoice) : '') + '</p>');
+    else if (st === 'Invoiced') step = '<h2>Waiting for payment</h2><p style="margin:0">Invoice ' + esc(String(c.invoice || 'sent').toLowerCase()) + ' · ' + money(Number(c.quote) + tax) + '. This changes to Paid by itself.</p>';
+    else if (st === 'Paid') step = '<h2>Paid and booked</h2><p style="margin:0">' + (c.pickupLabel ? 'Pickup ' + esc(c.pickupLabel + (c.pickupTime ? ' at ' + c.pickupTime : '')) : 'No pickup date yet. Add one under Edit order.') + '</p><button class="btn" id="go" data-act="done">Picked up</button>';
+    else step = '<h2>' + esc(st) + '</h2><p style="margin:0">Nothing left to do.</p>';
+    step = '<div class="panel" id="step">' + step + '<div id="rbox"></div>' + out + '</div>';
+    var edit = '<details class="edit"><summary>Edit order</summary><div class="panel"><div class="field" style="margin-top:0"><label for="f-status">Status</label><select id="f-status">' + opts(d.statuses, st) + '</select></div>' +
+      (inStep ? '' : fields) + '<button class="btn outline" id="save">Save</button><div id="result2" class="hidden"></div></div></details>';
     sheetShell(c.name, '<div class="panel"><div style="display:flex;justify-content:space-between;gap:8px"><h2>' + esc(c.name) + '</h2>' +
       '<span class="pill ' + pillCls(c.status) + '">' + esc(c.status) + '</span></div>' +
       '<div class="muted">Request received ' + esc(c.received) + '</div>' + contactLinks(c.phone, c.email) +
@@ -752,54 +844,56 @@
         return f ? '<button type="button" class="dp" data-f="' + esc(f) + '" data-u="' + esc(u) + '">Loading…</button>'
           : '<a href="' + esc(u) + '" target="_blank" rel="noopener"><img src="' + esc(u) + '" alt="Inspiration photo" loading="lazy"></a>';
       }).join('') + '</div>' : '') +
-      '</div>' +
-
-      '<div class="panel"><h2>Order details</h2>' +
-      '<div class="field"><label>Status</label><select id="f-status">' + opts(d.statuses, c.status) + '</select></div>' +
-      '<div class="two"><div class="field"><label>Price (before tax)</label><input id="f-quote" type="number" inputmode="decimal" step="0.01" value="' + esc(c.quote) + '" placeholder="0.00"></div>' +
-      '<div class="field"><label>Pickup time</label><input id="f-time" value="' + esc(c.pickupTime) + '" placeholder="6:30 PM"></div></div>' +
-      '<div class="field"><label>Pickup date</label><input id="f-date" type="date" value="' + esc(c.pickupDate) + '"></div>' +
-      '<button class="btn" id="save">Save</button><div id="result" class="hidden"></div>' +
-      '<div style="margin-top:14px">' + invoiceBlock + '</div><div id="result2" class="hidden"></div></div>' +
-
-      '<div class="panel"><h2>Reply to ' + esc(String(c.name).split(' ')[0]) + '</h2>' +
-      '<div class="field"><label>Reply</label><select id="r-type"><option value="">Pick a reply…</option>' + opts(d.replyTypes, '') + '</select></div>' +
-      '<div class="field"><label>Personal note (needed for Need more info)</label><textarea id="r-msg">' + esc(c.message) + '</textarea></div>' +
-      '<button class="btn outline" id="preview">Preview</button><div id="result3" class="hidden"></div><div id="pv"></div></div>');
+      '</div>' + step + edit);
 
     loadPhotos(c.id);
     var run = function (resultId, btns, busy, body, after) {
       act(btns, busy, function () { return postData(body); }, function (r) { if (after) after(r); }, document.getElementById(resultId));
     };
-    document.getElementById('save').onclick = function () {
-      run('result', [this], 'Saving…', { op: 'appSave', k: P.k, id: c.id, fields: {
-        status: document.getElementById('f-status').value, quote: document.getElementById('f-quote').value,
-        pickupDate: document.getElementById('f-date').value, pickupTime: document.getElementById('f-time').value } },
-        function () { loadApp(true); });
-    };
-    var inv = document.getElementById('sendInv');
-    if (inv) inv.onclick = function () {
-      if (!confirm('Email the ' + money(c.quote + tax) + ' invoice to ' + c.email + '?')) return;
-      run('result2', [inv], 'Sending the invoice…', { op: 'appInvoice', k: P.k, id: c.id }, function () { loadApp(true); });
-    };
-    document.getElementById('preview').onclick = function () {
-      var type = document.getElementById('r-type').value, msg = document.getElementById('r-msg').value, pbtn = this;
-      if (!type) return alert('Pick a reply first.');
-      run('result3', [pbtn], 'Making the preview…', { op: 'appPreview', k: P.k, id: c.id, reply: type, message: msg }, function (r) {
-        document.getElementById('result3').className = 'hidden';
-        document.getElementById('pv').innerHTML = '<p class="muted">To ' + esc(r.email) + ' · ' + esc(r.subject) + '</p><div class="preview">' + r.html + '</div>' +
+    var el = function (id) { return document.getElementById(id); };
+    var order = function (more) { return { op: 'appSave', k: P.k, id: c.id, fields: Object.assign({ quote: el('f-quote').value, pickupDate: el('f-date').value, pickupTime: el('f-time').value }, more || {}) }; };
+    var oops = function (text) { el('result').className = 'result err'; el('result').textContent = text; };
+    var reload = function () { loadApp(true); };
+    var all = function () { return [].slice.call(document.querySelectorAll('#step button')); };
+    var free = function () { all().forEach(function (b) { b.disabled = false; }); };
+    el('save').onclick = function () { run('result2', [this], 'Saving…', order({ status: el('f-status').value }), reload); };
+
+    // Show the exact email first; nothing goes out until she taps Send.
+    var preview = function (type, msg) {
+      el('pv').innerHTML = '';
+      act(all(), 'Making the preview…', function () {
+        var ask = function () { return postData({ op: 'appPreview', k: P.k, id: c.id, reply: type, message: msg }); };
+        return type === 'Send quote' ? postData(order()).then(function (r) { return r.ok ? ask() : r; }) : ask();
+      }, function (r) {
+        free(); el('result').className = 'hidden';
+        el('pv').innerHTML = '<p class="muted">To ' + esc(r.email) + ' · ' + esc(r.subject) + '</p><div class="preview">' + r.html + '</div>' +
           '<button class="btn" id="sendR">Send email</button>' + (r.canText ? '<button class="btn outline" id="textR">Text it instead</button>' : '') + '<div id="result4" class="hidden"></div>';
-        var sb = [].slice.call(document.querySelectorAll('#pv button'));
+        el('pv').scrollIntoView({ block: 'nearest' });
         var send = function (how) {
-          run('result4', sb, 'Sending…', { op: 'appReply', k: P.k, id: c.id, reply: type, message: msg, how: how }, function (res) {
-            sb.forEach(function (b) { b.classList.add('hidden'); });
-            if (res.sms) location.href = res.sms;
-            loadApp(true);
-          });
+          run('result4', all(), 'Sending…', { op: 'appReply', k: P.k, id: c.id, reply: type, message: msg, how: how }, function (r) { if (r.sms) location.href = r.sms; reload(); });
         };
-        document.getElementById('sendR').onclick = function () { send('email'); };
-        var t = document.getElementById('textR'); if (t) t.onclick = function () { send('text'); };
-      });
+        el('sendR').onclick = function () { send('email'); };
+        if (el('textR')) el('textR').onclick = function () { send('text'); };
+      }, el('result'));
+    };
+    var noteBox = function (type, label, must) {
+      el('pv').innerHTML = ''; el('result').className = 'hidden';
+      el('rbox').innerHTML = '<div class="field" style="margin-top:18px"><label for="r-note">' + label + '</label><textarea id="r-note"></textarea></div><button class="btn outline" id="pvNote">Preview the email</button>';
+      el('pvNote').onclick = function () { var v = el('r-note').value.trim(); if (must && !v) return oops('Type your question first.'); preview(type, v); };
+      el('rbox').scrollIntoView({ block: 'nearest' });
+      if (must) el('r-note').focus();
+    };
+    el('step').onclick = function (e) {
+      var b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
+      var a = b.getAttribute('data-act');
+      if (a === 'invoice') return sure(b, 'Tap again to email the invoice', function () { act(all(), 'Sending the invoice…', function () { return postData({ op: 'appInvoice', k: P.k, id: c.id }); }, reload, el('result')); });
+      if (a === 'done') return act(all(), 'Saving…', function () { return postData(order({ status: 'Done' })); }, reload, el('result'));
+      if (a === 'no') return sure(b, 'Tap again to close it', function () { act(all(), 'Saving…', function () { return postData(order({ status: 'Declined' })); }, reload, el('result')); });
+      if ((a === 'Send quote' || a === 'book') && !(Number(el('f-quote').value) > 0)) return oops('Add the price first.');
+      if (a === 'book') { if (!el('f-date').value) return oops('Add the pickup date first.'); return act(all(), 'Booking it…', function () { return postData(order({ status: 'Ready to invoice' })); }, reload, el('result')); }
+      if (a === 'Send quote') { if (el('r-msg')) return preview(a, el('r-msg').value.trim()); return noteBox(a, 'Personal note (optional)'); }
+      if (a === 'Need more info') return noteBox(a, 'What do you want to ask ' + esc(first) + '?', true);
+      noteBox(a, 'Personal note (optional)');
     };
   }
 
