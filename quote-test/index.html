@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Your Sugar Lane quote</title>
+<link rel="icon" href="/favicon.ico">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fdf2f6; color: #2b1f24; font: 16px/1.5 Inter, -apple-system, "Segoe UI", Arial, sans-serif; }
+  main { max-width: 480px; margin: 0 auto; padding: 20px 16px 40px; }
+  .logo { display: block; width: 84px; height: auto; margin: 0 auto 14px; }
+  .box { background: #fff; border: 1px solid #f3d6e3; border-radius: 16px; padding: 20px; }
+  h1 { font: 600 26px/1.2 Fraunces, Georgia, serif; margin: 0 0 14px; }
+  button { display: block; width: 100%; margin: 18px 0 0; padding: 15px; border: 0; border-radius: 999px; background: #d1006b; color: #fff; font-family: inherit; font-size: 17px; font-weight: 700; line-height: 1.2; cursor: pointer; }
+  button:focus-visible, a:focus-visible { outline: 3px solid #2b1f24; outline-offset: 2px; }
+  p { margin: 12px 0 0; } .small { font-size: 14px; color: #7d6870; }
+  a { color: #d1006b; }
+  .bar { height: 4px; margin: 20px 0 4px; border-radius: 4px; background: #f7dfe9; overflow: hidden; } .bar i { display: block; width: 40%; height: 100%; border-radius: 4px; background: #d1006b; animation: go 1.2s ease-in-out infinite alternate; } @keyframes go { to { transform: translateX(150%); } }
+  @media (prefers-reduced-motion: reduce) { .bar i { animation: none; width: 100%; } }
+</style>
+</head>
+<body>
+<main>
+  <a href="https://sugarlaneok.com/"><img class="logo" src="/images/logo-sl.png" alt="Sugar Lane" width="84"></a>
+  <div class="box" id="box" aria-live="polite"><p style="margin:0">One moment…</p></div>
+</main>
+<script>
+(function () {
+  var API = 'https://script.google.com/macros/s/AKfycbwURi0alH0eCPOYPBp5-yp6LEq9rQYM9WZVilouSVZ_ZKSqsfc0cxPJV_WgwQQLdk5s/exec', box = document.getElementById('box'), P = {};
+  location.hash.slice(1).split('&').forEach(function (kv) { var i = kv.indexOf('='); if (i > 0) P[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1)); });
+  var MAIL = '<a href="mailto:sugarlaneok@gmail.com">sugarlaneok@gmail.com</a>';
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function say(title, text) { box.innerHTML = '<h1>' + title + '</h1><p style="margin:0">' + text + '</p>'; }
+
+  /** Safe to repeat: the same quote always opens the same invoice. Google's script server sometimes returns a one-off error page. */
+  function ask(tries) {
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'owner', op: 'quotePay', id: P.id, k: P.k, s: P.s || '' }) })
+      .then(function (r) { return r.json(); }).catch(function (e) { if (tries >= 3) throw e; return ask(tries + 1); });
+  }
+  function button(title, text, label) {
+    say(title, text);
+    box.insertAdjacentHTML('beforeend', '<button type="button" id="go">' + label + '</button>');
+    document.getElementById('go').onclick = open;
+  }
+  function open() {
+    say('Opening your payment page', 'This takes a few seconds. Square will also email you the invoice, so you can pay from there too.');
+    box.insertAdjacentHTML('beforeend', '<div class="bar"><i></i></div>');
+    ask(1).then(function (r) {
+      if (r.ok && r.paid) return say('You’re booked, ' + esc(r.first) + '!', 'Your order is paid. Questions? Just reply to Laney’s email.');
+      if (r.ok && /^https:\/\//.test(r.url)) {
+        box.insertAdjacentHTML('beforeend', '<p class="small">Not opening? <a href="' + esc(r.url) + '">Tap here to pay ' + esc(r.total) + '</a>.</p>');
+        return location.replace(r.url);
+      }
+      if (r.closed) return say('Let’s check with Laney', esc(r.error));
+      button('That didn’t open', esc(r.error || 'Please try again.'), 'Try again');
+    }).catch(function () { button('That didn’t load', 'Check your connection and try again, or email ' + MAIL + '.', 'Try again'); });
+  }
+
+  if (!P.id || !P.k) return say('This link is incomplete', 'Please tap the button in Laney’s email again, or write to ' + MAIL + '.');
+  if (navigator.webdriver) return button('Your Sugar Lane order', 'Pay securely through Square to book your date.', 'Continue to payment'); // email scanners stop here
+  open();
+})();
+</script>
+</body>
+</html>
