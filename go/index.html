@@ -655,6 +655,12 @@
     });
     return out.sort(function (a, b) { return a.rank - b.rank || (a.sort || 0) - (b.sort || 0); });
   }
+  /** She asked the customer something and hasn't quoted yet. Stays on To do so it isn't forgotten. */
+  function askedList(d) { return d.custom.filter(function (c) { return c.status === 'New' && answeredYet(c); }).sort(function (a, b) { return (a.receivedAt || 0) - (b.receivedAt || 0); }); }
+  function askedRow(c) {
+    var on = String(c.replied).match(/\d+\/\d+/);
+    return { h: rowHtml('custom', c.id, c.name, ['<b class="when">You asked' + (on ? ' ' + on[0] : '') + '</b>', esc(wantsLine(c)), c.eventDate ? '<span style="white-space:nowrap">For ' + esc(c.eventDate) + '</span>' : ''], '<span class="act">Send quote</span>') };
+  }
   /** One compact line per order; the whole row opens it. */
   function rowHtml(type, id, name, sub, right) {
     return '<button type="button" class="orow" data-type="' + type + '" data-open="' + esc(id) + '"><span class="l"><b>' + esc(name) + '</b><span>' + sub.filter(Boolean).join(' · ') + '</span></span>' + right + '</button>';
@@ -689,11 +695,12 @@
     return s;
   }
   function ordersHtml(d) {
-    var needs = needsList(d), s = stages(d), end = addDays(d.today, 14);
+    var needs = needsList(d), asked = askedList(d), s = stages(d), end = addDays(d.today, 14);
     var next = s.booked.filter(function (x) { return x.day && x.day <= end; });
     var link = function (f, text) { return '<button type="button" class="rowlink" data-f="' + f + '" data-go="custom"><b>' + text + '</b><span>›</span></button>'; };
     return '<div class="sec">Needs you' + (needs.length ? ' <span class="cnt">(' + needs.length + ')</span>' : '') + '</div>' +
       (needs.length ? rows(needs.map(needRow)) : '<div class="allset">You’re all caught up.</div>') +
+      (asked.length ? '<div class="sec">Waiting for their answer</div>' + rows(asked.map(askedRow)) + '<p class="hint" style="margin:-2px 4px 0">Answers come to the Sugar Lane email. Once you have one, open the request and send the quote.</p>' : '') +
       '<div class="sec">Pickups in the next 2 weeks</div>' + (next.length ? rows(next) : '<div class="allset">None booked.</div>') +
       (s.booked.length > next.length ? link('booked', (s.booked.length - next.length) + ' more booked after that') : '') +
       (s.quoted.length ? link('quoted', s.quoted.length + (s.quoted.length === 1 ? ' quote is' : ' quotes are') + ' waiting on the customer') : '');
