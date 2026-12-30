@@ -207,7 +207,7 @@
 
   // ================= view switching =================
 
-  var PAGES = ['home', 'seasonal', 'cookies', 'cake-pops', 'cakes', 'birthday-cakes', 'cupcakes', 'moore-okc', 'showers', 'weddings', 'graduation', 'corporate-gifts', 'book', 'order', 'events', 'about', 'privacy', 'terms'];
+  var PAGES = ['home', 'seasonal', 'cookies', 'cake-pops', 'cakes', 'birthday-cakes', 'cupcakes', 'moore-okc', 'showers', 'wedding-cakes', 'weddings', 'graduation', 'corporate-gifts', 'book', 'order', 'events', 'about', 'privacy', 'terms'];
 
   var SEO = (function () { try { return JSON.parse(document.getElementById('seoPages').textContent); } catch (e) { return {}; } })();
 
@@ -355,7 +355,8 @@
   var BOOK_FROM = { // ?for= value -> hidden fields: from (page), package (pre-picks the shower package), item (pre-ticks "What would you like?")
     sweet: { from: 'showers' }, signature: { from: 'showers' }, showstopper: { from: 'showers' }, // packages are off the site for now (saved/shower-packages)
     shower: { from: 'showers' },
-    wedding: { from: 'weddings', item: 'Wedding cake' },
+    wedding: { from: 'wedding-cakes', item: 'Wedding cake' },
+    weddingcookies: { from: 'weddings', item: 'Decorated sugar cookies' },
     graduation: { from: 'graduation', item: 'Decorated sugar cookies' },
     business: { from: 'business', item: 'Decorated sugar cookies' },
     cookies: { from: 'cookies', item: 'Decorated sugar cookies' },

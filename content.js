@@ -115,20 +115,29 @@ window.SUGAR_LANE_CONTENT = {
         ['cookies-pooh-baby-shower-2.webp', 'Pooh and Eeyore baby shower cookies']
       ]
     },
+    weddingcakes: {
+      featured: 6,
+      photos: [
+        ['cake-wedding-vintage-a.webp', 'Tall white vintage wedding cake with piped ruffles, swags and a porcelain couple on top'],
+        ['cake-vintage-two-tier.webp', 'Two-tier white vintage wedding cake with ruffled swags and shell borders'],
+        ['cake-ruffle.webp', 'Two-tier white cake with ruffled flowers down the side'],
+        ['cake-heart-wj.webp', 'White vintage heart cake with gold W & J lettering'],
+        ['cake-wedding-vintage-topper.webp', 'Vintage wedding cake piping and topper, close up'],
+        ['cake-wedding-vintage-b.webp', 'Tall vintage piped wedding cake, side view']
+      ]
+    },
     weddings: {
-      featured: 11,
+      featured: 9,
       photos: [
         ['cookies-terracotta-wedding.webp', 'Terracotta, sage and navy wedding cookies with piped roses, monograms and the wedding date'],
-        ['cake-vintage-two-tier.webp', 'Two-tier white vintage wedding cake with ruffled swags and shell borders'],
-        ['cake-wedding-vintage-a.webp', 'Vintage piped wedding cake with porcelain topper'],
         ['cookies-monogram-wedding-3.webp', 'Pink, sage and gold monogram wedding cookies'],
-        ['cake-heart-wj.webp', 'White vintage heart cake with gold W & J lettering'],
-        ['cookies-terracotta-wedding-date.webp', 'Wedding date and K&K monogram cookies with piped flowers'],
-        ['cake-wedding-tiered.webp', 'Tiered buttercream wedding cake'],
         ['cookies-engagement.webp', 'Emerald and gold engagement cookies'],
+        ['cookies-terracotta-wedding-date.webp', 'Wedding date and K&K monogram cookies with piped flowers'],
+        ['cake-vintage-two-tier.webp', 'Two-tier white vintage wedding cake with ruffled swags and shell borders'],
+        ['cookies-western-bridal.webp', 'Western cowboy boot bridal cookies'],
         ['cookies-terracotta-wedding-2.webp', 'Wedding cookie set with dresses, "Love" hearts and buttercream roses'],
-        ['cake-wedding-vintage-b.webp', 'Vintage piped wedding cake, side view'],
-        ['cookies-western-bridal.webp', 'Western cowboy boot bridal cookies']
+        ['cake-heart-wj.webp', 'White vintage heart cake with gold W & J lettering'],
+        ['cake-wedding-vintage-a.webp', 'Vintage piped wedding cake with porcelain topper']
       ]
     },
     graduation: {

@@ -75,7 +75,8 @@ const ADD = {
 const FROM = {
  '':{name:'Order form link (no page)'}, cookies:{name:'Decorated Cookies page',from:'cookies',item:'Decorated sugar cookies'},
  cake:{name:'Cakes page',from:'cakes',item:'Custom cake'}, cakepops:{name:'Cake Pops page',from:'cake-pops',item:'Cake pops'},
- cupcakes:{name:'Cupcakes page',from:'cupcakes',item:'Cupcakes'}, wedding:{name:'Weddings page',from:'weddings',item:'Wedding cake'},
+ cupcakes:{name:'Cupcakes page',from:'cupcakes',item:'Cupcakes'}, wedding:{name:'Wedding cakes page',from:'wedding-cakes',item:'Wedding cake'},
+ weddingcookies:{name:'Wedding cookies page',from:'weddings',item:'Decorated sugar cookies'},
  graduation:{name:'Graduation page',from:'graduation',item:'Decorated sugar cookies'}, business:{name:'Business gifts page',from:'business',item:'Decorated sugar cookies'},
  shower:{name:'Showers page',from:'showers'},
 };
