@@ -898,3 +898,9 @@ label.check.is-missing { outline: 2px solid #e57373; outline-offset: 6px; border
 .drive-h { margin-bottom: 18px; }
 .drive-list tr:last-child th, .drive-list tr:last-child td { border-bottom: 0; }
 @media (max-width: 760px) { .drive-wrap { grid-template-columns: 1fr; gap: 20px; } .drive-list th, .drive-list td { padding: 12px 10px; } }
+
+/* Wedding cakes gallery: one tall photo with four beside it */
+#showcase-weddingcakes.masonry { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+#showcase-weddingcakes .lead { margin: 0; height: 100%; }
+#showcase-weddingcakes .lead img { height: 100%; max-height: none; object-fit: cover; }
+@media (max-width: 600px) { #showcase-weddingcakes.masonry { grid-template-columns: 1fr; gap: 8px; } }

@@ -116,11 +116,12 @@ window.SUGAR_LANE_CONTENT = {
       ]
     },
     weddingcakes: {
-      featured: 6,
+      featured: 5,
+      lead: true, // the tall cake shows large, the other four sit beside it (under it on phones)
+      cols: 2,
       photos: [
         ['cake-wedding-vintage-a.webp', 'Tall white vintage wedding cake with piped ruffles, swags and a porcelain couple on top'],
         ['cake-vintage-two-tier.webp', 'Two-tier white vintage wedding cake with ruffled swags and shell borders'],
-        ['cake-ruffle.webp', 'Two-tier white cake with ruffled flowers down the side'],
         ['cake-heart-wj.webp', 'White vintage heart cake with gold W & J lettering'],
         ['cake-wedding-vintage-topper.webp', 'Vintage wedding cake piping and topper, close up'],
         ['cake-wedding-vintage-b.webp', 'Tall vintage piped wedding cake, side view']
