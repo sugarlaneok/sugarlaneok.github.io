@@ -85,6 +85,7 @@ window.SUGAR_LANE_CONTENT = {
         ['pops-baby-feet.webp', 'Pink baby feet cake pops'],
         ['pops-valentine-bouquet.webp', 'Valentine cake pop bouquet'],
         ['pops-fiesta-oreo.webp', 'Fiesta striped Oreo pops'],
+        ['pops-21-ribbon-wood.webp', 'Black, white and gold 21st birthday pops with gold 21s, bows and roses, tied with a black ribbon'],
         ['pops-halloween.webp', 'Halloween cake pops with orange, black and white sprinkles'],
         ['pops-reindeer.webp', 'Reindeer cake pops with pretzel antlers'],
         ['pops-butterfly.webp', 'Pink and lavender butterfly Oreo pops'],
@@ -94,6 +95,7 @@ window.SUGAR_LANE_CONTENT = {
         ['pops-blue-hearts.webp', 'Blue heart baby shower Oreo pops'],
         ['pops-grinch.webp', 'Green cake pops with red hearts'],
         ['pops-pink-gold.webp', 'Pink, white and gold cake pops'],
+        ['pops-21-champagne.webp', 'Black and gold 21st birthday pops on a gold-rimmed platter'],
         ['pops-dino.webp', 'Dinosaur Oreo pops'],
         ['pops-purple-gold.webp', 'Purple and gold Oreo pops']
       ]
@@ -113,6 +115,20 @@ window.SUGAR_LANE_CONTENT = {
         ['pops-blue-hearts.webp', 'Blue heart baby shower Oreo pops'],
         ['cookies-cherry-baby-2.webp', 'Cherry and bow baby shower cookie platter'],
         ['cookies-pooh-baby-shower-2.webp', 'Pooh and Eeyore baby shower cookies']
+      ]
+    },
+    vintagecakes: {
+      featured: 9,
+      photos: [
+        ['cake-cherry-heart.webp', 'Vintage pink heart cake with cherries'],
+        ['cake-teal-teri-hero.webp', 'Teal and white vintage piped Happy Birthday cake with buttercream roses and pearls'],
+        ['cake-heart-wj.webp', 'White vintage heart cake with gold W & J lettering'],
+        ['cake-sweet-sixteen.webp', 'Pastel vintage sweet sixteen cake'],
+        ['cake-twenty-four.webp', 'White vintage cake with gold bows and Twenty four lettering'],
+        ['cake-vintage-two-tier.webp', 'Two-tier white vintage cake with ruffled swags and shell borders'],
+        ['cake-pink-smash.webp', 'Small pink and white cake with ruffled piping'],
+        ['cake-wedding-vintage-a.webp', 'Tall vintage piped wedding cake with a porcelain topper'],
+        ['cake-tulip-piped.webp', 'Pink and white buttercream cake with piped borders and rosettes']
       ]
     },
     weddingcakes: {

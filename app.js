@@ -207,7 +207,7 @@
 
   // ================= view switching =================
 
-  var PAGES = ['home', 'seasonal', 'cookies', 'cake-pops', 'cakes', 'birthday-cakes', 'cupcakes', 'moore-okc', 'showers', 'wedding-cakes', 'weddings', 'graduation', 'corporate-gifts', 'book', 'order', 'events', 'about', 'privacy', 'terms'];
+  var PAGES = ['home', 'seasonal', 'cookies', 'cake-pops', 'cakes', 'birthday-cakes', 'cupcakes', 'moore-okc', 'showers', 'vintage-cakes', 'wedding-cakes', 'weddings', 'graduation', 'corporate-gifts', 'book', 'order', 'events', 'about', 'privacy', 'terms'];
 
   var SEO = (function () { try { return JSON.parse(document.getElementById('seoPages').textContent); } catch (e) { return {}; } })();
 
@@ -361,6 +361,7 @@
     business: { from: 'business', item: 'Decorated sugar cookies' },
     cookies: { from: 'cookies', item: 'Decorated sugar cookies' },
     cake: { from: 'cakes', item: 'Custom cake' },
+    vintage: { from: 'vintage-cakes', item: 'Custom cake' },
     cakepops: { from: 'cake-pops', item: 'Cake pops' },
     cupcakes: { from: 'cupcakes', item: 'Cupcakes' }
   };
